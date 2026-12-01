@@ -119,7 +119,7 @@ This replaces any conflicting line above (including "the cursor glow is kept onl
 ## Settled after the builder review
 
 - **The photo blends well.** The current hero photo is a studio portrait on a dark background in a dark T-shirt, which fades cleanly into a dark band. *(Checked on the live site.)*
-- **The admin's hero crop** is used as the photo's focus point (its x/y position decides which part stays in view); its zoom is ignored, because the new hero is not a fixed 4:5 frame. *(Builder's call; no admin change.)*
+- **The admin's hero crop** is not used: it is a pixel transform for a fixed 4:5 frame and does not carry over to the new hero shapes. The hero keeps the face in view with a fixed focus near the top of the photo. *(Builder's call, revised while planning; no admin change.)*
 - **Hero words:** label, headline, identity line, the WhatsApp button, the "See how the Rebuild works" link and the credentials sit in the dark band. The three-sentence lead paragraph moves directly below the band, still in the HTML right after the `h1`. *(Builder's call; the copy project rewrites these words anyway.)*
 - **Video:** YouTube only, as already decided. An uploaded file or a Vimeo link shows the no-video fallback. The fallback uses the "About" photo from the admin (`photo_about`) if one is set, otherwise the hero photo. With neither, the section shows the story and credentials in two columns with no media frame. *(Builder's call.)*
 - **Client photos:** before and after side by side when both exist, as the old site did, with the result's existing consent; after only when there is no before photo. *(Follows the old site's established practice.)*
