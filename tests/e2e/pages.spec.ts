@@ -1,0 +1,58 @@
+import { test, expect, type Browser } from '@playwright/test';
+
+async function open(browser: Browser, path: string, fixture = 'default', js = false) {
+  const ctx = await browser.newContext({ javaScriptEnabled: js, extraHTTPHeaders: { 'x-fixture': fixture, 'x-vercel-ip-country': 'GB' } });
+  const page = await ctx.newPage();
+  const res = await page.goto(path);
+  return { page, ctx, res };
+}
+
+test('program page has the guarantee rules, an anchor for them, and one price', async ({ browser }) => {
+  const { page, ctx } = await open(browser, '/program');
+  await expect(page.locator('#guarantee')).toHaveCount(1);
+  await expect(page.locator('main')).toContainText('Follow at least 80% of your plan for 16 weeks');
+  await expect(page.locator('main [data-price]')).toHaveText('USD 499');
+  await expect(page.locator('main')).not.toContainText('PKR');
+  await expect(page.locator('main')).not.toContainText('{#guarantee}');
+  await expect(page.locator('main a[data-variant="primary"][href*="wa.me"]').last()).toBeAttached();
+  await ctx.close();
+});
+
+test('about page shows the story and credentials', async ({ browser }) => {
+  const { page, ctx } = await open(browser, '/about');
+  await expect(page.locator('h1')).toHaveText('About Dr. ARK');
+  await expect(page.locator('main')).toContainText('PMDC 829867-03-M');
+  await ctx.close();
+});
+
+test('results lists only consented results and filters by goal', async ({ browser }) => {
+  const { page, ctx } = await open(browser, '/results');
+  await expect(page.locator('main')).toContainText('Client A');
+  await expect(page.locator('main')).toContainText('Client B');
+  await expect(page.locator('main')).not.toContainText('No Consent');
+  await page.goto('/results?goal=sugar');
+  await expect(page.locator('main .result-card')).toHaveCount(1);
+  await expect(page.locator('main')).toContainText('Client A');
+  await ctx.close();
+});
+
+test('results page with no results says so calmly', async ({ browser }) => {
+  const { page, ctx } = await open(browser, '/results', 'empty');
+  await expect(page.locator('main')).toContainText('Client results will appear here');
+  await ctx.close();
+});
+
+test('FAQ page groups questions in the agreed order and hides old questions', async ({ browser }) => {
+  const { page, ctx } = await open(browser, '/faq');
+  const groups = await page.locator('main h2').allTextContents();
+  expect(groups).toEqual(['The program', 'Food', 'Training', 'Medical', 'Price and payment', 'Living abroad']);
+  await expect(page.locator('main')).not.toContainText('Trainerize');
+  await expect(page.locator('main')).toContainText('USD 499 for 16 weeks');
+  await ctx.close();
+});
+
+test('a page that is not published returns 404', async ({ browser }) => {
+  const { ctx, res } = await open(browser, '/about', 'empty');
+  expect(res?.status()).toBe(404);
+  await ctx.close();
+});

@@ -1,0 +1,36 @@
+import { notFound } from 'next/navigation';
+import MarkdownPage from '@/components/MarkdownPage';
+import WhatsAppLink from '@/components/WhatsAppLink';
+import YouTubeLite from '@/components/YouTubeLite';
+import { getPage, getSettings } from '@/lib/data';
+
+export const revalidate = 3600;
+
+export default async function AboutPage() {
+  const [page, settings] = await Promise.all([getPage('about'), getSettings()]);
+  if (!page) notFound();
+  return (
+    <main>
+      <MarkdownPage
+        page={page}
+        lead={
+          <div className="about-media">
+            {settings.photoHero && (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={settings.photoHero} alt="Dr. Abdur Rehman Khan (Dr. ARK)" width={480} height={600} />
+            )}
+            {settings.welcomeVideo && <YouTubeLite url={settings.welcomeVideo} title="Meet Dr. ARK" />}
+          </div>
+        }
+      >
+        <ul className="creds num">
+          <li>MBBS, RMP</li>
+          <li>PMDC 829867-03-M</li>
+          <li>NASM Certified Personal Trainer</li>
+          <li>Precision Nutrition Level 1</li>
+        </ul>
+        <WhatsAppLink number={settings.whatsapp} page="about" />
+      </MarkdownPage>
+    </main>
+  );
+}
