@@ -1,0 +1,16 @@
+{
+ "site_content": [
+  {
+   "key": "doors_open",
+   "value": "false"
+  },
+  {
+   "key": "places_left",
+   "value": "8"
+  }
+ ],
+ "client_results": [],
+ "faqs": [],
+ "resources": [],
+ "content": []
+}
