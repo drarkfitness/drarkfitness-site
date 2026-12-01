@@ -94,7 +94,9 @@
       "hba1c_end": 5.6,
       "published": true,
       "consent_given": true,
-      "sort_order": 1
+      "sort_order": 1,
+      "photo_before": "https://sexvpekhjeweykcibhmr.supabase.co/storage/v1/object/public/images/test/a-before.jpg",
+      "photo_after": "https://sexvpekhjeweykcibhmr.supabase.co/storage/v1/object/public/images/test/a-after.jpg"
     },
     {
       "id": "r2",
@@ -109,7 +111,8 @@
       "weight_unit": "kg",
       "published": true,
       "consent_given": true,
-      "sort_order": 2
+      "sort_order": 2,
+      "photo_after": "https://sexvpekhjeweykcibhmr.supabase.co/storage/v1/object/public/images/test/b-after.jpg"
     },
     {
       "id": "r3",

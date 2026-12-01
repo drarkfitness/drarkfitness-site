@@ -14,24 +14,40 @@ function MarkerRow({ m }: { m: Marker }) {
   );
 }
 
-/** One client's result as a short, factual case. */
+function Photos({ result }: { result: Result }) {
+  const shots = [
+    result.photoBefore && { src: result.photoBefore, tag: 'Before' },
+    result.photoAfter && { src: result.photoAfter, tag: 'After' },
+  ].filter(Boolean) as { src: string; tag: string }[];
+  if (shots.length === 0) return null;
+  return (
+    <div className={`result-photos${shots.length === 2 ? ' pair' : ''}`} data-photos>
+      {shots.map((p) => (
+        <figure key={p.tag}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={p.src} alt={`${result.name}, ${p.tag.toLowerCase()}`} loading="lazy" />
+          {shots.length === 2 && <figcaption className="num">{p.tag}</figcaption>}
+        </figure>
+      ))}
+    </div>
+  );
+}
+
+/** One client's result as a short, factual case: who, what we worked on, what changed, their words, and what it does not show. */
 export default function ResultCard({ result, full = false }: { result: Result; full?: boolean }) {
   const who = [result.ageRange ?? result.age, result.occupation, result.duration].filter(Boolean).join(' · ');
   return (
     <article className="result-card" data-reveal>
-      {result.photoAfter && (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img className="result-photo" src={result.photoAfter} alt={`${result.name}, after the program`} loading="lazy" />
-      )}
+      <Photos result={result} />
       <div className="result-body">
         <p className="label">{result.name}{who ? ` · ${who}` : ''}</p>
         {result.headline && <h3>{result.headline}</h3>}
-        {result.markers.length > 0 && <div className="markers">{result.markers.map((m) => <MarkerRow key={m.label} m={m} />)}</div>}
         {full && result.beforeText && <p><strong>Starting point.</strong> {result.beforeText}</p>}
-        {full && result.focus && <p><strong>What we worked on.</strong> {result.focus}</p>}
+        {result.focus && <p className="small"><strong>What we worked on.</strong> {result.focus}</p>}
+        {result.markers.length > 0 && <div className="markers">{result.markers.map((m) => <MarkerRow key={m.label} m={m} />)}</div>}
         {full && result.changedText && <p><strong>What changed.</strong> {result.changedText}</p>}
         {result.quote && <blockquote>{result.quote}</blockquote>}
-        {result.limitsNote && <p className="muted small">{result.limitsNote}</p>}
+        {result.limitsNote && <p className="muted small" data-limits>{result.limitsNote}</p>}
       </div>
     </article>
   );

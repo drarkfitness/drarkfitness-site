@@ -183,3 +183,29 @@ test('with no video and no photo there is no empty frame', async ({ browser }) =
   await expect(page.locator('[data-section="why"] [data-media]')).toHaveCount(0);
   await ctx.close();
 });
+
+test('before and after sit side by side when both exist', async ({ page }) => {
+  await page.goto('/');
+  const cards = page.locator('[data-section="results"] .result-card');
+  await expect(cards.nth(0).locator('[data-photos] img')).toHaveCount(2);
+  await expect(cards.nth(1).locator('[data-photos] img')).toHaveCount(1);
+});
+
+test('home result cards show the starting point and the limits of the result', async ({ page }) => {
+  await page.goto('/');
+  const card = page.locator('[data-section="results"] .result-card').first();
+  await expect(card).toContainText('What we worked on');
+  await expect(card.locator('[data-limits]')).toHaveCount(1);
+});
+
+test('on phones the next result card peeks in, with no arrows or swipe text', async ({ browser }) => {
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  const page = await ctx.newPage();
+  await page.goto('/');
+  const row = page.locator('[data-section="results"] .results-row');
+  expect(await row.evaluate((e) => getComputedStyle(e).overflowX)).toBe('auto');
+  const second = await row.locator('.result-card').nth(1).boundingBox();
+  expect(second && second.x).toBeLessThan(390);
+  await expect(page.locator('[data-section="results"]')).not.toContainText(/swipe/i);
+  await ctx.close();
+});

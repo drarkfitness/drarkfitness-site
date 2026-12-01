@@ -78,3 +78,12 @@ test('privacy explains page tracking and country detection, with no old tools', 
   await expect(main).not.toContainText('Trainerize');
   await ctx.close();
 });
+
+test('the results page keeps a simple grid on phones, not a swipe row', async ({ browser }) => {
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  const page = await ctx.newPage();
+  await page.goto('/results');
+  await expect(page.locator('.results-grid')).toHaveCount(1);
+  await expect(page.locator('.results-row')).toHaveCount(0);
+  await ctx.close();
+});

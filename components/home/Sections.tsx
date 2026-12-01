@@ -19,10 +19,10 @@ function Head({ n, label, title }: { n: string; label: string; title: React.Reac
 export function Results({ results }: { results: Result[] }) {
   if (results.length === 0) return null;
   return (
-    <section className="section strong" data-section="results">
+    <section className="section" data-section="results">
       <div className="wrap">
         <Head n="01" label="Results" title={<>What changed for <span className="accent">real clients</span></>} />
-        <div className="results-grid">{results.map((r) => <ResultCard key={r.id} result={r} />)}</div>
+        <div className="results-row">{results.map((r) => <ResultCard key={r.id} result={r} />)}</div>
         <p><Link href="/results" className="text-link">See all results</Link></p>
       </div>
     </section>
