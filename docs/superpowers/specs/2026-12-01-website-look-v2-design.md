@@ -99,6 +99,23 @@ MacBook, first screen:
 └───────────────────────────────────────────────────────────┘
 ```
 
+## Rules added at approval (Dr. ARK, 2026-12-01)
+
+**Governing principle:** the visual hierarchy comes from typography, photography, spacing and alignment, not from effects. If removing an effect makes the page cleaner without reducing usability, remove it. The target is a polished doctor's professional website that happens to sell a coaching program, not a sales page dressed up as a doctor's website.
+
+1. **The hero photo is a real image**, not a CSS background: a responsive `<img>` (or `<picture>`) placed behind the text, with `srcset` and `sizes`, a modern format (AVIF/WebP), set dimensions, `fetchpriority="high"` and no lazy loading. The fade is a CSS mask or gradient over it.
+2. **One main button on the first screen.** The hero's "Message Dr. ARK on WhatsApp" is the only prominent action. The header's WhatsApp control stays a quiet outline or icon-sized utility, never a second filled button.
+3. **The phone hero is editorial, not cinematic.** On a 390 × 844 screen the label, headline and the WhatsApp button are all visible without scrolling; the photo takes no more than about half the screen height.
+4. **Animation is progressive enhancement only.** Every element is fully visible by default. The fade-in is applied only where the browser supports it and motion is allowed. No animation must mean the same, fully usable website.
+5. **The cursor glow is removed.** It is not needed for the site to feel premium.
+6. **YouTube loads only on tap.** On page load only an optimized thumbnail and a play icon are shown; the iframe is created after the visitor taps.
+7. **Results are evidence, not advertising.** Each card keeps the starting point (age range, focus), the time period, the measured change, the client's own words and "what this result does not show". The numbers are emphasized visually but never framed as a promise.
+8. **Swipe without telling.** On phones the next result card peeks into view at the edge. No arrows, no "swipe" text, no dots, no moving cards.
+9. **Labels stay small.** "01 / Results" is a small, quiet label. The hierarchy is headline, then body, then evidence or action.
+10. **One rule for light and dark.** The top band (the hero on the home page, the page-header band on inner pages) is always dark. Everything below it follows the visitor's light or dark mode. The header sits transparently over the dark band and takes the page colour once you scroll past it. There are no other dark bands mid-page, and boxed cards are used sparingly.
+
+This replaces any conflicting line above (including "the cursor glow is kept only on desktop").
+
 ## Settled after the builder review
 
 - **The photo blends well.** The current hero photo is a studio portrait on a dark background in a dark T-shirt, which fades cleanly into a dark band. *(Checked on the live site.)*
