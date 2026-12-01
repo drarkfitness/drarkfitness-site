@@ -181,3 +181,4 @@ main { position: relative; z-index: 1; }
 .filters a { padding: 8px 14px; border: 1px solid var(--line-strong); border-radius: 4px; text-decoration: none; font-size: 14px; color: var(--muted); }
 .filters a[aria-current='page'] { border-color: var(--gold-line); color: var(--text); }
 .faq-group h2 { margin-top: 40px; font-size: 1.3rem; }
+.page-end { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--line); }
