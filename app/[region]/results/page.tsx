@@ -3,6 +3,7 @@ import ResultCard from '@/components/ResultCard';
 import WhatsAppLink from '@/components/WhatsAppLink';
 import { getResults, getSettings } from '@/lib/data';
 import { GOALS } from '@/lib/goals';
+import PageHeader from '@/components/PageHeader';
 import { pageMetadata } from '@/lib/seo';
 
 export const metadata = pageMetadata("/results", "Client results | Dr. ARK", "Real client results from the 16-Week Rebuild, shared with written consent: starting point, what changed and the numbers.");
@@ -15,9 +16,9 @@ export default async function ResultsPage({ searchParams }: { searchParams: Prom
   const shown = filter ? all.filter((r) => r.category === filter) : all;
   const present = Object.keys(GOALS).filter((g) => all.some((r) => r.category === g));
   return (
-    <main className="wrap prose-wide">
-      <h1>Client results</h1>
-      <p className="lead">Each result is shared with the client&apos;s written consent. Results differ from person to person.</p>
+    <main>
+      <PageHeader label="Results" title="Client results" lead={<>Each result is shared with the client&apos;s written consent. Results differ from person to person.</>} />
+      <div className="wrap prose-wide">
       {all.length === 0 ? (
         <p>Client results will appear here as clients finish the program.</p>
       ) : (
@@ -34,6 +35,7 @@ export default async function ResultsPage({ searchParams }: { searchParams: Prom
         </>
       )}
       <WhatsAppLink number={settings.whatsapp} page="results" />
+      </div>
     </main>
   );
 }

@@ -87,3 +87,11 @@ test('the results page keeps a simple grid on phones, not a swipe row', async ({
   await expect(page.locator('.results-row')).toHaveCount(0);
   await ctx.close();
 });
+
+for (const path of ['/results', '/faq', '/tools', '/tools/bmi', '/resources', '/privacy', '/terms', '/program', '/about', '/conditions/pcos']) {
+  test(`${path} opens with the dark page header holding its only h1`, async ({ page }) => {
+    await page.goto(path);
+    await expect(page.locator('[data-page-header] h1')).toHaveCount(1);
+    await expect(page.locator('h1')).toHaveCount(1);
+  });
+}

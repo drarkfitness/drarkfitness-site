@@ -1,5 +1,6 @@
 import { Children, type ReactNode } from 'react';
 import ReactMarkdown from 'react-markdown';
+import PageHeader from './PageHeader';
 import ReviewStamp from './ReviewStamp';
 import type { Page } from '@/lib/types';
 
@@ -27,16 +28,21 @@ const A = ({ href, children }: { href?: string; children?: ReactNode }) => {
   return <a href={href} className="text-link" {...(external ? { target: '_blank', rel: 'noopener' } : {})}>{children}</a>;
 };
 
+const LABELS: Record<string, string> = { program: 'The program', about: 'About', method: 'The method', 'glp-1': 'Medicines' };
+function labelFor(slug: string): string {
+  return LABELS[slug] ?? (slug.startsWith('conditions/') ? 'Conditions' : 'Dr. ARK');
+}
+
 export default function MarkdownPage({ page, children, lead }: { page: Page; children?: ReactNode; lead?: ReactNode }) {
   return (
+    <>
+    <PageHeader label={labelFor(page.slug)} title={page.title} lead={page.description} />
     <article className="prose wrap">
-      <h1>{page.title}</h1>
-      {page.description && <p className="lead">{page.description}</p>}
       {lead}
       <ReviewStamp page={page} />
       <ReactMarkdown components={{ h2: H2, h3: H3, a: A }}>{page.bodyMd}</ReactMarkdown>
       {children}
     </article>
+    </>
   );
 }
-

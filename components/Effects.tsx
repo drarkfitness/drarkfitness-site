@@ -8,7 +8,7 @@ export default function Effects() {
     const root = document.documentElement;
     const bar = document.querySelector<HTMLElement>('[data-progress]');
     const header = document.querySelector<HTMLElement>('.site-header');
-    const band = document.querySelector<HTMLElement>('main > .band:first-child');
+    const band = document.querySelector<HTMLElement>('main > .band:first-of-type');
     header?.classList.toggle('over-band', Boolean(band));
     const onScroll = () => {
       const max = root.scrollHeight - window.innerHeight;

@@ -5,6 +5,7 @@ import WhatsAppLink from '@/components/WhatsAppLink';
 import { getFaqs, getSettings } from '@/lib/data';
 import { formatPrice, type Region } from '@/lib/region';
 import { FAQ_GROUPS } from '@/lib/goals';
+import PageHeader from '@/components/PageHeader';
 import { pageMetadata } from '@/lib/seo';
 
 export const metadata = pageMetadata("/faq", "Questions | Dr. ARK", "Answers about the 16-Week Rebuild: food, training, medicines, blood tests, price, the guarantee and coaching from abroad.");
@@ -18,9 +19,10 @@ export default async function FaqPage({ params }: { params: Promise<{ region: Re
   const known = new Set(FAQ_GROUPS);
   const groups = [...FAQ_GROUPS, ...new Set(faqs.map((f) => f.group).filter((g) => !known.has(g)))];
   return (
-    <main className="wrap prose-wide">
+    <main>
       {faqs.length > 0 && <JsonLd data={faqSchema(faqs, price)} />}
-      <h1>Questions</h1>
+      <PageHeader label="Questions" title="Questions" />
+      <div className="wrap prose-wide">
       {groups.map((g) => {
         const items = faqs.filter((f) => f.group === g);
         return items.length ? (
@@ -32,6 +34,7 @@ export default async function FaqPage({ params }: { params: Promise<{ region: Re
       })}
       <p className="muted">Your question is not here? Ask on WhatsApp.</p>
       <WhatsAppLink number={settings.whatsapp} page="faq" />
+      </div>
     </main>
   );
 }
