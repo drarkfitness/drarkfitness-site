@@ -93,6 +93,7 @@ git add docs/db-schema.md && git commit -m "docs: snapshot website database sche
   - Table `content` (create if missing): `slug text unique not null, title text not null, body_md text not null, status text check (status in ('draft','pending','approved','published','archived')) default 'draft', kind text check (kind in ('page','condition','tool')), reviewed_by text, reviewed_at date, next_review_at date, updated_at timestamptz default now()`.
   - `page_views` new columns: `source text`, `page text` (existing `event` gets values `view|whatsapp_click|ai_review_click|tool_use`).
   - Table `change_log(id bigserial pk, table_name text, row_key text, old_value jsonb, new_value jsonb, changed_by uuid default auth.uid(), changed_at timestamptz default now())` with an AFTER UPDATE OR DELETE trigger on `site_content, client_results, faqs, resources, content`.
+  - Table `heartbeat(id int primary key default 1, beat_at timestamptz)` and function `keepalive() returns timestamptz` (SECURITY DEFINER, upserts row 1 with `now()`), `grant execute on function keepalive() to anon`. Used by Task 18.
   - RLS: anon may SELECT only `published = true` rows (results also need `consent_given = true`), `content` only `status = 'published'`, `site_content` all rows; anon may INSERT into `page_views` only; authenticated may do everything; `change_log` readable by authenticated only.
 - [ ] **Step 1: Write the migration** with `add column if not exists` / `create table if not exists`, so it is safe to run twice.
 - [ ] **Step 2: Apply** through the Supabase SQL editor (Dr. ARK pastes it, or the builder uses the Supabase MCP if it is connected to this project). Then seed `v2_price_pkr = 80000`, `v2_price_usd = 499`, `v2_price_pkr_split = 42500`, `v2_price_usd_split = 265`, `doors_open = false`.
@@ -291,3 +292,19 @@ git add docs/db-schema.md && git commit -m "docs: snapshot website database sche
 - [ ] **Step 1: Update `CLAUDE.md`** with each rule change in the design doc's rule-changes table, the new file layout, the new design tokens, and the rule "the website stays small and never becomes a second ARK OS". Keep the copy rules and "never automate" list unchanged.
 - [ ] **Step 2: Write `docs/launch-checklist.md`:** copy `v2_` values to base keys and set FAQs to `site_version = 2` only at launch; check what in ARK OS uses the bare `drarkfitness.com` (login redirect URLs, password-reset and invite links) and add redirects such as `/login` to `https://app.drarkfitness.com/login`; point the domain in Vercel (Dr. ARK's go-ahead); submit the sitemap in Search Console; check the pages with a non-JavaScript crawler (`curl`); run Lighthouse and axe in both modes.
 - [ ] **Step 3: Commit** `docs: project rules and launch checklist`.
+
+### Task 18: Daily database keep-alive
+
+The website's Supabase project is on the free plan, which pauses after 7 days without database activity (it was paused on 2026-12-01). Dr. ARK chose the free keep-alive over the Pro plan for now.
+
+**Files:**
+- Create: `app/api/keepalive/route.ts`, `vercel.json`, `tests/unit/keepalive.test.ts`
+
+**Interfaces:**
+- Consumes: `keepalive()` database function from Task 2.
+- Produces: `GET /api/keepalive`, run by Vercel Cron daily at `17 3 * * *` (UTC). Returns 200 `{ beatAt }`; 401 unless the request carries `Authorization: Bearer <CRON_SECRET>`; 502 when the database call fails.
+- [ ] **Step 1: Failing tests** for the three statuses, with the Supabase RPC mocked.
+- [ ] **Step 2: Run, verify FAIL.**
+- [ ] **Step 3: Implement** the route (calls `rpc('keepalive')` with the anon key) and `vercel.json` with the cron entry; set `CRON_SECRET` in Vercel.
+- [ ] **Step 4: Run, verify PASS.** After deploy, check `heartbeat.beat_at` updates the next day.
+- [ ] **Step 5: Commit** `feat: daily database keep-alive`.
