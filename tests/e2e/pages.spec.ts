@@ -56,3 +56,25 @@ test('a page that is not published returns 404', async ({ browser }) => {
   expect(res?.status()).toBe(404);
   await ctx.close();
 });
+
+test('terms match the guarantee and drop the old 7-day refund', async ({ browser }) => {
+  const { page, ctx } = await open(browser, '/terms');
+  const main = page.locator('main');
+  await expect(main).toContainText('Follow at least 80% of your plan for 16 weeks');
+  await expect(main).toContainText('Claims are made in the 7 days after week 16');
+  await expect(main).toContainText('There is no refund for any other reason');
+  await expect(main).not.toContainText('PKR 10,000');
+  await expect(main).not.toContainText('PKR 70,000');
+  await ctx.close();
+});
+
+test('privacy explains page tracking and country detection, with no old tools', async ({ browser }) => {
+  const { page, ctx } = await open(browser, '/privacy');
+  const main = page.locator('main');
+  await expect(main).toContainText('which page you came from');
+  await expect(main).toContainText('Vercel');
+  await expect(main).toContainText('ARK OS');
+  await expect(main).not.toContainText('ipapi');
+  await expect(main).not.toContainText('Trainerize');
+  await ctx.close();
+});
