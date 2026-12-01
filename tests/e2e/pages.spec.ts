@@ -30,7 +30,7 @@ test('results lists only consented results and filters by goal', async ({ browse
   await expect(page.locator('main')).toContainText('Client A');
   await expect(page.locator('main')).toContainText('Client B');
   await expect(page.locator('main')).not.toContainText('No Consent');
-  await page.goto('/results?goal=sugar');
+  await page.goto('/results?goal=blood_sugar');
   await expect(page.locator('main .result-card')).toHaveCount(1);
   await expect(page.locator('main')).toContainText('Client A');
   await ctx.close();

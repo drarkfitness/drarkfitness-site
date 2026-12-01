@@ -183,6 +183,9 @@ textarea.grow{min-height:200px;overflow:hidden}
     <button class="tab" data-p="results">Client Results</button>
     <button class="tab" data-p="faqs">Questions</button>
     <button class="tab" data-p="settings">Website</button>
+    <button class="tab" data-p="resources">Resources</button>
+    <button class="tab" data-p="pages">Pages</button>
+    <button class="tab" data-p="log">Change log</button>
   </div>
 </nav>
 
@@ -251,39 +254,30 @@ textarea.grow{min-height:200px;overflow:hidden}
     <div class="msg" id="setMsg"></div>
 
     <div class="card">
-      <h3>Pricing</h3>
-
-      <label>Pakistan price</label>
-      <input id="s-price_pkr" placeholder="PKR 80,000">
-      <label>Pakistan price note</label>
-      <input id="s-price_note" placeholder="16 weeks · everything included">
-
-      <label style="margin-top:8px">International price</label>
-      <input id="s-price_usd" placeholder="USD 300">
-      <label>International price note</label>
-      <input id="s-price_usd_note" placeholder="16 weeks · everything included">
-      <label>International note line — small text shown under the price</label>
-      <input id="s-price_intl_note" placeholder="Prices shown in USD for clients outside Pakistan.">
-
-      <label style="margin-top:8px">What do visitors outside Pakistan see?</label>
-      <select id="s-price_intl_display">
-        <option value="international_only">International price only</option>
-        <option value="both">Both prices side by side</option>
-        <option value="pakistan_only">Pakistan price only</option>
-      </select>
-      <p class="hint">Visitors in Pakistan always see the Pakistan price. This chooses what everyone else sees — on the price card, in the “Your total” line, and in the cost question in your FAQ. It is picked automatically from the visitor's location; a visitor can still switch it themselves. To check it yourself, add <b>?currency=pkr</b> or <b>?currency=usd</b> to the end of your web address.</p>
-
-      <label style="margin-top:8px">Places left</label>
-      <input id="s-places_left">
+      <h3>Pricing (new website)</h3>
+      <p class="hint" style="margin-top:0">Visitors in South Asia (PK, IN, BD, LK, NP) see the rupee price. Everyone else sees the dollar price. Each visitor sees one price only. Numbers only, no commas.</p>
+      <div class="row2">
+        <div><label>Rupee price (full)</label><input id="s-v2_price_pkr" inputmode="numeric" placeholder="80000"></div>
+        <div><label>Rupee price (each of 2 payments)</label><input id="s-v2_price_pkr_split" inputmode="numeric" placeholder="42500"></div>
+      </div>
+      <div class="row2">
+        <div><label>Dollar price (full)</label><input id="s-v2_price_usd" inputmode="numeric" placeholder="499"></div>
+        <div><label>Dollar price (each of 2 payments)</label><input id="s-v2_price_usd_split" inputmode="numeric" placeholder="265"></div>
+      </div>
     </div>
 
     <div class="card">
-      <h3>Preview</h3>
-      <p class="hint" style="margin-top:0">Exactly how the price block looks to each visitor. Updates as you type.</p>
-      <div class="pv-wrap">
-        <div><div class="pv-tag">Visitor in Pakistan</div><div class="pv-body" id="pv-pk"></div></div>
-        <div><div class="pv-tag">Visitor outside Pakistan</div><div class="pv-body" id="pv-intl"></div></div>
+      <h3>Next cohort</h3>
+      <label>Doors</label>
+      <select id="s-doors_open">
+        <option value="false">Closed: show "Join the waiting list"</option>
+        <option value="true">Open: show the start date and places available</option>
+      </select>
+      <div class="row2">
+        <div><label>Start date</label><input id="s-next_start_date" type="date"></div>
+        <div><label>Places currently available</label><input id="s-places_left" inputmode="numeric"></div>
       </div>
+      <p class="hint">Places are hidden automatically when doors are closed or places reach 0.</p>
     </div>
 
     <div class="card">
@@ -298,6 +292,12 @@ textarea.grow{min-height:200px;overflow:hidden}
         <div><label>Instagram</label><input id="s-instagram"></div>
         <div><label>TikTok</label><input id="s-tiktok"></div>
       </div>
+      <div class="row2">
+        <div><label>YouTube (link or handle)</label><input id="s-youtube"></div>
+        <div><label>Facebook (link or page name)</label><input id="s-facebook"></div>
+      </div>
+      <label>LinkedIn (link)</label>
+      <input id="s-linkedin">
       <label>City</label>
       <input id="s-city">
     </div>
@@ -332,14 +332,54 @@ textarea.grow{min-height:200px;overflow:hidden}
       <p class="hint">Upload a video file (kept at full original quality — no compression) or paste a YouTube/Vimeo link. Maximum file size: <b id="welcome-video-max">50 MB</b> (your Supabase plan's limit).</p>
       <div id="welcome-video-preview"></div>
       <div class="crop-tools">
-        <label class="btn ghost sm" style="margin:0;cursor:pointer">Upload / replace video<input type="file" accept="video/*" id="up-welcome-video" style="display:none"></label>
+        <label class="btn ghost sm" style="display:none">Upload / replace video<input type="file" accept="video/*" id="up-welcome-video" style="display:none"></label>
         <button type="button" class="btn danger" id="remove-welcome-video" style="display:none">Remove video</button>
       </div>
-      <label style="margin-top:6px">Or paste a video link (YouTube, Vimeo)</label>
+      <label style="margin-top:6px">YouTube link for your welcome video</label>
       <input id="s-video_url" placeholder="https://www.youtube.com/embed/...">
     </div>
 
     <button class="btn" id="saveSet" style="width:100%">Save changes</button>
+  </section>
+
+  <!-- RESOURCES -->
+  <section class="panel" id="p-resources">
+    <h2>Free resources</h2>
+    <p class="sub">PDFs, diet charts and links that appear on the Free resources page.</p>
+    <div class="msg" id="resoMsg"></div>
+    <div class="card">
+      <h3>Add a resource</h3>
+      <label>Title</label><input id="r-title">
+      <label>One-line description</label><input id="r-description">
+      <label>Type</label>
+      <select id="r-type">
+        <option value="pdf">PDF</option>
+        <option value="diet_chart">Diet chart</option>
+        <option value="course_link">Course link</option>
+        <option value="video">Video</option>
+        <option value="other">Other</option>
+      </select>
+      <label>Upload a file</label><input type="file" id="r-file">
+      <label>Or paste a link</label><input id="r-link" placeholder="https://">
+      <p class="hint">New resources start hidden. Tick "Show on website" when it is ready.</p>
+      <button class="btn" id="r-add">Add resource</button>
+    </div>
+    <div id="resoList"></div>
+  </section>
+
+  <!-- PAGES -->
+  <section class="panel" id="p-pages">
+    <h2>Pages</h2>
+    <p class="sub">Long page text. Nothing goes live until you publish it. Publishing records you as the reviewer, with a review due in 12 months.</p>
+    <div class="msg" id="pageMsg"></div>
+    <div id="pageList"></div>
+  </section>
+
+  <!-- CHANGE LOG -->
+  <section class="panel" id="p-log">
+    <h2>Change log</h2>
+    <p class="sub">The last 100 changes to prices, results, questions, resources and pages.</p>
+    <div id="logList"></div>
   </section>
 
 </main>
@@ -387,7 +427,24 @@ document.querySelectorAll('.tab').forEach(t => t.onclick = () => {
   window.scrollTo(0,0);
 });
 
-function loadAll(){ loadStats(); loadLeads(); loadResults(); loadFaqs(); loadSettings(); }
+function loadAll(){ loadStats(); loadLeads(); loadResults(); loadFaqs(); loadSettings(); loadResources(); loadPages(); loadLog(); }
+
+/* ---------- refresh the public site after a save ---------- */
+async function refreshSite(tags){
+  try{
+    const { data:{ session } } = await sb.auth.getSession();
+    const r = await fetch('/api/revalidate', {
+      method:'POST',
+      headers:{ 'content-type':'application/json', authorization:'Bearer ' + (session ? session.access_token : '') },
+      body: JSON.stringify({ tags })
+    });
+    return r.ok;
+  }catch(e){ return false; }
+}
+async function savedMessage(el, tags){
+  const ok = await refreshSite(tags);
+  flash(el, ok ? 'Saved. Your website is updated.' : 'Saved. It will appear on the site within an hour.', true);
+}
 
 /* ---------- overview ---------- */
 async function loadStats(){
@@ -843,11 +900,13 @@ async function loadResults(){
             <div><label>How many weeks</label><input value="${esc(r.duration)}" data-f="duration" data-id="${r.id}"></div>
             <div><label>Category</label>
               <select data-f="category" data-id="${r.id}">
-                ${['fat_loss','muscle','pcos','blood_sugar','glp1'].map(c=>`<option value="${c}" ${r.category===c?'selected':''}>${c.replace('_',' ')}</option>`).join('')}
+                ${['blood_sugar','pcos','fatty_liver','fat_loss','muscle','glp1'].map(c=>`<option value="${c}" ${r.category===c?'selected':''}>${c.replace('_',' ')}</option>`).join('')}
               </select></div>
           </div>
           <label>Occupation — optional, short, e.g. "Doctor", "Teacher"</label>
           <input value="${esc(r.occupation)}" data-f="occupation" data-id="${r.id}">
+          <label>Age range shown on the new website, e.g. 30-39 (optional)</label>
+          <input value="${esc(r.age_range)}" data-f="age_range" data-id="${r.id}">
         </div>
 
         <!-- Their words -->
@@ -861,6 +920,10 @@ async function loadResults(){
           <textarea oninput="autoGrow(this)" data-f="before_text" data-id="${r.id}">${esc(r.before_text)}</textarea>
           <label>What changed</label>
           <textarea class="grow" oninput="autoGrow(this)" data-f="changed_text" data-id="${r.id}">${esc(r.changed_text)}</textarea>
+          <label>What we worked on (new website)</label>
+          <textarea oninput="autoGrow(this)" data-f="focus" data-id="${r.id}">${esc(r.focus)}</textarea>
+          <label>What this result does not show (new website), e.g. "One person's result; yours will differ."</label>
+          <input value="${esc(r.limits_note)}" data-f="limits_note" data-id="${r.id}">
           <label>Result</label>
           <textarea class="grow" oninput="autoGrow(this)" data-f="result_text" data-id="${r.id}">${esc(r.result_text)}</textarea>
           <label>Full story — optional. If you write here, a "Read full story" button shows on your website.</label>
@@ -1009,7 +1072,8 @@ window.saveResult = async id => {
     }
     error = retry.error;
   }
-  flash($('resMsg'), error ? error.message : 'Saved.', !error);
+  if(error){ flash($('resMsg'), error.message, false); return; }
+  savedMessage($('resMsg'), ['results']);
 };
 
 window.delResult = async id => {
@@ -1061,14 +1125,22 @@ $('addRes').onclick = async () => {
 };
 
 /* ---------- faqs ---------- */
+const FAQ_GROUPS = ['The program','Food','Training','Medical','Price and payment','Living abroad'];
 async function loadFaqs(){
-  const { data } = await sb.from('faqs').select('*').order('sort_order');
+  const { data } = await sb.from('faqs').select('*').eq('site_version', 2).order('sort_order');
   if(!data || !data.length){ $('faqList').innerHTML='<div class="empty">No questions yet.</div>'; return; }
   $('faqList').innerHTML = data.map(f => `
     <div class="card">
       <label>Order</label><input type="number" value="${f.sort_order||0}" data-q="${f.id}" data-f="sort_order" style="max-width:110px">
       <label>Question</label><input value="${esc(f.question)}" data-q="${f.id}" data-f="question">
       <label>Answer</label><textarea data-q="${f.id}" data-f="answer">${esc(f.answer)}</textarea>
+      <label>Group</label>
+      <select data-q="${f.id}" data-f="group_name">
+        ${FAQ_GROUPS.map(g=>`<option ${f.group_name===g?'selected':''}>${g}</option>`).join('')}
+      </select>
+      <label style="display:flex;gap:10px;align-items:center;text-transform:none;letter-spacing:0;font-family:var(--body);font-size:15px;color:var(--navy);margin-bottom:8px">
+        <input type="checkbox" style="width:20px;margin:0" ${f.show_on_home?'checked':''} data-q="${f.id}" data-f="show_on_home"> Show on the home page
+      </label>
       <label style="display:flex;gap:10px;align-items:center;text-transform:none;letter-spacing:0;font-family:var(--body);font-size:15px;color:var(--navy);margin-bottom:14px">
         <input type="checkbox" style="width:20px;margin:0" ${f.published?'checked':''} data-q="${f.id}" data-f="published"> Show on website
       </label>
@@ -1084,19 +1156,20 @@ window.saveFaq = async id => {
     patch[el.dataset.f] = el.type==='checkbox' ? el.checked : (el.type==='number' ? +el.value : el.value);
   });
   const { error } = await sb.from('faqs').update(patch).eq('id', id);
-  flash($('faqMsg'), error ? error.message : 'Saved.', !error);
+  if(error){ flash($('faqMsg'), error.message, false); return; }
+  savedMessage($('faqMsg'), ['faqs']);
 };
 window.delFaq = async id => {
   if(!confirm('Delete this question?')) return;
   await sb.from('faqs').delete().eq('id', id); loadFaqs();
 };
 $('addFaq').onclick = async () => {
-  await sb.from('faqs').insert({ question:'New question', answer:'Answer here', sort_order:99, published:false });
+  await sb.from('faqs').insert({ question:'New question', answer:'Answer here', sort_order:99, published:false, site_version:2, group_name:'The program', show_on_home:false });
   loadFaqs();
 };
 
 /* ---------- settings ---------- */
-const KEYS = ['price_pkr','price_note','price_usd','price_usd_note','price_intl_note','price_intl_display','places_left','whatsapp_number','whatsapp_display','email','instagram','tiktok','city','video_url','photo_hero','photo_about'];
+const KEYS = ['v2_price_pkr','v2_price_pkr_split','v2_price_usd','v2_price_usd_split','doors_open','next_start_date','places_left','whatsapp_number','whatsapp_display','email','instagram','tiktok','youtube','facebook','linkedin','city','video_url','photo_hero','photo_about'];
 
 /* crop state for Dr. ARK's own two photos, kept in site_content keys */
 const heroCrop  = { zoom:1, x:0, y:0 };
@@ -1114,6 +1187,7 @@ function initSettingsCrops(){
 /* live preview of the price block — mirrors the Pricing logic in index.html
    so Dr. ARK sees exactly what each visitor gets without leaving the page. */
 function renderPricePreview(){
+  if(!$('pv-pk')) return;   /* the old price preview is not part of the new admin */
   const v = id => { const el=$(id); return el ? el.value.trim() : ''; };
   const pkr     = v('s-price_pkr') || 'PKR 80,000';
   const usd     = v('s-price_usd') || 'USD 300';
@@ -1142,7 +1216,7 @@ async function loadSettings(){
   const { data } = await sb.from('site_content').select('*');
   const map = {}; (data||[]).forEach(r => map[r.key]=r.value);
   KEYS.forEach(k => { const el=$('s-'+k); if(el) el.value = map[k]||''; });
-  if(!map.price_intl_display && $('s-price_intl_display')) $('s-price_intl_display').value = 'international_only';
+  if($('s-doors_open')) $('s-doors_open').value = map.doors_open === 'true' ? 'true' : 'false';
   renderPricePreview();
   const vmax = $('welcome-video-max'); if(vmax) vmax.textContent = VIDEO_MAX_LABEL;
   renderWelcomeVideoPreview(map.video_url);
@@ -1273,8 +1347,113 @@ $('saveSet').onclick = async () => {
     { key:'photo_about_y',    value:String(aboutCrop.y),    updated_at:now }
   );
   const { error } = await sb.from('site_content').upsert(rows);
-  flash($('setMsg'), error ? error.message : 'Saved. Your website is updated.', !error);
+  if(error){ flash($('setMsg'), error.message, false); return; }
+  savedMessage($('setMsg'), ['settings']);
 };
+
+/* ---------- resources ---------- */
+async function uploadFile(file){
+  const name = 'resources/' + Date.now() + '-' + file.name.replace(/[^a-zA-Z0-9.]/g,'-').toLowerCase();
+  const { error } = await sb.storage.from('images').upload(name, file, { upsert:true, contentType:file.type || undefined });
+  if(error) throw error;
+  return sb.storage.from('images').getPublicUrl(name).data.publicUrl;
+}
+async function loadResources(){
+  const { data } = await sb.from('resources').select('*').order('sort_order');
+  if(!data || !data.length){ $('resoList').innerHTML='<div class="empty">No resources yet.</div>'; return; }
+  $('resoList').innerHTML = data.map(r => `
+    <div class="card">
+      <label>Title</label><input value="${esc(r.title)}" data-rs="${r.id}" data-f="title">
+      <label>Description</label><input value="${esc(r.description)}" data-rs="${r.id}" data-f="description">
+      <label>Link</label><input value="${esc(r.file_url || r.link_url)}" data-rs="${r.id}" data-f="${r.file_url ? 'file_url' : 'link_url'}">
+      <label>Order</label><input type="number" value="${r.sort_order||0}" data-rs="${r.id}" data-f="sort_order" style="max-width:110px">
+      <label style="display:flex;gap:10px;align-items:center;text-transform:none;letter-spacing:0;font-family:var(--body);font-size:15px;color:var(--navy);margin-bottom:14px">
+        <input type="checkbox" style="width:20px;margin:0" ${r.published?'checked':''} data-rs="${r.id}" data-f="published"> Show on website
+      </label>
+      <div style="display:flex;gap:10px">
+        <button class="btn sm" onclick="saveResource('${r.id}')">Save</button>
+        <button class="btn danger" onclick="delResource('${r.id}')">Delete</button>
+      </div>
+    </div>`).join('');
+}
+$('r-add').onclick = async () => {
+  const title = $('r-title').value.trim();
+  if(!title){ flash($('resoMsg'), 'Add a title first.', false); return; }
+  const row = { title, description: $('r-description').value.trim() || null, type: $('r-type').value, published: false };
+  try{
+    const f = $('r-file').files[0];
+    if(f){ flash($('resoMsg'),'Uploading...'); row.file_url = await uploadFile(f); }
+    else if($('r-link').value.trim()){ row.link_url = $('r-link').value.trim(); }
+    else { flash($('resoMsg'), 'Upload a file or paste a link.', false); return; }
+  }catch(err){ flash($('resoMsg'), err.message, false); return; }
+  const { error } = await sb.from('resources').insert(row);
+  if(error){ flash($('resoMsg'), error.message, false); return; }
+  ['r-title','r-description','r-link'].forEach(id => $(id).value=''); $('r-file').value='';
+  loadResources();
+  savedMessage($('resoMsg'), ['resources']);
+};
+window.saveResource = async id => {
+  const patch={};
+  document.querySelectorAll(`[data-rs="${id}"]`).forEach(el=>{
+    patch[el.dataset.f] = el.type==='checkbox' ? el.checked : (el.type==='number' ? +el.value : el.value);
+  });
+  const { error } = await sb.from('resources').update(patch).eq('id', id);
+  if(error){ flash($('resoMsg'), error.message, false); return; }
+  savedMessage($('resoMsg'), ['resources']);
+};
+window.delResource = async id => {
+  if(!confirm('Delete this resource?')) return;
+  await sb.from('resources').delete().eq('id', id); loadResources(); refreshSite(['resources']);
+};
+
+/* ---------- pages (long text, medical review) ---------- */
+const STATUS_LABEL = { draft:'Draft', pending:'Waiting for your review', approved:'Approved', published:'Live', archived:'Archived' };
+const isoDay = d => d.toISOString().slice(0,10);
+async function loadPages(){
+  const { data } = await sb.from('content').select('*').order('slug');
+  if(!data || !data.length){ $('pageList').innerHTML='<div class="empty">No pages yet.</div>'; return; }
+  window._pages = data;
+  $('pageList').innerHTML = data.map(pg => `
+    <div class="card">
+      <h3 style="margin-bottom:4px">${esc(pg.title)}</h3>
+      <p class="hint" style="margin-top:0">/${esc(pg.slug)} · ${STATUS_LABEL[pg.status] || esc(pg.status)}${pg.reviewed_at ? ' · reviewed ' + esc(pg.reviewed_at) + ', next review ' + esc(pg.next_review_at) : ''}</p>
+      <details><summary>Read the text</summary><pre style="white-space:pre-wrap;font-family:var(--body);font-size:14px">${esc(pg.body_md)}</pre></details>
+      <div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap">
+        ${pg.status !== 'published' ? `<button class="btn sm" onclick="setPage('${pg.id}','published')">Publish</button>` : ''}
+        ${pg.status === 'pending' ? `<button class="btn ghost sm" onclick="setPage('${pg.id}','approved')">Approve, publish later</button>` : ''}
+        ${pg.status === 'published' ? `<button class="btn danger" onclick="setPage('${pg.id}','draft')">Take offline</button>` : ''}
+      </div>
+    </div>`).join('');
+}
+window.setPage = async (id, status) => {
+  const pg = (window._pages || []).find(x => x.id === id); if(!pg) return;
+  const patch = { status, updated_at: new Date().toISOString() };
+  if(status === 'published' || status === 'approved'){
+    const now = new Date(); const next = new Date(now); next.setFullYear(now.getFullYear() + 1);
+    Object.assign(patch, { reviewed_by:'Dr. Abdur Rehman Khan', reviewed_at: isoDay(now), next_review_at: isoDay(next) });
+  }
+  const { error } = await sb.from('content').update(patch).eq('id', id);
+  if(error){ flash($('pageMsg'), error.message, false); return; }
+  loadPages();
+  savedMessage($('pageMsg'), ['content', 'content:' + pg.slug]);
+};
+
+/* ---------- change log ---------- */
+function changedFields(o, n){
+  if(!o) return 'created';
+  if(!n) return 'deleted';
+  return Object.keys(n).filter(k => k !== 'updated_at' && JSON.stringify(o[k]) !== JSON.stringify(n[k]))
+    .map(k => `${esc(k)}: ${esc(String(o[k] ?? ''))} → ${esc(String(n[k] ?? ''))}`).join('<br>') || 'no visible change';
+}
+async function loadLog(){
+  const { data } = await sb.from('change_log').select('*').order('changed_at', { ascending:false }).limit(100);
+  if(!data || !data.length){ $('logList').innerHTML='<div class="empty">No changes recorded yet.</div>'; return; }
+  $('logList').innerHTML = data.map(c => `
+    <div class="card">
+      <p class="hint" style="margin:0">${esc(new Date(c.changed_at).toLocaleString())} · ${esc(c.table_name)} · ${esc(c.row_key)}</p>
+      <p style="margin:6px 0 0;font-size:14px">${changedFields(c.old_value, c.new_value)}</p>
+    </div>`).join('');
+}
 
 boot();
 </script>

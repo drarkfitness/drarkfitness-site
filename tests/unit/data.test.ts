@@ -45,6 +45,15 @@ describe('settingsFromRows', () => {
   });
 });
 
+describe('welcome video', () => {
+  it('uses the admin\'s existing video link when no separate YouTube key is set', () => {
+    expect(settingsFromRows(rows({ video_url: 'https://youtu.be/dQw4w9WgXcQ' })).welcomeVideo).toBe('https://youtu.be/dQw4w9WgXcQ');
+  });
+  it('prefers welcome_video_youtube when set', () => {
+    expect(settingsFromRows(rows({ video_url: 'https://a', welcome_video_youtube: 'https://youtu.be/x' })).welcomeVideo).toBe('https://youtu.be/x');
+  });
+});
+
 describe('parsePrice', () => {
   it('reads digits from display strings', () => {
     expect(parsePrice('PKR 80,000')).toBe(80000);
