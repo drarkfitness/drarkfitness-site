@@ -12,7 +12,7 @@ Medical guidelines put food, activity, sleep and habit change first for insulin 
 
 ## Insulin resistance in plain words
 
-Insulin moves sugar from your blood into your muscles and liver. When your body stops answering insulin properly, sugar stays higher, your body makes more insulin to keep up, and fat builds up around your belly and in your liver. Over years this can show up as prediabetes, type 2 diabetes, PCOS or fatty liver.
+Insulin moves sugar from your blood to your muscles and liver. When your body stops answering insulin properly, sugar stays higher, your body makes more insulin to keep up, and fat builds up around your belly and in your liver. Over years this can show up as prediabetes, type 2 diabetes, PCOS or fatty liver.
 
 South Asians tend to develop it earlier and at a lower weight than Western charts expect, which is why doctors use lower BMI limits for Asian populations. We also tend to carry less muscle, and muscle is where your body uses most of the sugar from a meal.
 

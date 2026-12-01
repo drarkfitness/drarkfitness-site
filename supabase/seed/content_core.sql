@@ -106,7 +106,7 @@ select * from (values
   ('Can I build muscle and lose fat at the same time?', 'Yes, especially if you are new to proper training or coming back after a break. It needs enough protein, real strength training and a sensible calorie level, which is how the plan is built.', 'Training', false, 2::smallint, false, 11),
   ('Will you change my medicines?', 'No. Your own doctor keeps your prescriptions. Your plan is built around them, and I tell you what to discuss with your doctor as your numbers improve.', 'Medical', true, 2::smallint, false, 12),
   ('Do I need blood tests?', 'If you have recent reports, send them. If not, I give you a short list, and you can test at any lab near you, in Pakistan or abroad.', 'Medical', true, 2::smallint, false, 13),
-  ('Is this for women too?', 'Yes. Most of the plan is the same for everyone. Training, calories, PCOS, periods and pregnancy history are all taken into account.', 'Medical', false, 2::smallint, false, 14),
+  ('Is this for women too?', 'Yes. Most of the plan is the same for everyone. Training, calories, PCOS, periods and pregnancy history are all part of your plan.', 'Medical', false, 2::smallint, false, 14),
   ('Does this replace my doctor?', 'No. This is lifestyle coaching led by a doctor. Your own doctor stays responsible for your diagnosis and treatment.', 'Medical', false, 2::smallint, false, 15),
   ('What does it cost?', '{price} for the full 16 weeks, or two payments. Blood tests are paid to the lab directly.', 'Price and payment', true, 2::smallint, false, 16),
   ('What if I do not get results?', 'If you follow at least 80% of the plan and miss the goal we agreed at the start, you get your full fee back.', 'Price and payment', true, 2::smallint, false, 17),
