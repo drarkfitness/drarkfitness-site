@@ -157,3 +157,29 @@ test('no hero photo means a clean text-only band', async ({ browser }) => {
   await expect(page.locator('[data-section="hero"] h1')).toBeVisible();
   await ctx.close();
 });
+
+test('the video frame shows only a thumbnail until tapped', async ({ page }) => {
+  await page.goto('/');
+  const why = page.locator('[data-section="why"]');
+  await expect(why.locator('iframe')).toHaveCount(0);
+  await why.getByRole('button', { name: /Play video/ }).click();
+  await expect(why.locator('iframe')).toHaveAttribute('src', /youtube-nocookie\.com\/embed\//);
+});
+
+test('without a YouTube link the frame shows the photo with credentials', async ({ browser }) => {
+  const ctx = await browser.newContext({ extraHTTPHeaders: { 'x-fixture': 'photo-no-video' } });
+  const page = await ctx.newPage();
+  await page.goto('/');
+  const media = page.locator('[data-section="why"] [data-media]');
+  await expect(media.locator('img')).toHaveCount(1);
+  await expect(media).toContainText('PMDC 829867-03-M');
+  await ctx.close();
+});
+
+test('with no video and no photo there is no empty frame', async ({ browser }) => {
+  const ctx = await browser.newContext({ extraHTTPHeaders: { 'x-fixture': 'empty' } });
+  const page = await ctx.newPage();
+  await page.goto('/');
+  await expect(page.locator('[data-section="why"] [data-media]')).toHaveCount(0);
+  await ctx.close();
+});

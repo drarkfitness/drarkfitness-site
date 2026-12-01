@@ -14,6 +14,11 @@ describe('settingsFromRows', () => {
     expect(settingsFromRows(rows({ price_usd: 'USD 300' })).priceUsd).toBe(300);
   });
 
+  it('reads the About photo, or null when none is saved', () => {
+    expect(settingsFromRows(rows({ photo_about: 'https://x/a.jpg' })).photoAbout).toBe('https://x/a.jpg');
+    expect(settingsFromRows([]).photoAbout).toBeNull();
+  });
+
   it('uses the default WhatsApp number when none is saved', () => {
     expect(settingsFromRows([]).whatsapp).toBe('923329999875');
   });

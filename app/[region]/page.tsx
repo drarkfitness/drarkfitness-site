@@ -21,7 +21,7 @@ export default async function Home({ params }: { params: Promise<{ region: Regio
       <JsonLd data={businessSchema(settings)} />
       <Hero whatsapp={settings.whatsapp} photo={settings.photoHero} published={published} />
       <Results results={results} />
-      <WhyDrArk video={settings.welcomeVideo} published={published} />
+      <WhyDrArk video={settings.welcomeVideo} photo={settings.photoAbout ?? settings.photoHero} published={published} />
       <WhoFor />
       <HowItWorks published={published} />
       <Includes published={published} />

@@ -4,7 +4,7 @@ import FaqList from '@/components/FaqList';
 import ResultCard from '@/components/ResultCard';
 import WhatsAppLink from '@/components/WhatsAppLink';
 import YouTubeLite from '@/components/YouTubeLite';
-import { formatDate } from '@/lib/format';
+import { formatDate, youtubeId } from '@/lib/format';
 import type { Faq, Result, Settings } from '@/lib/types';
 
 function Head({ n, label, title }: { n: string; label: string; title: React.ReactNode }) {
@@ -29,25 +29,36 @@ export function Results({ results }: { results: Result[] }) {
   );
 }
 
-export function WhyDrArk({ video, published }: { video: string | null; published: readonly string[] }) {
+const CREDS = ['MBBS, RMP', 'PMDC 829867-03-M', 'NASM Certified Personal Trainer', 'Precision Nutrition Level 1'];
+
+/** The video when there is a YouTube link; otherwise Dr. ARK's photo with his credentials; otherwise no frame at all. */
+function Media({ video, photo }: { video: string | null; photo: string | null }) {
+  if (video && youtubeId(video)) return <div className="media" data-media><YouTubeLite url={video} title="Meet Dr. ARK" /></div>;
+  if (!photo) return null;
   return (
-    <section className="section strong" data-section="why">
-      <div className="wrap two-col">
+    <div className="media media-photo" data-media>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={photo} alt="Dr. Abdur Rehman Khan (Dr. ARK)" loading="lazy" />
+      <ul className="media-creds num">{CREDS.map((c) => <li key={c}>{c}</li>)}</ul>
+    </div>
+  );
+}
+
+export function WhyDrArk({ video, photo, published }: { video: string | null; photo: string | null; published: readonly string[] }) {
+  const hasMedia = Boolean((video && youtubeId(video)) || photo);
+  return (
+    <section className="section" data-section="why">
+      <div className={`wrap${hasMedia ? ' why-grid' : ''}`}>
+        <Media video={video} photo={photo} />
         <div data-reveal>
           <Head n="02" label="Why Dr. ARK" title={<>A doctor, a trainer and a nutrition coach in <span className="accent">one person</span></>} />
           <p>
             I am Dr. Abdur Rehman Khan. In medicine I kept meeting people too late, after years of sugar creeping up in tests nobody followed.
             I trained separately as a personal trainer and a nutrition coach so I could help people long before they need medicine.
           </p>
-          <ul className="creds num">
-            <li>MBBS, RMP</li>
-            <li>PMDC 829867-03-M</li>
-            <li>NASM Certified Personal Trainer</li>
-            <li>Precision Nutrition Level 1</li>
-          </ul>
+          <ul className="creds num">{CREDS.map((c) => <li key={c}>{c}</li>)}</ul>
           {isLive('/about', published) && <p><Link href="/about" className="text-link">More about Dr. ARK</Link></p>}
         </div>
-        {video && <div data-reveal><YouTubeLite url={video} title="Meet Dr. ARK" /></div>}
       </div>
     </section>
   );

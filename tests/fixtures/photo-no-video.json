@@ -1,0 +1,282 @@
+{
+  "site_content": [
+    {
+      "key": "price_usd",
+      "value": "USD 300"
+    },
+    {
+      "key": "v2_price_pkr",
+      "value": "80000"
+    },
+    {
+      "key": "v2_price_usd",
+      "value": "499"
+    },
+    {
+      "key": "v2_price_pkr_split",
+      "value": "42500"
+    },
+    {
+      "key": "v2_price_usd_split",
+      "value": "265"
+    },
+    {
+      "key": "doors_open",
+      "value": "true"
+    },
+    {
+      "key": "places_left",
+      "value": "3"
+    },
+    {
+      "key": "next_start_date",
+      "value": "2027-01-11"
+    },
+    {
+      "key": "whatsapp_number",
+      "value": "923329999875"
+    },
+    {
+      "key": "whatsapp_display",
+      "value": "+92 332 9999875"
+    },
+    {
+      "key": "email",
+      "value": "test@example.com"
+    },
+    {
+      "key": "instagram",
+      "value": "dr.arkfitness"
+    },
+    {
+      "key": "tiktok",
+      "value": "drarkfitness"
+    },
+    {
+      "key": "city",
+      "value": "Peshawar, Pakistan"
+    },
+    {
+      "key": "photo_hero",
+      "value": "https://sexvpekhjeweykcibhmr.supabase.co/storage/v1/object/public/images/test/hero.jpg"
+    },
+    {
+      "key": "photo_about",
+      "value": "https://sexvpekhjeweykcibhmr.supabase.co/storage/v1/object/public/images/test/about.jpg"
+    }
+  ],
+  "client_results": [
+    {
+      "id": "r1",
+      "name": "Client A",
+      "age": "34",
+      "age_range": "30-39",
+      "duration": "16 weeks",
+      "category": "blood_sugar",
+      "headline": "HbA1c back under prediabetes range",
+      "quote": "I still eat roti every day.",
+      "before_text": "Borderline HbA1c and a growing waist.",
+      "focus": "Portions, walking after meals, three strength sessions a week.",
+      "changed_text": "Better sleep and steady energy.",
+      "result_text": "Reports improved.",
+      "limits_note": "One person's result; yours will differ.",
+      "weight_start": 92,
+      "weight_end": 84,
+      "weight_unit": "kg",
+      "waist_start": 40,
+      "waist_end": 36,
+      "waist_unit": "in",
+      "hba1c_start": 6.1,
+      "hba1c_end": 5.6,
+      "published": true,
+      "consent_given": true,
+      "sort_order": 1
+    },
+    {
+      "id": "r2",
+      "name": "Client B",
+      "age": "28",
+      "duration": "12 weeks",
+      "category": "fat_loss",
+      "headline": "Stronger and leaner",
+      "quote": "I finally understood my food.",
+      "weight_start": 80,
+      "weight_end": 74,
+      "weight_unit": "kg",
+      "published": true,
+      "consent_given": true,
+      "sort_order": 2
+    },
+    {
+      "id": "r3",
+      "name": "No Consent",
+      "category": "fat_loss",
+      "published": true,
+      "consent_given": false,
+      "sort_order": 3
+    }
+  ],
+  "faqs": [
+    {
+      "id": "f1",
+      "question": "Can I eat rice and roti?",
+      "answer": "Yes. Rice and roti did not make you gain weight. Eating more than your body uses did.",
+      "group_name": "Food",
+      "show_on_home": true,
+      "published": true,
+      "site_version": 2,
+      "sort_order": 1
+    },
+    {
+      "id": "f2",
+      "question": "Will you change my medicines?",
+      "answer": "No. Your own doctor keeps your prescriptions.",
+      "group_name": "Medical",
+      "show_on_home": true,
+      "published": true,
+      "site_version": 2,
+      "sort_order": 2
+    },
+    {
+      "id": "f3",
+      "question": "Do I need a gym?",
+      "answer": "No. Every session works at home or in a gym.",
+      "group_name": "Training",
+      "show_on_home": true,
+      "published": true,
+      "site_version": 2,
+      "sort_order": 3
+    },
+    {
+      "id": "f4",
+      "question": "What does it cost?",
+      "answer": "{price} for 16 weeks, or two payments.",
+      "group_name": "Price and payment",
+      "show_on_home": true,
+      "published": true,
+      "site_version": 2,
+      "sort_order": 4
+    },
+    {
+      "id": "f5",
+      "question": "I live abroad. Does this work for me?",
+      "answer": "Yes. Coaching runs on ARK OS and WhatsApp.",
+      "group_name": "Living abroad",
+      "show_on_home": true,
+      "published": true,
+      "site_version": 2,
+      "sort_order": 5
+    },
+    {
+      "id": "f6",
+      "question": "How much time does it take?",
+      "answer": "About two minutes a day to log, plus three sessions a week.",
+      "group_name": "The program",
+      "show_on_home": true,
+      "published": true,
+      "site_version": 2,
+      "sort_order": 6
+    },
+    {
+      "id": "f7",
+      "question": "Why sixteen weeks?",
+      "answer": "Long enough for new habits to stick.",
+      "group_name": "The program",
+      "show_on_home": true,
+      "published": true,
+      "site_version": 2,
+      "sort_order": 7
+    },
+    {
+      "id": "f8",
+      "question": "What if I do not get results?",
+      "answer": "Follow 80% of the plan and miss the agreed goal, and you get your full fee back.",
+      "group_name": "Price and payment",
+      "show_on_home": true,
+      "published": true,
+      "site_version": 2,
+      "sort_order": 8
+    },
+    {
+      "id": "f9",
+      "question": "Is this for women too?",
+      "answer": "Yes, including PCOS.",
+      "group_name": "Medical",
+      "show_on_home": false,
+      "published": true,
+      "site_version": 2,
+      "sort_order": 9
+    },
+    {
+      "id": "f10",
+      "question": "Do I need blood tests?",
+      "answer": "Send recent reports, or test at any lab near you.",
+      "group_name": "Medical",
+      "show_on_home": false,
+      "published": true,
+      "site_version": 2,
+      "sort_order": 10
+    },
+    {
+      "id": "old1",
+      "question": "Which app do you use?",
+      "answer": "Trainerize",
+      "published": true,
+      "site_version": 1,
+      "sort_order": 0
+    }
+  ],
+  "resources": [
+    {
+      "id": "x1",
+      "title": "Desi portion guide",
+      "description": "How much roti, rice and salan fits your plan.",
+      "type": "pdf",
+      "file_url": "https://example.com/portion.pdf",
+      "published": true,
+      "created_at": "2026-12-01T10:00:00Z"
+    },
+    {
+      "id": "x2",
+      "title": "Draft resource",
+      "type": "pdf",
+      "file_url": "https://example.com/draft.pdf",
+      "published": false,
+      "created_at": "2026-12-02T10:00:00Z"
+    }
+  ],
+  "content": [
+    {
+      "slug": "program",
+      "title": "The 16-Week Rebuild",
+      "description": "Everything included in the 16 weeks.",
+      "body_md": "## Who it is for\n\nPeople with borderline sugar.\n\n## The guarantee {#guarantee}\n\nFollow at least 80% of your plan for 16 weeks. If you do not reach the goal we agree on at the start, you get your full fee back.",
+      "status": "published",
+      "kind": "page"
+    },
+    {
+      "slug": "about",
+      "title": "About Dr. ARK",
+      "body_md": "I am Dr. Abdur Rehman Khan.",
+      "status": "published",
+      "kind": "page"
+    },
+    {
+      "slug": "conditions/pcos",
+      "title": "PCOS",
+      "body_md": "PCOS text.",
+      "status": "published",
+      "kind": "condition",
+      "reviewed_by": "Dr. Abdur Rehman Khan",
+      "reviewed_at": "2026-12-01",
+      "next_review_at": "2027-12-01"
+    },
+    {
+      "slug": "method",
+      "title": "The ARK Method",
+      "body_md": "Draft method.",
+      "status": "pending",
+      "kind": "page"
+    }
+  ]
+}

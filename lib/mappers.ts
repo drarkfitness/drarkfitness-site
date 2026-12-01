@@ -53,6 +53,7 @@ export function settingsFromRows(rows: { key: string; value: string | null }[]):
       linkedin: link('linkedin', pick('linkedin')),
     },
     photoHero: pick('photo_hero'),
+    photoAbout: pick('photo_about'),
     welcomeVideo: pick('welcome_video_youtube') ?? pick('video_url'),
   };
 }

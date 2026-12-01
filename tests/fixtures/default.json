@@ -63,6 +63,10 @@
     {
       "key": "welcome_video_youtube",
       "value": "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+    },
+    {
+      "key": "photo_about",
+      "value": "https://sexvpekhjeweykcibhmr.supabase.co/storage/v1/object/public/images/test/about.jpg"
     }
   ],
   "client_results": [

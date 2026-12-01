@@ -14,6 +14,7 @@ export interface Settings {
   city: string | null;
   links: Links;
   photoHero: string | null;
+  photoAbout: string | null;
   welcomeVideo: string | null;
 }
 
