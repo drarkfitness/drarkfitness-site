@@ -11,6 +11,8 @@ function current(): Theme {
 export default function ThemeToggle() {
   const [theme, setTheme] = useState<Theme>('light');
 
+  // Read the theme the head script applied; the server cannot know it.
+  // eslint-disable-next-line react-hooks/set-state-in-effect
   useEffect(() => setTheme(current()), []);
 
   function toggle() {

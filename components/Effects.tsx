@@ -39,6 +39,8 @@ export default function Effects() {
       document.querySelectorAll('[data-reveal]').forEach((el) => observer?.observe(el));
     }
 
+    // Pointer and motion settings exist only in the browser.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setGlow(fine && !reduce);
     return () => {
       window.removeEventListener('scroll', onScroll);

@@ -26,6 +26,8 @@ export default function WhatsAppLink({
   const [href, setHref] = useState(() => whatsappUrl(number, 'direct', page ?? 'site'));
 
   useEffect(() => {
+    // The visitor's source lives in a browser cookie, so the link is finished after load.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setHref(whatsappUrl(number, readCookie(SOURCE_COOKIE) ?? 'direct', page ?? pageKey(location.pathname)));
   }, [number, page]);
 
