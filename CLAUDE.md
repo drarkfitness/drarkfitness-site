@@ -56,7 +56,9 @@ Otherwise Dr. ARK cannot edit it himself, which defeats the point.
 
 ## Design system
 
-Light and dark mode, chosen by the device and switchable (saved in a `theme` cookie).
+Look v2 (`docs/superpowers/specs/2026-12-01-website-look-v2-design.md`). **Governing principle:** the visual hierarchy comes from typography, photography, spacing and alignment, not from effects. If removing an effect makes the page cleaner without reducing usability, remove it. A polished doctor's professional website that happens to sell a coaching program, never a sales page dressed up as a doctor's website.
+
+Light and dark mode, chosen by the device and switchable (saved in a `theme` cookie). The top band (the home hero and every inner page's header, `.band`) is always dark (`--band #070B16`); everything below it follows the mode. The header sits transparently over the band until you scroll past it.
 
 ```
                 light       dark
@@ -75,7 +77,9 @@ Light and dark mode, chosen by the device and switchable (saved in a `theme` coo
 - Corner radius 4px. 1px hairline borders, no drop shadows.
 - Gold is an accent: lines, small marks, one italic word. Never large fills, never a gold box around the price or guarantee.
 - Visual weight falls down the home page: hero, results and Why Dr. ARK are strongest; later sections are plainer.
-- Effects: soft cursor glow (desktop, fine pointer), 2px hover lift, fade-and-rise on scroll, gold scroll-progress line, header blur. All off on touch devices and under `prefers-reduced-motion`.
+- Section labels (`.section-label`, "01 / Results") stay small and quiet; the headline leads.
+- Effects, kept minimal: fade-and-rise on scroll (CSS scroll-driven animation only, progressive enhancement: content is fully visible without it), the gold scroll-progress line and the header blur run on phones and desktop; the 2px hover lift is desktop only. Nothing moves under `prefers-reduced-motion`. No cursor glow, no animation library, no typing, marquee or count-up effects.
+- Dr. ARK's photo is part of the hero band (a real `next/image`, eager, high priority, faded with a CSS mask), never in a box.
 - Nothing below 12px. WCAG AA contrast in both modes.
 
 **The marker row** (`.marker`) is the signature component: a compact readout of a client's change for weight, waist or HbA1c: `LABEL  start → end unit  change`. No progress bar. The numbers stand on their own.
@@ -130,7 +134,7 @@ Light and dark mode, chosen by the device and switchable (saved in a `theme` coo
 | No quiz or assessment | Metabolic Health Check allowed, behind a switch | Dr. ARK |
 | No framework, build step or npm | Next.js with a build step | Builder, approved |
 | Light mode only | Light and dark | Dr. ARK |
-| Almost no animation | Subtle hover, scroll and cursor effects | Dr. ARK |
+| Almost no animation | Minimal scroll and hover effects (Look v2: cursor glow removed, scroll fade on phones too) | Dr. ARK |
 | Fixed section order | Home page order in the design doc | Dr. ARK |
 
 ---

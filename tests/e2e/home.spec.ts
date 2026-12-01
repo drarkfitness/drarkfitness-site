@@ -209,3 +209,10 @@ test('on phones the next result card peeks in, with no arrows or swipe text', as
   await expect(page.locator('[data-section="results"]')).not.toContainText(/swipe/i);
   await ctx.close();
 });
+
+test('every home section after the hero starts with a small numbered label', async ({ page }) => {
+  await page.goto('/');
+  for (const s of ['results', 'why', 'who', 'how', 'include']) {
+    await expect(page.locator(`[data-section="${s}"] .section-label`)).toHaveText(/^\d{2} \/ /);
+  }
+});

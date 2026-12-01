@@ -10,7 +10,7 @@ import type { Faq, Result, Settings } from '@/lib/types';
 function Head({ n, label, title }: { n: string; label: string; title: React.ReactNode }) {
   return (
     <>
-      <p className="label">{n} / {label}</p>
+      <p className="section-label">{n} / {label}</p>
       <h2>{title}</h2>
     </>
   );
