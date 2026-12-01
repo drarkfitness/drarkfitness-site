@@ -1,0 +1,101 @@
+import { test, expect, type Browser } from '@playwright/test';
+
+async function rawHtml(browser: Browser, fixture = 'default', country = 'GB') {
+  const ctx = await browser.newContext({ javaScriptEnabled: false, extraHTTPHeaders: { 'x-fixture': fixture, 'x-vercel-ip-country': country } });
+  const page = await ctx.newPage();
+  await page.goto('/');
+  return { page, ctx };
+}
+
+const ORDER = ['hero', 'results', 'why', 'who', 'how', 'include', 'guarantee', 'price', 'faq', 'tools'];
+
+test('raw HTML holds the headline, identity line, price and every home FAQ answer', async ({ browser }) => {
+  const { page, ctx } = await rawHtml(browser);
+  const html = await page.content();
+  expect(html).toContain('Bring your sugar down');
+  expect(html).toContain('Doctor-led metabolic health coaching for South Asians');
+  await expect(page.locator('[data-section="price"] [data-price]')).toHaveText('USD 499');
+  for (const answer of ['Rice and roti did not make you gain weight', 'Your own doctor keeps your prescriptions', 'USD 499 for 16 weeks']) {
+    expect(html).toContain(answer);
+  }
+  expect(html).not.toContain('{price}');
+  await ctx.close();
+});
+
+test('sections appear in the agreed order', async ({ browser }) => {
+  const { page, ctx } = await rawHtml(browser);
+  const order = await page.locator('main [data-section]').evaluateAll((els) => els.map((e) => e.getAttribute('data-section')));
+  expect(order).toEqual(ORDER);
+  await ctx.close();
+});
+
+test('with no results, no FAQs and doors closed: no results section, no placeholders, waiting list', async ({ browser }) => {
+  const { page, ctx } = await rawHtml(browser, 'empty');
+  await expect(page.locator('[data-section="results"]')).toHaveCount(0);
+  const text = await page.locator('main').innerText();
+  expect(text).not.toMatch(/\[[^\]]*\]/);
+  expect(text).not.toContain('undefined');
+  const price = page.locator('[data-section="price"]');
+  await expect(price).toContainText('Join the waiting list');
+  await expect(price).not.toContainText(/places/i);
+  await ctx.close();
+});
+
+test('doors open with zero places behaves like closed', async ({ browser }) => {
+  const { page, ctx } = await rawHtml(browser, 'open-zero');
+  const price = page.locator('[data-section="price"]');
+  await expect(price).toContainText('Join the waiting list');
+  await expect(price).not.toContainText(/places/i);
+  await ctx.close();
+});
+
+test('doors open shows the next cohort, start date and places currently available', async ({ browser }) => {
+  const { page, ctx } = await rawHtml(browser);
+  const price = page.locator('[data-section="price"]');
+  await expect(price).toContainText('Next cohort');
+  await expect(price).toContainText('11 January 2027');
+  await expect(price).toContainText('3 places currently available');
+  await ctx.close();
+});
+
+test('no pressure words in what-you-get, guarantee and price', async ({ browser }) => {
+  const { page, ctx } = await rawHtml(browser);
+  for (const s of ['include', 'guarantee', 'price']) {
+    const t = await page.locator(`[data-section="${s}"]`).innerText();
+    expect(t).not.toMatch(/\bonly\b|bonus|100%|!/i);
+    expect(t).not.toContain('Promise');
+  }
+  await ctx.close();
+});
+
+test('results show only consented clients with their marker rows', async ({ browser }) => {
+  const { page, ctx } = await rawHtml(browser);
+  const results = page.locator('[data-section="results"]');
+  await expect(results).toContainText('Client A');
+  await expect(results).not.toContainText('No Consent');
+  await expect(results.locator('.marker', { hasText: 'HbA1c' })).toHaveCount(1);
+  await expect(results.locator('.marker', { hasText: 'HbA1c' })).toContainText('6.1% → 5.6%');
+  await ctx.close();
+});
+
+test('exactly one main WhatsApp button in the first screen', async ({ browser }) => {
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 }, extraHTTPHeaders: { 'x-fixture': 'default' } });
+  const page = await ctx.newPage();
+  await page.goto('/');
+  const inView = await page.locator('a[data-variant="primary"][href*="wa.me"]').evaluateAll((els) =>
+    els.filter((e) => { const r = e.getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0; }).length,
+  );
+  expect(inView).toBe(1);
+  await ctx.close();
+});
+
+test('the YouTube video loads only a thumbnail until tapped', async ({ browser }) => {
+  const ctx = await browser.newContext({ extraHTTPHeaders: { 'x-fixture': 'default' } });
+  const page = await ctx.newPage();
+  await page.goto('/');
+  const why = page.locator('[data-section="why"]');
+  await expect(why.locator('iframe')).toHaveCount(0);
+  await why.getByRole('button', { name: /play/i }).click();
+  await expect(why.locator('iframe[src*="youtube-nocookie.com/embed/dQw4w9WgXcQ"]')).toHaveCount(1);
+  await ctx.close();
+});

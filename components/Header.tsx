@@ -15,7 +15,7 @@ export default function Header({ whatsapp }: { whatsapp: string }) {
         </nav>
         <div className="header-actions">
           <ThemeToggle />
-          <WhatsAppLink number={whatsapp} className="header-wa">WhatsApp</WhatsAppLink>
+          <WhatsAppLink number={whatsapp} variant="quiet" className="header-wa">WhatsApp</WhatsAppLink>
         </div>
       </div>
       <nav className="mobile-nav" aria-label="Sections">
