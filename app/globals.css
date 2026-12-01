@@ -194,3 +194,8 @@ main { position: relative; z-index: 1; }
 .tool-error { color: #b3261e; }
 :root[data-theme='dark'] .tool-error { color: #f2b8b5; }
 .tool-list { list-style: none; padding: 0; display: grid; gap: 18px; }
+.resource-group h2 { font-size: 1.2rem; margin-top: 32px; }
+.resource-list { list-style: none; padding: 0; display: grid; gap: 12px; }
+.resource-list li { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 16px; border: 1px solid var(--line); border-radius: 4px; background: var(--card); }
+.resource-list p { margin: 4px 0 0; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

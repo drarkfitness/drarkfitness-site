@@ -165,7 +165,7 @@ export function Questions({ faqs, price }: { faqs: Faq[]; price: string }) {
   );
 }
 
-export function ToolsRow() {
+export function ToolsRow({ hasResources }: { hasResources: boolean }) {
   return (
     <section className="section quiet" data-section="tools">
       <div className="wrap">
@@ -176,7 +176,7 @@ export function ToolsRow() {
           <Link href="/tools/protein">Protein calculator</Link>
           <Link href="/tools/bmi">BMI, South Asian limits</Link>
           <Link href="/tools/waist-to-height">Waist-to-height ratio</Link>
-          <Link href="/resources">Free resources</Link>
+          {hasResources && <Link href="/resources">Free resources</Link>}
         </p>
       </div>
     </section>

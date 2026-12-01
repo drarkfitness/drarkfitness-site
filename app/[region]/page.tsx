@@ -1,6 +1,6 @@
 import Hero from '@/components/home/Hero';
 import { Guarantee, HowItWorks, Includes, Price, Questions, Results, ToolsRow, WhoFor, WhyDrArk } from '@/components/home/Sections';
-import { getFaqs, getResults, getSettings } from '@/lib/data';
+import { getFaqs, getResources, getResults, getSettings } from '@/lib/data';
 import { formatPrice, type Region } from '@/lib/region';
 import { pageMetadata } from '@/lib/seo';
 
@@ -10,7 +10,7 @@ export const revalidate = 3600;
 
 export default async function Home({ params }: { params: Promise<{ region: Region }> }) {
   const { region } = await params;
-  const [settings, results, faqs] = await Promise.all([getSettings(), getResults({ limit: 3 }), getFaqs({ homeOnly: true })]);
+  const [settings, results, faqs, resources] = await Promise.all([getSettings(), getResults({ limit: 3 }), getFaqs({ homeOnly: true }), getResources()]);
   const price = formatPrice(region, settings);
   return (
     <main>
@@ -23,7 +23,7 @@ export default async function Home({ params }: { params: Promise<{ region: Regio
       <Guarantee />
       <Price settings={settings} price={price.full} split={price.split} />
       <Questions faqs={faqs} price={price.full} />
-      <ToolsRow />
+      <ToolsRow hasResources={resources.length > 0} />
     </main>
   );
 }
