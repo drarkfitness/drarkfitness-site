@@ -93,24 +93,24 @@ on conflict (slug) do nothing;
 
 insert into public.faqs (question, answer, group_name, show_on_home, site_version, published, sort_order)
 select * from (values
-  ('How does the program work?', 'You get a food and training plan built around your life, log your day in the ARK OS app in under two minutes, and I review your week every week and change the plan when your numbers stall.', 'The program', true, 2::smallint, true, 1),
-  ('How much time does it take?', 'About two minutes a day to log, plus three training sessions of around 40 minutes a week.', 'The program', true, 2::smallint, true, 2),
-  ('Why sixteen weeks?', 'Sixteen weeks is long enough to see real change in the mirror and in your reports, and long enough for new habits to stop feeling like hard work.', 'The program', false, 2::smallint, true, 3),
-  ('Which app do you use?', 'ARK OS, our own app. Your plan, workouts, daily logs and progress sit in one place.', 'The program', false, 2::smallint, true, 4),
-  ('I have paid a coach before and it did not work.', 'Most coaching is one plan, sent once, with nobody checking whether something else was getting in the way. Here I read your logs every week and change the plan when your numbers stall.', 'The program', false, 2::smallint, true, 5),
-  ('What happens after sixteen weeks?', 'You get a written plan for keeping your results and running it yourself. If you want lighter ongoing support, we talk about it near the end.', 'The program', false, 2::smallint, true, 6),
-  ('Can I eat rice and roti?', 'Yes. Rice and roti did not make you gain weight. Eating more than your body uses did. We work out how much you can have and when to have it.', 'Food', true, 2::smallint, true, 7),
-  ('Do I have to cook separately from my family?', 'No. The Family Kitchen Guide shows how one pot can work for everyone, with portion changes for you.', 'Food', false, 2::smallint, true, 8),
-  ('What about dawats, weddings and Ramadan?', 'Your plan is built for them from the start. You get the Dawat and Shaadi Playbook and a Ramadan Plan.', 'Food', false, 2::smallint, true, 9),
-  ('Do I need a gym?', 'No. Every session works at home or in a gym, and every exercise has a video.', 'Training', true, 2::smallint, true, 10),
-  ('Can I build muscle and lose fat at the same time?', 'Yes, especially if you are new to proper training or coming back after a break. It needs enough protein, real strength training and a sensible calorie level, which is how the plan is built.', 'Training', false, 2::smallint, true, 11),
-  ('Will you change my medicines?', 'No. Your own doctor keeps your prescriptions. Your plan is built around them, and I tell you what to discuss with your doctor as your numbers improve.', 'Medical', true, 2::smallint, true, 12),
-  ('Do I need blood tests?', 'If you have recent reports, send them. If not, I give you a short list, and you can test at any lab near you, in Pakistan or abroad.', 'Medical', true, 2::smallint, true, 13),
-  ('Is this for women too?', 'Yes. Most of the plan is the same for everyone. Training, calories, PCOS, periods and pregnancy history are all taken into account.', 'Medical', false, 2::smallint, true, 14),
-  ('Does this replace my doctor?', 'No. This is lifestyle coaching led by a doctor. Your own doctor stays responsible for your diagnosis and treatment.', 'Medical', false, 2::smallint, true, 15),
-  ('What does it cost?', '{price} for the full 16 weeks, or two payments. Blood tests are paid to the lab directly.', 'Price and payment', true, 2::smallint, true, 16),
-  ('What if I do not get results?', 'If you follow at least 80% of the plan and miss the goal we agreed at the start, you get your full fee back.', 'Price and payment', true, 2::smallint, true, 17),
-  ('How do I pay?', 'Bank transfer or Raast in Pakistan. From abroad, a bank transfer or a remittance app. We confirm the details on WhatsApp.', 'Price and payment', false, 2::smallint, true, 18),
-  ('I live in the UK, UAE, Saudi Arabia or Canada. Can I do this?', 'Yes. Everything runs online. Blood tests can be done at any local lab and the results sent to me, your food plan is built around desi food wherever you buy it, and calls fit your time zone.', 'Living abroad', true, 2::smallint, true, 19)
+  ('How does the program work?', 'You get a food and training plan built around your life, log your day in the ARK OS app in under two minutes, and I review your week every week and change the plan when your numbers stall.', 'The program', true, 2::smallint, false, 1),
+  ('How much time does it take?', 'About two minutes a day to log, plus three training sessions of around 40 minutes a week.', 'The program', true, 2::smallint, false, 2),
+  ('Why sixteen weeks?', 'Sixteen weeks is long enough to see real change in the mirror and in your reports, and long enough for new habits to stop feeling like hard work.', 'The program', false, 2::smallint, false, 3),
+  ('Which app do you use?', 'ARK OS, our own app. Your plan, workouts, daily logs and progress sit in one place.', 'The program', false, 2::smallint, false, 4),
+  ('I have paid a coach before and it did not work.', 'Most coaching is one plan, sent once, with nobody checking whether something else was getting in the way. Here I read your logs every week and change the plan when your numbers stall.', 'The program', false, 2::smallint, false, 5),
+  ('What happens after sixteen weeks?', 'You get a written plan for keeping your results and running it yourself. If you want lighter ongoing support, we talk about it near the end.', 'The program', false, 2::smallint, false, 6),
+  ('Can I eat rice and roti?', 'Yes. Rice and roti did not make you gain weight. Eating more than your body uses did. We work out how much you can have and when to have it.', 'Food', true, 2::smallint, false, 7),
+  ('Do I have to cook separately from my family?', 'No. The Family Kitchen Guide shows how one pot can work for everyone, with portion changes for you.', 'Food', false, 2::smallint, false, 8),
+  ('What about dawats, weddings and Ramadan?', 'Your plan is built for them from the start. You get the Dawat and Shaadi Playbook and a Ramadan Plan.', 'Food', false, 2::smallint, false, 9),
+  ('Do I need a gym?', 'No. Every session works at home or in a gym, and every exercise has a video.', 'Training', true, 2::smallint, false, 10),
+  ('Can I build muscle and lose fat at the same time?', 'Yes, especially if you are new to proper training or coming back after a break. It needs enough protein, real strength training and a sensible calorie level, which is how the plan is built.', 'Training', false, 2::smallint, false, 11),
+  ('Will you change my medicines?', 'No. Your own doctor keeps your prescriptions. Your plan is built around them, and I tell you what to discuss with your doctor as your numbers improve.', 'Medical', true, 2::smallint, false, 12),
+  ('Do I need blood tests?', 'If you have recent reports, send them. If not, I give you a short list, and you can test at any lab near you, in Pakistan or abroad.', 'Medical', true, 2::smallint, false, 13),
+  ('Is this for women too?', 'Yes. Most of the plan is the same for everyone. Training, calories, PCOS, periods and pregnancy history are all taken into account.', 'Medical', false, 2::smallint, false, 14),
+  ('Does this replace my doctor?', 'No. This is lifestyle coaching led by a doctor. Your own doctor stays responsible for your diagnosis and treatment.', 'Medical', false, 2::smallint, false, 15),
+  ('What does it cost?', '{price} for the full 16 weeks, or two payments. Blood tests are paid to the lab directly.', 'Price and payment', true, 2::smallint, false, 16),
+  ('What if I do not get results?', 'If you follow at least 80% of the plan and miss the goal we agreed at the start, you get your full fee back.', 'Price and payment', true, 2::smallint, false, 17),
+  ('How do I pay?', 'Bank transfer or Raast in Pakistan. From abroad, a bank transfer or a remittance app. We confirm the details on WhatsApp.', 'Price and payment', false, 2::smallint, false, 18),
+  ('I live in the UK, UAE, Saudi Arabia or Canada. Can I do this?', 'Yes. Everything runs online. Blood tests can be done at any local lab and the results sent to me, your food plan is built around desi food wherever you buy it, and calls fit your time zone.', 'Living abroad', true, 2::smallint, false, 19)
 ) as v(question, answer, group_name, show_on_home, site_version, published, sort_order)
 where not exists (select 1 from public.faqs where site_version = 2);

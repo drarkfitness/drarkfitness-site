@@ -1079,8 +1079,10 @@ window.saveResult = async id => {
 window.delResult = async id => {
   if(!confirm('Delete this client result? This cannot be undone.')) return;
   if(_openId === id) _openId = null;
-  await sb.from('client_results').delete().eq('id', id);
+  const { error } = await sb.from('client_results').delete().eq('id', id);
+  if(error){ flash($('resMsg'), error.message, false); return; }
   loadResults();
+  savedMessage($('resMsg'), ['results']);
 };
 
 /* remove just this client's BEFORE or AFTER photo: clear the field, reset its
@@ -1095,8 +1097,8 @@ window.removeResultPhoto = async (id, which) => {
     .update({ ['photo_'+which]:'', [which+'_zoom']:1, [which+'_x']:0, [which+'_y']:0 })
     .eq('id', id);
   if(error){ flash($('resMsg'), error.message, false); return; }
-  flash($('resMsg'),'Photo removed.');
   loadResults();
+  savedMessage($('resMsg'), ['results']);
 };
 
 /* remove just this client's video (file or link), clear its thumbnail crop,
@@ -1110,8 +1112,8 @@ window.removeResultVideo = async id => {
     .update({ video_url:'', video_zoom:1, video_x:0, video_y:0 })
     .eq('id', id);
   if(error){ flash($('resMsg'), error.message, false); return; }
-  flash($('resMsg'),'Video removed.');
   loadResults();
+  savedMessage($('resMsg'), ['results']);
 };
 
 $('addRes').onclick = async () => {
@@ -1161,7 +1163,10 @@ window.saveFaq = async id => {
 };
 window.delFaq = async id => {
   if(!confirm('Delete this question?')) return;
-  await sb.from('faqs').delete().eq('id', id); loadFaqs();
+  const { error } = await sb.from('faqs').delete().eq('id', id);
+  if(error){ flash($('faqMsg'), error.message, false); return; }
+  loadFaqs();
+  savedMessage($('faqMsg'), ['faqs']);
 };
 $('addFaq').onclick = async () => {
   await sb.from('faqs').insert({ question:'New question', answer:'Answer here', sort_order:99, published:false, site_version:2, group_name:'The program', show_on_home:false });

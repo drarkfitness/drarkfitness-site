@@ -101,6 +101,19 @@ drop trigger if exists log_change on public.content;
 create trigger log_change after update or delete on public.content        for each row execute function public.log_change();
 
 -- 8. Row level security for the new tables. Existing tables' policies are left as they are.
+-- Only emails listed in public.admins may change resources and pages or read the change log.
+-- After running this file, add your admin login email once:
+--   insert into public.admins (email) values ('your-login-email') on conflict do nothing;
+create table if not exists public.admins (email text primary key);
+alter table public.admins enable row level security;  -- no policies: not readable through the API
+
+create or replace function public.is_admin() returns boolean
+language sql stable security definer set search_path = public as $$
+  select exists (select 1 from public.admins a where lower(a.email) = lower(coalesce(auth.jwt() ->> 'email', '')));
+$$;
+revoke all on function public.is_admin() from public;
+grant execute on function public.is_admin() to authenticated;
+
 alter table public.resources  enable row level security;
 alter table public.content    enable row level security;
 alter table public.heartbeat  enable row level security;
@@ -109,15 +122,15 @@ alter table public.change_log enable row level security;
 drop policy if exists "public reads published resources" on public.resources;
 create policy "public reads published resources" on public.resources for select to anon, authenticated using (published);
 drop policy if exists "admin manages resources" on public.resources;
-create policy "admin manages resources" on public.resources for all to authenticated using (true) with check (true);
+create policy "admin manages resources" on public.resources for all to authenticated using (public.is_admin()) with check (public.is_admin());
 
 drop policy if exists "public reads published content" on public.content;
 create policy "public reads published content" on public.content for select to anon using (status = 'published');
 drop policy if exists "admin manages content" on public.content;
-create policy "admin manages content" on public.content for all to authenticated using (true) with check (true);
+create policy "admin manages content" on public.content for all to authenticated using (public.is_admin()) with check (public.is_admin());
 
 drop policy if exists "admin reads change log" on public.change_log;
-create policy "admin reads change log" on public.change_log for select to authenticated using (true);
+create policy "admin reads change log" on public.change_log for select to authenticated using (public.is_admin());
 
 -- 9. New settings for the new site (existing keys are not changed until launch).
 insert into public.site_content (key, value) values

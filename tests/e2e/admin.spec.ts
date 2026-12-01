@@ -130,3 +130,21 @@ test('the change log lists recent changes', async ({ page }) => {
   await expect(page.locator('#logList')).toContainText('450');
   await expect(page.locator('#logList')).toContainText('499');
 });
+
+test('deleting a client result refreshes the results pages at once', async ({ page }) => {
+  const { revalidations } = await openAdmin(page);
+  page.on('dialog', (d) => d.accept());
+  await page.getByRole('button', { name: 'Client Results' }).click();
+  await page.locator('.rcard-head').first().click();
+  await page.locator('#resList button', { hasText: 'Delete' }).first().click();
+  await expect.poll(() => revalidations).toContainEqual({ tags: ['results'] });
+  await expect(page.locator('#resMsg')).toContainText('Saved.');
+});
+
+test('deleting a question refreshes the FAQ pages at once', async ({ page }) => {
+  const { revalidations } = await openAdmin(page);
+  page.on('dialog', (d) => d.accept());
+  await page.getByRole('button', { name: 'Questions' }).click();
+  await page.locator('#faqList button', { hasText: 'Delete' }).first().click();
+  await expect.poll(() => revalidations).toContainEqual({ tags: ['faqs'] });
+});
