@@ -1,0 +1,35 @@
+import type { Metadata } from 'next';
+import { Outfit, Cormorant_Garamond, JetBrains_Mono } from 'next/font/google';
+import Header from '@/components/Header';
+import Footer from '@/components/Footer';
+import Effects from '@/components/Effects';
+import { DEFAULT_WHATSAPP } from '@/lib/site';
+import './globals.css';
+
+const body = Outfit({ subsets: ['latin'], variable: '--font-body', display: 'swap' });
+const serif = Cormorant_Garamond({ subsets: ['latin'], weight: ['500'], style: ['italic'], variable: '--font-serif', display: 'swap' });
+const mono = JetBrains_Mono({ subsets: ['latin'], weight: ['400', '500'], variable: '--font-mono', display: 'swap' });
+
+export const metadata: Metadata = {
+  title: "Dr. ARK | Doctor-led metabolic health coaching",
+  description: 'Doctor-led coaching for insulin resistance, prediabetes, PCOS and fatty liver, on the food you already eat.',
+};
+
+// Runs before first paint: cookie wins, otherwise the device setting.
+const themeScript = `(function(){try{var m=document.cookie.match(/(?:^|; )theme=(light|dark)/);var t=m?m[1]:(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t;}catch(e){}})();`;
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en" className={`${body.variable} ${serif.variable} ${mono.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
+      <body>
+        <Effects />
+        <Header whatsappHref={`https://wa.me/${DEFAULT_WHATSAPP}`} />
+        {children}
+        <Footer />
+      </body>
+    </html>
+  );
+}
