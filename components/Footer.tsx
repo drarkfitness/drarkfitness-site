@@ -1,7 +1,7 @@
 import Link from 'next/link';
-import { NAV } from '@/lib/site';
+import { liveNav } from '@/lib/site';
 
-export default function Footer() {
+export default function Footer({ published }: { published: readonly string[] }) {
   return (
     <footer className="site-footer">
       <div className="wrap">
@@ -12,7 +12,7 @@ export default function Footer() {
             <p className="muted num" style={{ fontSize: 13 }}>MBBS, RMP · PMDC 829867-03-M · NASM Certified Personal Trainer · Precision Nutrition Level 1</p>
           </div>
           <ul>
-            {NAV.map((item) => (
+            {liveNav(published).map((item) => (
               <li key={item.href}><Link href={item.href}>{item.label}</Link></li>
             ))}
           </ul>

@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { isLive } from '@/lib/site';
 import FaqList from '@/components/FaqList';
 import ResultCard from '@/components/ResultCard';
 import WhatsAppLink from '@/components/WhatsAppLink';
@@ -28,7 +29,7 @@ export function Results({ results }: { results: Result[] }) {
   );
 }
 
-export function WhyDrArk({ video }: { video: string | null }) {
+export function WhyDrArk({ video, published }: { video: string | null; published: readonly string[] }) {
   return (
     <section className="section strong" data-section="why">
       <div className="wrap two-col">
@@ -44,7 +45,7 @@ export function WhyDrArk({ video }: { video: string | null }) {
             <li>NASM Certified Personal Trainer</li>
             <li>Precision Nutrition Level 1</li>
           </ul>
-          <p><Link href="/about" className="text-link">More about Dr. ARK</Link></p>
+          {isLive('/about', published) && <p><Link href="/about" className="text-link">More about Dr. ARK</Link></p>}
         </div>
         {video && <div data-reveal><YouTubeLite url={video} title="Meet Dr. ARK" /></div>}
       </div>
@@ -74,7 +75,7 @@ export function WhoFor() {
   );
 }
 
-export function HowItWorks() {
+export function HowItWorks({ published }: { published: readonly string[] }) {
   return (
     <section className="section" data-section="how">
       <div className="wrap" data-reveal>
@@ -84,13 +85,13 @@ export function HowItWorks() {
           <li><strong>Your plan.</strong> I read your history, medicines and reports, we agree your goal in writing, and you get a food and training plan built around your life.</li>
           <li><strong>I check every week.</strong> You log your day in the ARK OS app in under two minutes. I read your week, send you a voice note, and change the plan when your numbers stall.</li>
         </ol>
-        <p><Link href="/method" className="text-link">How the ARK Method works</Link></p>
+        {isLive('/method', published) && <p><Link href="/method" className="text-link">How the ARK Method works</Link></p>}
       </div>
     </section>
   );
 }
 
-export function Includes() {
+export function Includes({ published }: { published: readonly string[] }) {
   return (
     <section className="section" data-section="include">
       <div className="wrap" data-reveal>
@@ -106,13 +107,13 @@ export function Includes() {
           <li>WhatsApp six days a week, and a video call every month</li>
         </ul>
         <p className="muted">Practical guides are included where useful.</p>
-        <p><Link href="/program" className="text-link">The full program</Link></p>
+        {isLive('/program', published) && <p><Link href="/program" className="text-link">The full program</Link></p>}
       </div>
     </section>
   );
 }
 
-export function Guarantee() {
+export function Guarantee({ published }: { published: readonly string[] }) {
   return (
     <section className="section quiet" data-section="guarantee">
       <div className="wrap" data-reveal>
@@ -121,8 +122,8 @@ export function Guarantee() {
           Follow at least 80% of your plan for 16 weeks. If you don&apos;t reach the goal we agree on at the start, you get your full fee back.
         </p>
         <p className="muted">
-          No one can honestly promise your body a number, so the goal is one we set together from your own history and reports.{' '}
-          <Link href="/program#guarantee" className="text-link">Full terms</Link>
+          No one can honestly promise your body a number, so the goal is one we set together from your own history and reports.
+          {isLive('/program', published) && <>{' '}<Link href="/program#guarantee" className="text-link">Full terms</Link></>}
         </p>
       </div>
     </section>

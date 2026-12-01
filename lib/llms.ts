@@ -1,6 +1,7 @@
 import { formatPrice } from './region';
 import { SITE_URL } from './seo';
 import { fillPrice } from './format';
+import { isLive } from './site';
 import type { Faq, Page, Settings } from './types';
 
 const PAGES: [string, string, string][] = [
@@ -17,7 +18,7 @@ const PAGES: [string, string, string][] = [
   ['tools', 'Free calculators', 'TDEE, BMR, protein, BMI with South Asian limits, waist-to-height'],
 ];
 
-export function buildLlmsTxt(s: Settings): string {
+export function buildLlmsTxt(s: Settings, published: readonly string[]): string {
   const pk = formatPrice('sa', s).full;
   const us = formatPrice('intl', s).full;
   return `# Dr. ARK Fitness
@@ -32,7 +33,7 @@ export function buildLlmsTxt(s: Settings): string {
 
 ## Pages
 
-${PAGES.map(([slug, title, note]) => `- [${title}](${SITE_URL}/${slug})${note ? `: ${note}` : ''}`).join('\n')}
+${PAGES.filter(([slug]) => isLive(`/${slug}`, published)).map(([slug, title, note]) => `- [${title}](${SITE_URL}/${slug})${note ? `: ${note}` : ''}`).join('\n')}
 
 ## Optional
 
@@ -44,5 +45,5 @@ export function buildLlmsFullTxt(s: Settings, pages: Page[], faqs: Faq[]): strin
   const price = formatPrice('intl', s).full;
   const body = pages.map((p) => `# ${p.title}\n\nSource: ${SITE_URL}/${p.slug}\n\n${p.bodyMd.replace(/\s*\{#[a-z0-9-]+\}/g, '').trim()}`).join('\n\n---\n\n');
   const qa = faqs.map((f) => `## ${fillPrice(f.question, price)}\n\n${fillPrice(f.answer, price)}`).join('\n\n');
-  return `${buildLlmsTxt(s)}\n---\n\n${body}\n\n---\n\n# Questions\n\nPrices in answers are shown in USD; clients in South Asia pay ${formatPrice('sa', s).full}.\n\n${qa}\n`;
+  return `${buildLlmsTxt(s, pages.map((p) => p.slug))}\n---\n\n${body}\n\n---\n\n# Questions\n\nPrices in answers are shown in USD; clients in South Asia pay ${formatPrice('sa', s).full}.\n\n${qa}\n`;
 }

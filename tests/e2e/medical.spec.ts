@@ -17,10 +17,10 @@ test('a condition page that is published shows the review stamp with both dates'
   await ctx.close();
 });
 
-test('educational pages end with a related page and the soft WhatsApp line, not a big button', async ({ browser }) => {
+test('educational pages end with the soft WhatsApp line, not a big button, and never link an unpublished page', async ({ browser }) => {
   const { page, ctx } = await open(browser, '/conditions/pcos');
   const end = page.locator('[data-page-end]');
-  await expect(end.locator('a[href="/method"]')).toHaveCount(1);
+  await expect(end.locator('a[href="/method"]')).toHaveCount(0);
   await expect(end).toContainText("If you'd like to discuss whether this approach suits you, you can message Dr. ARK on WhatsApp.");
   await expect(page.locator('main a[data-variant="primary"]')).toHaveCount(0);
   await ctx.close();

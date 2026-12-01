@@ -1,7 +1,8 @@
 import Link from 'next/link';
 import WhatsAppLink from '@/components/WhatsAppLink';
+import { isLive } from '@/lib/site';
 
-export default function Hero({ whatsapp, photo }: { whatsapp: string; photo: string | null }) {
+export default function Hero({ whatsapp, photo, published }: { whatsapp: string; photo: string | null; published: readonly string[] }) {
   return (
     <section className="hero" data-section="hero">
       <div className="wrap hero-grid">
@@ -15,7 +16,7 @@ export default function Hero({ whatsapp, photo }: { whatsapp: string; photo: str
           </p>
           <div className="actions">
             <WhatsAppLink number={whatsapp} page="home" />
-            <Link href="/program" className="text-link">See how the Rebuild works</Link>
+            {isLive('/program', published) && <Link href="/program" className="text-link">See how the Rebuild works</Link>}
           </div>
           <p className="trust num">MBBS · PMDC 829867-03-M · NASM Certified Personal Trainer · Precision Nutrition Level 1</p>
         </div>

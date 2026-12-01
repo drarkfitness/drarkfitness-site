@@ -52,10 +52,18 @@ describe('businessSchema and medicalPageSchema', () => {
 
 describe('llms.txt', () => {
   it('lists both prices with their regions and links the main pages', () => {
-    const txt = buildLlmsTxt(s);
+    const txt = buildLlmsTxt(s, ['program', 'method', 'about']);
     expect(txt.startsWith('# Dr. ARK Fitness')).toBe(true);
     expect(txt).toContain('PKR 80,000 for clients in Pakistan, India, Bangladesh, Sri Lanka and Nepal');
     expect(txt).toContain('USD 499 for clients everywhere else');
     for (const p of ['program', 'method', 'about', 'results', 'faq']) expect(txt).toContain(`https://drarkfitness.com/${p}`);
+  });
+
+  it('links only the pages that are published', () => {
+    const txt = buildLlmsTxt(s, ['program']);
+    expect(txt).toContain('https://drarkfitness.com/program)');
+    expect(txt).not.toContain('https://drarkfitness.com/method');
+    expect(txt).not.toContain('https://drarkfitness.com/conditions/pcos');
+    expect(txt).toContain('https://drarkfitness.com/results');
   });
 });

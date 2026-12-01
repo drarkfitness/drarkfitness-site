@@ -4,7 +4,8 @@ import EducationalEnd from './EducationalEnd';
 import JsonLd from './JsonLd';
 import { medicalPageSchema } from '@/lib/schema';
 import MarkdownPage from './MarkdownPage';
-import { getPage, getSettings } from '@/lib/data';
+import { getPage, getPublishedSlugs, getSettings } from '@/lib/data';
+import { isLive } from '@/lib/site';
 import { RELATED } from '@/lib/medical';
 import { pageMetadata } from '@/lib/seo';
 
@@ -15,13 +16,14 @@ export async function educationalMetadata(slug: string): Promise<Metadata> {
 }
 
 export default async function EducationalPage({ slug, relatedKey }: { slug: string; relatedKey: string }) {
-  const [page, settings] = await Promise.all([getPage(slug), getSettings()]);
+  const [page, settings, published] = await Promise.all([getPage(slug), getSettings(), getPublishedSlugs()]);
+  const related = RELATED[relatedKey];
   if (!page) notFound();
   return (
     <main>
       <JsonLd data={medicalPageSchema(page)} />
       <MarkdownPage page={page}>
-        <EducationalEnd related={RELATED[relatedKey]} whatsapp={settings.whatsapp} page={slug.replace('/', '-')} />
+        <EducationalEnd related={related && isLive(related.href, published) ? related : null} whatsapp={settings.whatsapp} page={slug.replace('/', '-')} />
       </MarkdownPage>
     </main>
   );

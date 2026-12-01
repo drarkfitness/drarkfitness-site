@@ -1,8 +1,9 @@
-import { getSettings } from '@/lib/data';
+import { getPublishedSlugs, getSettings } from '@/lib/data';
 import { buildLlmsTxt } from '@/lib/llms';
 
 export const revalidate = 3600;
 
 export async function GET() {
-  return new Response(buildLlmsTxt(await getSettings()), { headers: { 'content-type': 'text/plain; charset=utf-8' } });
+  const [settings, published] = await Promise.all([getSettings(), getPublishedSlugs()]);
+  return new Response(buildLlmsTxt(settings, published), { headers: { 'content-type': 'text/plain; charset=utf-8' } });
 }

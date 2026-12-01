@@ -4,7 +4,7 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import Effects from '@/components/Effects';
 import Analytics from '@/components/Analytics';
-import { getSettings } from '@/lib/data';
+import { getPublishedSlugs, getSettings } from '@/lib/data';
 import { pageMetadata, SITE_URL } from '@/lib/seo';
 import './globals.css';
 
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
 const themeScript = `(function(){try{var m=document.cookie.match(/(?:^|; )theme=(light|dark)/);var t=m?m[1]:(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t;}catch(e){}})();`;
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const settings = await getSettings();
+  const [settings, published] = await Promise.all([getSettings(), getPublishedSlugs()]);
   return (
     <html lang="en" className={`${body.variable} ${serif.variable} ${mono.variable}`} suppressHydrationWarning>
       <head>
@@ -34,9 +34,9 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       <body>
         <Effects />
         <Analytics />
-        <Header whatsapp={settings.whatsapp} />
+        <Header whatsapp={settings.whatsapp} published={published} />
         {children}
-        <Footer />
+        <Footer published={published} />
       </body>
     </html>
   );
