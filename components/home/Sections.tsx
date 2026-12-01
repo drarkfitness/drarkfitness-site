@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import { isLive } from '@/lib/site';
 import FaqList from '@/components/FaqList';
@@ -37,8 +38,7 @@ function Media({ video, photo }: { video: string | null; photo: string | null })
   if (!photo) return null;
   return (
     <div className="media media-photo" data-media>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={photo} alt="Dr. Abdur Rehman Khan (Dr. ARK)" loading="lazy" />
+      <Image src={photo} alt="Dr. Abdur Rehman Khan (Dr. ARK)" fill sizes="(min-width: 900px) 58vw, 100vw" />
       <ul className="media-creds num">{CREDS.map((c) => <li key={c}>{c}</li>)}</ul>
     </div>
   );

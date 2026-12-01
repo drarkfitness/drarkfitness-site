@@ -5,7 +5,7 @@
   --card: #ffffff;
   --text: #0d1b3e;
   --muted: #4a5468;
-  --gold-text: #9a7c22;
+  --gold-text: #856918;
   --gold-line: #c9a84c;
   --green: #2e7d5b;
   --line: rgba(13, 27, 62, 0.08);
@@ -189,9 +189,9 @@ main > .hero.has-photo:first-of-type { padding-top: 0; }
 @media (hover: hover) { .result-card:hover { transform: translateY(-2px); border-color: var(--gold-line); } }
 .result-photos { display: grid; }
 .result-photos.pair { grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line); }
-.result-photos figure { position: relative; margin: 0; }
-.result-photos img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; }
-.result-photos figcaption { position: absolute; left: 8px; top: 8px; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; padding: 3px 8px; border-radius: 3px; background: rgba(7, 11, 22, 0.75); color: #f1ede6; }
+.result-photos figure { position: relative; margin: 0; aspect-ratio: 4 / 5; overflow: hidden; }
+.result-photos img { object-fit: cover; }
+.result-photos figcaption { z-index: 1; position: absolute; left: 8px; top: 8px; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; padding: 3px 8px; border-radius: 3px; background: rgba(7, 11, 22, 0.75); color: #f1ede6; }
 .result-body { padding: 20px; }
 .result-body blockquote { margin: 16px 0 8px; padding-left: 14px; border-left: 2px solid var(--gold-line); font-style: italic; }
 .markers { display: grid; gap: 6px; margin: 12px 0; }
@@ -207,7 +207,7 @@ main > .hero.has-photo:first-of-type { padding-top: 0; }
 .why-grid { display: grid; gap: 32px; align-items: center; }
 @media (min-width: 900px) { .why-grid { grid-template-columns: 7fr 5fr; gap: 56px; } }
 .media { position: relative; aspect-ratio: 16 / 9; border-radius: 4px; overflow: hidden; background: var(--band); }
-.media-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
+.media-photo img { object-fit: cover; object-position: 50% 20%; }
 .media-photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(7, 11, 22, 0.85), transparent 55%); }
 .media-creds { position: absolute; left: 20px; right: 20px; bottom: 16px; z-index: 1; list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 12px; color: var(--band-text); letter-spacing: 0.04em; }
 .video { position: relative; aspect-ratio: 16 / 9; border-radius: 4px; overflow: hidden; background: var(--band); }

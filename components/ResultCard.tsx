@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import type { Marker, Result } from '@/lib/types';
 
 const fmt = (n: number) => (Number.isInteger(n) ? String(n) : n.toFixed(1));
@@ -24,8 +25,7 @@ function Photos({ result }: { result: Result }) {
     <div className={`result-photos${shots.length === 2 ? ' pair' : ''}`} data-photos>
       {shots.map((p) => (
         <figure key={p.tag}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={p.src} alt={`${result.name}, ${p.tag.toLowerCase()}`} loading="lazy" />
+          <Image src={p.src} alt={`${result.name}, ${p.tag.toLowerCase()}`} fill sizes={shots.length === 2 ? '(min-width: 900px) 190px, 42vw' : '(min-width: 900px) 380px, 84vw'} />
           {shots.length === 2 && <figcaption className="num">{p.tag}</figcaption>}
         </figure>
       ))}

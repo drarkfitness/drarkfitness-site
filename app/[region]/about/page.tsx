@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import JsonLd from '@/components/JsonLd';
 import MarkdownPage from '@/components/MarkdownPage';
@@ -22,8 +23,7 @@ export default async function AboutPage() {
         lead={
           <div className="about-media">
             {settings.photoHero && (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img src={settings.photoHero} alt="Dr. Abdur Rehman Khan (Dr. ARK)" width={480} height={600} />
+              <Image src={settings.photoHero} alt="Dr. Abdur Rehman Khan (Dr. ARK)" width={480} height={600} sizes="(min-width: 900px) 420px, 92vw" />
             )}
             {settings.welcomeVideo && <YouTubeLite url={settings.welcomeVideo} title="Meet Dr. ARK" />}
           </div>

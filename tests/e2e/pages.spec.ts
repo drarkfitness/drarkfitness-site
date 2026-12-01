@@ -95,3 +95,10 @@ for (const path of ['/results', '/faq', '/tools', '/tools/bmi', '/resources', '/
     await expect(page.locator('h1')).toHaveCount(1);
   });
 }
+
+test('the about and results pages serve photos resized', async ({ page }) => {
+  for (const path of ['/about', '/results']) {
+    await page.goto(path);
+    for (const img of await page.locator('main img:not([src*="ytimg.com"])').all()) expect(await img.getAttribute('srcset')).toContain('/_next/image');
+  }
+});

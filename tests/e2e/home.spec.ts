@@ -216,3 +216,10 @@ test('every home section after the hero starts with a small numbered label', asy
     await expect(page.locator(`[data-section="${s}"] .section-label`)).toHaveText(/^\d{2} \/ /);
   }
 });
+
+test('every photo on the home page is served resized, never as the original upload', async ({ page }) => {
+  await page.goto('/');
+  const imgs = page.locator('main img:not([src*="ytimg.com"])');
+  expect(await imgs.count()).toBeGreaterThan(0);
+  for (const img of await imgs.all()) expect(await img.getAttribute('srcset')).toContain('/_next/image');
+});

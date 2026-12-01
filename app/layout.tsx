@@ -9,8 +9,9 @@ import { pageMetadata, SITE_URL } from '@/lib/seo';
 import './globals.css';
 
 const body = Outfit({ subsets: ['latin'], variable: '--font-body', display: 'swap' });
-const serif = Cormorant_Garamond({ subsets: ['latin'], weight: ['500'], style: ['italic'], variable: '--font-serif', display: 'swap' });
-const mono = JetBrains_Mono({ subsets: ['latin'], weight: ['400', '500'], variable: '--font-mono', display: 'swap' });
+// Only the body font is preloaded; the gold italic word and the small labels can arrive a moment later, so the hero photo loads first.
+const serif = Cormorant_Garamond({ subsets: ['latin'], weight: ['500'], style: ['italic'], variable: '--font-serif', display: 'swap', preload: false });
+const mono = JetBrains_Mono({ subsets: ['latin'], weight: ['400', '500'], variable: '--font-mono', display: 'swap', preload: false });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

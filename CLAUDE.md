@@ -66,7 +66,7 @@ Light and dark mode, chosen by the device and switchable (saved in a `theme` coo
 --card          #FFFFFF     #0D1B3E    cards
 --text          #0D1B3E     #F1EDE6    text
 --muted         #4A5468     #A9B0BF    secondary text
---gold-text     #9A7C22     #DCC377    small gold text (passes contrast)
+--gold-text     #856918     #DCC377    small gold text (AA at 12px on paper and white)
 --gold-line     #C9A84C     #DCC377    thin rules and marks only
 --green         #2E7D5B     #4FB286    positive change only
 ```
