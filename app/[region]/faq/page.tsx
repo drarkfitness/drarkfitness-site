@@ -1,4 +1,6 @@
 import FaqList from '@/components/FaqList';
+import JsonLd from '@/components/JsonLd';
+import { faqSchema } from '@/lib/schema';
 import WhatsAppLink from '@/components/WhatsAppLink';
 import { getFaqs, getSettings } from '@/lib/data';
 import { formatPrice, type Region } from '@/lib/region';
@@ -17,6 +19,7 @@ export default async function FaqPage({ params }: { params: Promise<{ region: Re
   const groups = [...FAQ_GROUPS, ...new Set(faqs.map((f) => f.group).filter((g) => !known.has(g)))];
   return (
     <main className="wrap prose-wide">
+      {faqs.length > 0 && <JsonLd data={faqSchema(faqs, price)} />}
       <h1>Questions</h1>
       {groups.map((g) => {
         const items = faqs.filter((f) => f.group === g);

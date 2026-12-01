@@ -1,5 +1,7 @@
 import { notFound } from 'next/navigation';
+import JsonLd from '@/components/JsonLd';
 import MarkdownPage from '@/components/MarkdownPage';
+import { serviceSchema } from '@/lib/schema';
 import WhatsAppLink from '@/components/WhatsAppLink';
 import { getPage, getSettings } from '@/lib/data';
 import { formatDate } from '@/lib/format';
@@ -19,6 +21,7 @@ export default async function ProgramPage({ params }: { params: Promise<{ region
   const open = settings.doorsOpen && (settings.placesLeft ?? 0) > 0;
   return (
     <main>
+      <JsonLd data={serviceSchema(settings, region)} />
       <MarkdownPage page={page}>
         <section className="program-price">
           <h2>Price</h2>

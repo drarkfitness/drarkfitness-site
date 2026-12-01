@@ -1,6 +1,8 @@
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import EducationalEnd from './EducationalEnd';
+import JsonLd from './JsonLd';
+import { medicalPageSchema } from '@/lib/schema';
 import MarkdownPage from './MarkdownPage';
 import { getPage, getSettings } from '@/lib/data';
 import { RELATED } from '@/lib/medical';
@@ -17,6 +19,7 @@ export default async function EducationalPage({ slug, relatedKey }: { slug: stri
   if (!page) notFound();
   return (
     <main>
+      <JsonLd data={medicalPageSchema(page)} />
       <MarkdownPage page={page}>
         <EducationalEnd related={RELATED[relatedKey]} whatsapp={settings.whatsapp} page={slug.replace('/', '-')} />
       </MarkdownPage>

@@ -1,5 +1,7 @@
 import { notFound } from 'next/navigation';
+import JsonLd from '@/components/JsonLd';
 import MarkdownPage from '@/components/MarkdownPage';
+import { personSchema } from '@/lib/schema';
 import WhatsAppLink from '@/components/WhatsAppLink';
 import YouTubeLite from '@/components/YouTubeLite';
 import { getPage, getSettings } from '@/lib/data';
@@ -14,6 +16,7 @@ export default async function AboutPage() {
   if (!page) notFound();
   return (
     <main>
+      <JsonLd data={personSchema(settings)} />
       <MarkdownPage
         page={page}
         lead={

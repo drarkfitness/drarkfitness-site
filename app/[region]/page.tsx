@@ -1,4 +1,6 @@
 import Hero from '@/components/home/Hero';
+import JsonLd from '@/components/JsonLd';
+import { businessSchema, personSchema } from '@/lib/schema';
 import { Guarantee, HowItWorks, Includes, Price, Questions, Results, ToolsRow, WhoFor, WhyDrArk } from '@/components/home/Sections';
 import { getFaqs, getResources, getResults, getSettings } from '@/lib/data';
 import { formatPrice, type Region } from '@/lib/region';
@@ -14,6 +16,8 @@ export default async function Home({ params }: { params: Promise<{ region: Regio
   const price = formatPrice(region, settings);
   return (
     <main>
+      <JsonLd data={personSchema(settings)} />
+      <JsonLd data={businessSchema(settings)} />
       <Hero whatsapp={settings.whatsapp} photo={settings.photoHero} />
       <Results results={results} />
       <WhyDrArk video={settings.welcomeVideo} />

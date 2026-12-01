@@ -30,3 +30,30 @@ test('sitemap lists published pages only, without region prefixes', async ({ req
   expect(xml).not.toContain('/method<');
   expect(xml).not.toMatch(/\/(sa|intl)(\/|<)/);
 });
+
+const ldTypes = async (page: import('@playwright/test').Page) =>
+  (await page.locator('script[type="application/ld+json"]').allTextContents()).map((t) => JSON.parse(t)['@type']);
+
+test('structured data: person and business on home, service on program, FAQ page on questions, medical page on conditions', async ({ browser }) => {
+  const ctx = await browser.newContext({ javaScriptEnabled: false, extraHTTPHeaders: { 'x-fixture': 'default' } });
+  const page = await ctx.newPage();
+  await page.goto('/');
+  expect(await ldTypes(page)).toEqual(expect.arrayContaining(['Person', 'ProfessionalService']));
+  await page.goto('/program');
+  expect(await ldTypes(page)).toContain('Service');
+  await page.goto('/faq');
+  expect(await ldTypes(page)).toContain('FAQPage');
+  await page.goto('/conditions/pcos');
+  expect(await ldTypes(page)).toContain('MedicalWebPage');
+  await ctx.close();
+});
+
+test('llms.txt and llms-full.txt are served as plain text', async ({ request }) => {
+  const short = await request.get('/llms.txt', { headers: { 'x-fixture': 'default' } });
+  expect(short.headers()['content-type']).toContain('text/plain');
+  expect(await short.text()).toContain('USD 499 for clients everywhere else');
+  const full = await (await request.get('/llms-full.txt', { headers: { 'x-fixture': 'default' } })).text();
+  expect(full).toContain('# The 16-Week Rebuild');
+  expect(full).toContain('Follow at least 80% of your plan for 16 weeks');
+  expect(full).not.toContain('{#guarantee}');
+});
