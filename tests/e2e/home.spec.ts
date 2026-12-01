@@ -116,3 +116,44 @@ test('ask-your-AI section: copy prompt comes first, then the three services', as
   expect(await page.evaluate(() => navigator.clipboard.readText())).toContain('Do not assume the website');
   await ctx.close();
 });
+
+test('hero photo is a real, prioritized, responsive image', async ({ page }) => {
+  await page.goto('/');
+  const img = page.locator('[data-section="hero"] img');
+  await expect(img).toHaveCount(1);
+  await expect(img).toHaveAttribute('fetchpriority', 'high');
+  await expect(img).not.toHaveAttribute('loading', 'lazy');
+  expect(await img.getAttribute('srcset')).toContain('w=');
+  expect(await img.getAttribute('sizes')).toBeTruthy();
+});
+
+test('on a 390x844 phone the headline and the WhatsApp button are on the first screen', async ({ browser }) => {
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  const page = await ctx.newPage();
+  await page.goto('/');
+  for (const sel of ['[data-section="hero"] h1', '[data-section="hero"] a[data-variant="primary"]']) {
+    const box = await page.locator(sel).boundingBox();
+    expect(box && box.y + box.height).toBeLessThanOrEqual(844);
+  }
+  await ctx.close();
+});
+
+test('only one filled WhatsApp button on the first screen', async ({ page }) => {
+  await page.goto('/');
+  const height = page.viewportSize()!.height;
+  let inView = 0;
+  for (const a of await page.locator('a[data-variant="primary"]').all()) {
+    const b = await a.boundingBox();
+    if (b && b.y < height) inView++;
+  }
+  expect(inView).toBe(1);
+});
+
+test('no hero photo means a clean text-only band', async ({ browser }) => {
+  const ctx = await browser.newContext({ extraHTTPHeaders: { 'x-fixture': 'empty' } });
+  const page = await ctx.newPage();
+  await page.goto('/');
+  await expect(page.locator('[data-section="hero"] img')).toHaveCount(0);
+  await expect(page.locator('[data-section="hero"] h1')).toBeVisible();
+  await ctx.close();
+});

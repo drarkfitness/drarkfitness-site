@@ -4,6 +4,11 @@ import type { NextConfig } from 'next';
 // (unstable_cache + revalidateTag), which persists across deployments.
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // The hero photo comes from the website's Supabase storage; Next serves it resized, in AVIF or WebP.
+  images: {
+    formats: ['image/avif', 'image/webp'],
+    remotePatterns: [{ protocol: 'https', hostname: 'sexvpekhjeweykcibhmr.supabase.co', pathname: '/storage/v1/object/public/**' }],
+  },
   // Most visitors arrive once from Instagram on mobile data, so inlining the small stylesheet speeds up first paint.
   experimental: { inlineCss: true },
 };
