@@ -1,4 +1,5 @@
 import Hero from '@/components/home/Hero';
+import AskYourAi from '@/components/home/AskYourAi';
 import JsonLd from '@/components/JsonLd';
 import { businessSchema, personSchema } from '@/lib/schema';
 import { Guarantee, HowItWorks, Includes, Price, Questions, Results, ToolsRow, WhoFor, WhyDrArk } from '@/components/home/Sections';
@@ -28,6 +29,7 @@ export default async function Home({ params }: { params: Promise<{ region: Regio
       <Price settings={settings} price={price.full} split={price.split} />
       <Questions faqs={faqs} price={price.full} />
       <ToolsRow hasResources={resources.length > 0} />
+      <AskYourAi />
     </main>
   );
 }

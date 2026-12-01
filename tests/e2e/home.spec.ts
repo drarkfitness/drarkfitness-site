@@ -7,7 +7,7 @@ async function rawHtml(browser: Browser, fixture = 'default', country = 'GB') {
   return { page, ctx };
 }
 
-const ORDER = ['hero', 'results', 'why', 'who', 'how', 'include', 'guarantee', 'price', 'faq', 'tools'];
+const ORDER = ['hero', 'results', 'why', 'who', 'how', 'include', 'guarantee', 'price', 'faq', 'tools', 'ai'];
 
 test('raw HTML holds the headline, identity line, price and every home FAQ answer', async ({ browser }) => {
   const { page, ctx } = await rawHtml(browser);
@@ -97,5 +97,22 @@ test('the YouTube video loads only a thumbnail until tapped', async ({ browser }
   await expect(why.locator('iframe')).toHaveCount(0);
   await why.getByRole('button', { name: /play/i }).click();
   await expect(why.locator('iframe[src*="youtube-nocookie.com/embed/dQw4w9WgXcQ"]')).toHaveCount(1);
+  await ctx.close();
+});
+
+test('ask-your-AI section: copy prompt comes first, then the three services', async ({ browser }) => {
+  const ctx = await browser.newContext({ extraHTTPHeaders: { 'x-fixture': 'default' }, permissions: ['clipboard-read', 'clipboard-write'] });
+  const page = await ctx.newPage();
+  await page.goto('/');
+  const ai = page.locator('[data-section="ai"]');
+  await expect(ai).toContainText('Want a second opinion?');
+  const controls = ai.locator('button, a');
+  await expect(controls.first()).toHaveText('Copy review prompt');
+  await expect(ai.locator('a[href^="https://chatgpt.com/?q="]')).toHaveCount(1);
+  await expect(ai.locator('a[href^="https://claude.ai/new?q="]')).toHaveCount(1);
+  await expect(ai.locator('a[href^="https://www.perplexity.ai/search?q="]')).toHaveCount(1);
+  await controls.first().click();
+  await expect(ai).toContainText('Copied');
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toContain('Do not assume the website');
   await ctx.close();
 });

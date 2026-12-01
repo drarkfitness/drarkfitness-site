@@ -199,3 +199,6 @@ main { position: relative; z-index: 1; }
 .resource-list li { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 16px; border: 1px solid var(--line); border-radius: 4px; background: var(--card); }
 .resource-list p { margin: 4px 0 0; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.as-button { background: none; border: 0; padding: 0; font: inherit; cursor: pointer; }
+.ai-controls a { color: var(--muted); }
+.ai-controls a:hover { color: var(--text); }
