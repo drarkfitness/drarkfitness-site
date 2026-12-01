@@ -182,3 +182,15 @@ main { position: relative; z-index: 1; }
 .filters a[aria-current='page'] { border-color: var(--gold-line); color: var(--text); }
 .faq-group h2 { margin-top: 40px; font-size: 1.3rem; }
 .page-end { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--line); }
+
+/* Tools */
+.tool form { display: grid; gap: 14px; max-width: 420px; margin: 24px 0; }
+.field { display: grid; gap: 6px; border: 0; padding: 0; margin: 0; }
+.field span, .field legend { font-size: 14px; color: var(--muted); }
+.field input[type='number'], .field select { min-height: 44px; padding: 0 12px; border-radius: 4px; border: 1px solid var(--line-strong); background: var(--card); color: var(--text); font: inherit; }
+.field label { display: inline-flex; gap: 8px; align-items: center; margin-right: 18px; min-height: 44px; }
+.tool .btn { justify-self: start; cursor: pointer; }
+.tool-result { padding: 20px; border: 1px solid var(--line); border-left: 2px solid var(--gold-line); border-radius: 4px; background: var(--card); }
+.tool-error { color: #b3261e; }
+:root[data-theme='dark'] .tool-error { color: #f2b8b5; }
+.tool-list { list-style: none; padding: 0; display: grid; gap: 18px; }
