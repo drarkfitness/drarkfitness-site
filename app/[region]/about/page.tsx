@@ -3,6 +3,9 @@ import MarkdownPage from '@/components/MarkdownPage';
 import WhatsAppLink from '@/components/WhatsAppLink';
 import YouTubeLite from '@/components/YouTubeLite';
 import { getPage, getSettings } from '@/lib/data';
+import { pageMetadata } from '@/lib/seo';
+
+export const metadata = pageMetadata("/about", "About Dr. ARK | Dr. Abdur Rehman Khan", "Dr. Abdur Rehman Khan (Dr. ARK): MBBS, PMDC 829867-03-M, NASM Certified Personal Trainer and Precision Nutrition coach in Peshawar.");
 
 export const revalidate = 3600;
 

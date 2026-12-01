@@ -11,6 +11,7 @@ export interface DataSource {
   faqs(): Promise<Row[]>;
   resources(): Promise<Row[]>;
   page(slug: string): Promise<Row | null>;
+  publishedSlugs(): Promise<string[]>;
 }
 
 async function rowsOf<T>(q: PromiseLike<{ data: T[] | null; error: { message: string } | null }>): Promise<T[]> {
@@ -27,6 +28,7 @@ export function createSupabaseSource(client: SupabaseClient): DataSource {
     faqs: () => rowsOf(client.from('faqs').select('*').eq('published', true).eq('site_version', 2).order('sort_order')),
     resources: () => rowsOf(client.from('resources').select('*').eq('published', true)),
     page: async (slug) => (await rowsOf<Row>(client.from('content').select('*').eq('slug', slug).eq('status', 'published').limit(1)))[0] ?? null,
+    publishedSlugs: async () => (await rowsOf<{ slug: string }>(client.from('content').select('slug').eq('status', 'published'))).map((r) => r.slug),
   };
 }
 
@@ -42,5 +44,6 @@ export function createFixtureSource(name: string): DataSource {
     faqs: async () => load().faqs,
     resources: async () => load().resources,
     page: async (slug) => load().content.find((c) => c.slug === slug) ?? null,
+    publishedSlugs: async () => load().content.filter((c) => c.status === 'published').map((c) => String(c.slug)),
   };
 }

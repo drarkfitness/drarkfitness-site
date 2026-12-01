@@ -4,6 +4,9 @@ import WhatsAppLink from '@/components/WhatsAppLink';
 import { getPage, getSettings } from '@/lib/data';
 import { formatDate } from '@/lib/format';
 import { formatPrice, type Region } from '@/lib/region';
+import { pageMetadata } from '@/lib/seo';
+
+export const metadata = pageMetadata("/program", "The 16-Week Rebuild | Dr. ARK", "Everything the 16-Week Rebuild includes: a doctor's review, a desi food plan, training, weekly reviews in ARK OS, and a refund guarantee.");
 
 export const revalidate = 3600;
 

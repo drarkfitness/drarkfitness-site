@@ -3,8 +3,10 @@ import ResultCard from '@/components/ResultCard';
 import WhatsAppLink from '@/components/WhatsAppLink';
 import { getResults, getSettings } from '@/lib/data';
 import { GOALS } from '@/lib/goals';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata = { title: 'Client results | Dr. ARK' };
+export const metadata = pageMetadata("/results", "Client results | Dr. ARK", "Real client results from the 16-Week Rebuild, shared with written consent: starting point, what changed and the numbers.");
+
 
 export default async function ResultsPage({ searchParams }: { searchParams: Promise<{ goal?: string }> }) {
   const { goal } = await searchParams;

@@ -3,9 +3,11 @@ import WhatsAppLink from '@/components/WhatsAppLink';
 import { getFaqs, getSettings } from '@/lib/data';
 import { formatPrice, type Region } from '@/lib/region';
 import { FAQ_GROUPS } from '@/lib/goals';
+import { pageMetadata } from '@/lib/seo';
+
+export const metadata = pageMetadata("/faq", "Questions | Dr. ARK", "Answers about the 16-Week Rebuild: food, training, medicines, blood tests, price, the guarantee and coaching from abroad.");
 
 export const revalidate = 3600;
-export const metadata = { title: 'Questions | Dr. ARK' };
 
 export default async function FaqPage({ params }: { params: Promise<{ region: Region }> }) {
   const { region } = await params;

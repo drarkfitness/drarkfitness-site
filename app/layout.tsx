@@ -5,6 +5,7 @@ import Footer from '@/components/Footer';
 import Effects from '@/components/Effects';
 import Analytics from '@/components/Analytics';
 import { getSettings } from '@/lib/data';
+import { pageMetadata, SITE_URL } from '@/lib/seo';
 import './globals.css';
 
 const body = Outfit({ subsets: ['latin'], variable: '--font-body', display: 'swap' });
@@ -12,8 +13,12 @@ const serif = Cormorant_Garamond({ subsets: ['latin'], weight: ['500'], style: [
 const mono = JetBrains_Mono({ subsets: ['latin'], weight: ['400', '500'], variable: '--font-mono', display: 'swap' });
 
 export const metadata: Metadata = {
-  title: "Dr. ARK | Doctor-led metabolic health coaching",
-  description: 'Doctor-led coaching for insulin resistance, prediabetes, PCOS and fatty liver, on the food you already eat.',
+  metadataBase: new URL(SITE_URL),
+  ...pageMetadata(
+    '/',
+    'Dr. ARK | Doctor-led metabolic health coaching for South Asians',
+    'Doctor-led lifestyle coaching for insulin resistance, prediabetes, PCOS and fatty liver, on the food you already eat. In Pakistan or anywhere in the world.',
+  ),
 };
 
 // Runs before first paint: cookie wins, otherwise the device setting.

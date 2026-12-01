@@ -52,3 +52,9 @@ export async function getPage(slug: string): Promise<Page | null> {
     revalidate: HOUR,
   })();
 }
+
+const cachedSlugs = unstable_cache(async () => live().publishedSlugs(), ['slugs'], { tags: ['content'], revalidate: HOUR });
+
+export async function getPublishedSlugs(): Promise<string[]> {
+  return FIXTURE ? (await fixture()).publishedSlugs() : cachedSlugs();
+}
