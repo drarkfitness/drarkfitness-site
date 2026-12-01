@@ -3,7 +3,8 @@ import { Outfit, Cormorant_Garamond, JetBrains_Mono } from 'next/font/google';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import Effects from '@/components/Effects';
-import { DEFAULT_WHATSAPP } from '@/lib/site';
+import Analytics from '@/components/Analytics';
+import { getSettings } from '@/lib/data';
 import './globals.css';
 
 const body = Outfit({ subsets: ['latin'], variable: '--font-body', display: 'swap' });
@@ -18,7 +19,8 @@ export const metadata: Metadata = {
 // Runs before first paint: cookie wins, otherwise the device setting.
 const themeScript = `(function(){try{var m=document.cookie.match(/(?:^|; )theme=(light|dark)/);var t=m?m[1]:(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t;}catch(e){}})();`;
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const settings = await getSettings();
   return (
     <html lang="en" className={`${body.variable} ${serif.variable} ${mono.variable}`} suppressHydrationWarning>
       <head>
@@ -26,7 +28,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body>
         <Effects />
-        <Header whatsappHref={`https://wa.me/${DEFAULT_WHATSAPP}`} />
+        <Analytics />
+        <Header whatsapp={settings.whatsapp} />
         {children}
         <Footer />
       </body>

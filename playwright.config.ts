@@ -11,7 +11,7 @@ export default defineConfig({
     { name: 'desktop', use: { ...devices['Desktop Chrome'] } },
   ],
   webServer: {
-    command: `DATA_SOURCE=fixture npm run build && DATA_SOURCE=fixture npx next start -p ${PORT}`,
+    command: `NEXT_PUBLIC_TRACKING_OFF=1 DATA_SOURCE=fixture npm run build && DATA_SOURCE=fixture npx next start -p ${PORT}`,
     url: `http://localhost:${PORT}`,
     reuseExistingServer: true,
     timeout: 240_000,

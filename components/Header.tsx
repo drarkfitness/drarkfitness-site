@@ -1,8 +1,9 @@
 import Link from 'next/link';
 import { NAV } from '@/lib/site';
 import ThemeToggle from './ThemeToggle';
+import WhatsAppLink from './WhatsAppLink';
 
-export default function Header({ whatsappHref }: { whatsappHref: string }) {
+export default function Header({ whatsapp }: { whatsapp: string }) {
   return (
     <header className="site-header">
       <div className="wrap bar">
@@ -14,7 +15,7 @@ export default function Header({ whatsappHref }: { whatsappHref: string }) {
         </nav>
         <div className="header-actions">
           <ThemeToggle />
-          <a className="btn header-wa" href={whatsappHref} target="_blank" rel="noopener">WhatsApp</a>
+          <WhatsAppLink number={whatsapp} className="header-wa">WhatsApp</WhatsAppLink>
         </div>
       </div>
       <nav className="mobile-nav" aria-label="Sections">
