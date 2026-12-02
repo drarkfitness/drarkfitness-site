@@ -130,7 +130,7 @@ end $$;
 revoke all on function public.content_step(text, text[], text) from public, anon, authenticated;
 
 create or replace function public.content_submit(p_slug text) returns text
-  language sql security definer set search_path = public as $$ select public.content_step(p_slug, array['draft'], 'pending') $$;
+  language sql security definer set search_path = public as $$ select public.content_step(p_slug, array['draft', 'archived'], 'pending') $$;
 create or replace function public.content_approve(p_slug text) returns text
   language sql security definer set search_path = public as $$ select public.content_step(p_slug, array['pending'], 'approved') $$;
 create or replace function public.content_publish(p_slug text) returns text

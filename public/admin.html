@@ -250,35 +250,8 @@ textarea.grow{min-height:200px;overflow:hidden}
   <!-- SETTINGS -->
   <section class="panel" id="p-settings">
     <h2>Website</h2>
-    <p class="sub">Price, contact details and your photos.</p>
+    <p class="sub">Contact details, links and your photos.</p>
     <div class="msg" id="setMsg"></div>
-
-    <div class="card">
-      <h3>Pricing (new website)</h3>
-      <p class="hint" style="margin-top:0">Visitors in South Asia (PK, IN, BD, LK, NP) see the rupee price. Everyone else sees the dollar price. Each visitor sees one price only. Numbers only, no commas.</p>
-      <div class="row2">
-        <div><label>Rupee price (full)</label><input id="s-v2_price_pkr" inputmode="numeric" placeholder="80000"></div>
-        <div><label>Rupee price (each of 2 payments)</label><input id="s-v2_price_pkr_split" inputmode="numeric" placeholder="42500"></div>
-      </div>
-      <div class="row2">
-        <div><label>Dollar price (full)</label><input id="s-v2_price_usd" inputmode="numeric" placeholder="499"></div>
-        <div><label>Dollar price (each of 2 payments)</label><input id="s-v2_price_usd_split" inputmode="numeric" placeholder="265"></div>
-      </div>
-    </div>
-
-    <div class="card">
-      <h3>Next cohort</h3>
-      <label>Doors</label>
-      <select id="s-doors_open">
-        <option value="false">Closed: show "Join the waiting list"</option>
-        <option value="true">Open: show the start date and places available</option>
-      </select>
-      <div class="row2">
-        <div><label>Start date</label><input id="s-next_start_date" type="date"></div>
-        <div><label>Places currently available</label><input id="s-places_left" inputmode="numeric"></div>
-      </div>
-      <p class="hint">Places are hidden automatically when doors are closed or places reach 0.</p>
-    </div>
 
     <div class="card">
       <h3>Contact</h3>
@@ -357,7 +330,16 @@ textarea.grow{min-height:200px;overflow:hidden}
         <option value="diet_chart">Diet chart</option>
         <option value="course_link">Course link</option>
         <option value="video">Video</option>
+        <option value="checklist">Checklist</option>
+        <option value="book">Book</option>
+        <option value="guideline">Guideline</option>
+        <option value="website">Website</option>
         <option value="other">Other</option>
+      </select>
+      <label>Section</label>
+      <select id="r-section">
+        <option value="download">PDFs and checklists (your own)</option>
+        <option value="recommended">Recommended (someone else's book, course, guideline or website)</option>
       </select>
       <label>Upload a file</label><input type="file" id="r-file">
       <label>Or paste a link</label><input id="r-link" placeholder="https://">
@@ -370,7 +352,7 @@ textarea.grow{min-height:200px;overflow:hidden}
   <!-- PAGES -->
   <section class="panel" id="p-pages">
     <h2>Pages</h2>
-    <p class="sub">Long page text. Nothing goes live until you publish it. Publishing records you as the reviewer, with a review due in 12 months.</p>
+    <p class="sub">Each page has a draft (what you edit here) and a live version (what visitors see). Steps: Save draft, Submit for review, Approve, Publish. Editing never changes the live page until you publish again. Publishing records you as the reviewer, with a review due in 12 months.</p>
     <div class="msg" id="pageMsg"></div>
     <div id="pageList"></div>
   </section>
@@ -1127,7 +1109,7 @@ $('addRes').onclick = async () => {
 };
 
 /* ---------- faqs ---------- */
-const FAQ_GROUPS = ['The program','Food','Training','Medical','Price and payment','Living abroad'];
+const FAQ_GROUPS = ['About Dr. ARK','Coaching','Food','Training','Medical','Living abroad'];
 async function loadFaqs(){
   const { data } = await sb.from('faqs').select('*').eq('site_version', 2).order('sort_order');
   if(!data || !data.length){ $('faqList').innerHTML='<div class="empty">No questions yet.</div>'; return; }
@@ -1169,12 +1151,13 @@ window.delFaq = async id => {
   savedMessage($('faqMsg'), ['faqs']);
 };
 $('addFaq').onclick = async () => {
-  await sb.from('faqs').insert({ question:'New question', answer:'Answer here', sort_order:99, published:false, site_version:2, group_name:'The program', show_on_home:false });
+  await sb.from('faqs').insert({ question:'New question', answer:'Answer here', sort_order:99, published:false, site_version:2, group_name:'Coaching', show_on_home:false });
   loadFaqs();
 };
 
 /* ---------- settings ---------- */
-const KEYS = ['v2_price_pkr','v2_price_pkr_split','v2_price_usd','v2_price_usd_split','doors_open','next_start_date','places_left','whatsapp_number','whatsapp_display','email','instagram','tiktok','youtube','facebook','linkedin','city','video_url','photo_hero','photo_about'];
+// Price, cohort and places settings were retired in December 2026 and are no longer saved or shown.
+const KEYS = ['whatsapp_number','whatsapp_display','email','instagram','tiktok','youtube','facebook','linkedin','city','video_url','photo_hero','photo_about'];
 
 /* crop state for Dr. ARK's own two photos, kept in site_content keys */
 const heroCrop  = { zoom:1, x:0, y:0 };
@@ -1371,6 +1354,7 @@ async function loadResources(){
       <label>Title</label><input value="${esc(r.title)}" data-rs="${r.id}" data-f="title">
       <label>Description</label><input value="${esc(r.description)}" data-rs="${r.id}" data-f="description">
       <label>Link</label><input value="${esc(r.file_url || r.link_url)}" data-rs="${r.id}" data-f="${r.file_url ? 'file_url' : 'link_url'}">
+      <label>Section</label><select data-rs="${r.id}" data-f="section"><option value="download" ${r.section!=='recommended'?'selected':''}>PDFs and checklists</option><option value="recommended" ${r.section==='recommended'?'selected':''}>Recommended</option></select>
       <label>Order</label><input type="number" value="${r.sort_order||0}" data-rs="${r.id}" data-f="sort_order" style="max-width:110px">
       <label style="display:flex;gap:10px;align-items:center;text-transform:none;letter-spacing:0;font-family:var(--body);font-size:15px;color:var(--navy);margin-bottom:14px">
         <input type="checkbox" style="width:20px;margin:0" ${r.published?'checked':''} data-rs="${r.id}" data-f="published"> Show on website
@@ -1384,7 +1368,7 @@ async function loadResources(){
 $('r-add').onclick = async () => {
   const title = $('r-title').value.trim();
   if(!title){ flash($('resoMsg'), 'Add a title first.', false); return; }
-  const row = { title, description: $('r-description').value.trim() || null, type: $('r-type').value, published: false };
+  const row = { title, description: $('r-description').value.trim() || null, type: $('r-type').value, section: $('r-section').value, published: false };
   try{
     const f = $('r-file').files[0];
     if(f){ flash($('resoMsg'),'Uploading...'); row.file_url = await uploadFile(f); }
@@ -1411,36 +1395,50 @@ window.delResource = async id => {
   await sb.from('resources').delete().eq('id', id); loadResources(); refreshSite(['resources']);
 };
 
-/* ---------- pages (long text, medical review) ---------- */
-const STATUS_LABEL = { draft:'Draft', pending:'Waiting for your review', approved:'Approved', published:'Live', archived:'Archived' };
-const isoDay = d => d.toISOString().slice(0,10);
+/* ---------- pages (draft and live versions, review steps enforced by the database) ---------- */
+const STATUS_LABEL = { draft:'Draft', pending:'Waiting for your review', approved:'Approved, not yet live', published:'Live', archived:'Archived' };
+// The one next step for each state; the database refuses anything else.
+const NEXT_STEP = { draft:['content_submit','Submit for review'], archived:['content_submit','Submit for review'], pending:['content_approve','Approve'], approved:['content_publish','Publish'] };
 async function loadPages(){
   const { data } = await sb.from('content').select('*').order('slug');
   if(!data || !data.length){ $('pageList').innerHTML='<div class="empty">No pages yet.</div>'; return; }
   window._pages = data;
-  $('pageList').innerHTML = data.map(pg => `
-    <div class="card">
+  $('pageList').innerHTML = data.map(pg => {
+    const step = NEXT_STEP[pg.status];
+    const liveNote = pg.published_md && pg.status !== 'published' && pg.status !== 'archived'
+      ? '<p class="hint">This page is live. The live version stays unchanged until you publish again.</p>' : '';
+    return `
+    <div class="card" data-page="${esc(pg.slug)}">
       <h3 style="margin-bottom:4px">${esc(pg.title)}</h3>
       <p class="hint" style="margin-top:0">/${esc(pg.slug)} · ${STATUS_LABEL[pg.status] || esc(pg.status)}${pg.reviewed_at ? ' · reviewed ' + esc(pg.reviewed_at) + ', next review ' + esc(pg.next_review_at) : ''}</p>
-      <details><summary>Read the text</summary><pre style="white-space:pre-wrap;font-family:var(--body);font-size:14px">${esc(pg.body_md)}</pre></details>
+      ${liveNote}
+      <label>Title</label><input value="${esc(pg.title)}" data-pg="${pg.id}" data-f="title">
+      <label>Short description</label><input value="${esc(pg.description)}" data-pg="${pg.id}" data-f="description">
+      <label>Text (markdown)</label><textarea rows="14" data-pg="${pg.id}" data-f="body_md">${esc(pg.body_md)}</textarea>
       <div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap">
-        ${pg.status !== 'published' ? `<button class="btn sm" onclick="setPage('${pg.id}','published')">Publish</button>` : ''}
-        ${pg.status === 'pending' ? `<button class="btn ghost sm" onclick="setPage('${pg.id}','approved')">Approve, publish later</button>` : ''}
-        ${pg.status === 'published' ? `<button class="btn danger" onclick="setPage('${pg.id}','draft')">Take offline</button>` : ''}
+        <button class="btn ghost sm" onclick="savePageDraft('${pg.id}')">Save draft</button>
+        ${step ? `<button class="btn sm" data-step onclick="pageStep('${pg.id}','${step[0]}')">${step[1]}</button>` : ''}
+        ${pg.status !== 'archived' ? `<button class="btn danger" onclick="pageStep('${pg.id}','content_archive')">Archive</button>` : ''}
       </div>
-    </div>`).join('');
+    </div>`;
+  }).join('');
 }
-window.setPage = async (id, status) => {
+window.savePageDraft = async id => {
+  const patch = {};
+  document.querySelectorAll(`[data-pg="${id}"]`).forEach(el => { patch[el.dataset.f] = el.value; });
+  const { error } = await sb.from('content').update({ title: patch.title, description: patch.description || null, body_md: patch.body_md }).eq('id', id);
+  if(error){ flash($('pageMsg'), error.message, false); return; }
+  flash($('pageMsg'), 'Draft saved. The live page has not changed.', true);
+  loadPages();
+};
+window.pageStep = async (id, fn) => {
   const pg = (window._pages || []).find(x => x.id === id); if(!pg) return;
-  const patch = { status, updated_at: new Date().toISOString() };
-  if(status === 'published' || status === 'approved'){
-    const now = new Date(); const next = new Date(now); next.setFullYear(now.getFullYear() + 1);
-    Object.assign(patch, { reviewed_by:'Dr. Abdur Rehman Khan', reviewed_at: isoDay(now), next_review_at: isoDay(next) });
-  }
-  const { error } = await sb.from('content').update(patch).eq('id', id);
+  if(fn === 'content_archive' && !confirm('Archive this page? It will no longer be on the website.')) return;
+  const { error } = await sb.rpc(fn, { p_slug: pg.slug });
   if(error){ flash($('pageMsg'), error.message, false); return; }
   loadPages();
-  savedMessage($('pageMsg'), ['content', 'content:' + pg.slug]);
+  if(fn === 'content_publish' || fn === 'content_archive') savedMessage($('pageMsg'), ['content', 'content:' + pg.slug]);
+  else flash($('pageMsg'), fn === 'content_submit' ? 'Submitted for review.' : 'Approved. Publish it when you are ready.', true);
 };
 
 /* ---------- change log ---------- */

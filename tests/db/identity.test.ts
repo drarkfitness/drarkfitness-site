@@ -144,6 +144,15 @@ describe('the review gate', () => {
     await expect(db.query(`update public.content set published_md = 'sneaky' where slug = 'about'`)).rejects.toThrow();
   });
 
+  it('an archived page can come back only through review', async () => {
+    await as('authenticated', ADMIN);
+    await db.query(`select public.content_archive('who-i-help/pcos')`);
+    await expect(db.query(`select public.content_publish('who-i-help/pcos')`)).rejects.toThrow();
+    await db.query(`select public.content_submit('who-i-help/pcos')`);
+    await as('postgres');
+    expect(await one(`select status from public.content where slug = 'who-i-help/pcos'`)).toEqual({ status: 'pending' });
+  });
+
   it('a signed-in user who is not the admin can neither move a page nor edit it', async () => {
     await as('authenticated', OTHER);
     await expect(db.query(`select public.content_submit('about')`)).rejects.toThrow();
