@@ -187,5 +187,6 @@ describe('the identity drafts (seed)', () => {
     expect(faqs.distinct_q).toBe(faqs.n);
     const groups = (await db.query<{ g: string }>(`select distinct group_name as g from public.faqs where site_version = 2 and question <> 'What does it cost?'`)).rows.map((r) => r.g);
     for (const g of groups) expect(['About Dr. ARK', 'Coaching', 'Food', 'Training', 'Medical', 'Living abroad']).toContain(g);
+    expect(await one(`select site_version from public.faqs where question = 'What does it cost?'`)).toEqual({ site_version: 1 });
   });
 });

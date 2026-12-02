@@ -61,7 +61,9 @@ describe("Dr. ARK's own copy", () => {
   });
 
   it('cites only sources already checked on PubMed', () => {
-    const dois = [...seed.matchAll(/doi\.org\/([^)\s]+)\)/g)].map((m) => m[1]);
+    // A DOI may contain brackets, e.g. 10.1016/S0140-6736(03)15268-3: read up to the ) that closes the markdown link.
+    const dois = [...seed.matchAll(/doi\.org\/(\S+?)\)(?=\s|$)/gm)].map((m) => m[1]);
+    expect(dois.length).toBeGreaterThan(3);
     for (const d of dois) expect(CHECKED_DOIS, d).toContain(d);
   });
 
