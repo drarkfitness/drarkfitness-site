@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint",
     "test": "vitest run --passWithNoTests",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "check:live": "node --experimental-strip-types --no-warnings scripts/check-live.mts"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.120.0",

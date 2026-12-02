@@ -66,3 +66,17 @@ test('contact puts WhatsApp first, Instagram second, and no street address', asy
   await expect(page.locator('main a[href*="instagram.com"]')).toHaveCount(1);
   await ctx.close();
 });
+
+test('topic pages carry breadcrumbs and a reviewed medical page in their search data', async ({ browser }) => {
+  const { page, ctx } = await open(browser, '/who-i-help/pcos');
+  const ld = (await page.locator('script[type="application/ld+json"]').allTextContents()).map((t) => JSON.parse(t));
+  const crumbs = ld.find((d) => d['@type'] === 'BreadcrumbList');
+  expect(crumbs.itemListElement.map((i: { name: string }) => i.name)).toEqual(['Home', 'Who I help', 'PCOS']);
+  expect(ld.find((d) => d['@type'] === 'MedicalWebPage')?.reviewedBy?.name).toBe('Dr. Abdur Rehman Khan');
+  await ctx.close();
+});
+
+test('the legacy guard covers the new pages through the sitemap', async ({ request }) => {
+  const xml = await (await request.get('/sitemap.xml')).text();
+  for (const p of ['/who-i-help', '/who-i-help/pcos', '/work-with-dr-ark', '/contact', '/resources']) expect(xml).toContain(`https://drarkfitness.com${p}<`);
+});

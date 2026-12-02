@@ -8,7 +8,7 @@ import YouTubeLite from '@/components/YouTubeLite';
 import { getPage, getSettings } from '@/lib/data';
 import { pageMetadata } from '@/lib/seo';
 
-export const metadata = pageMetadata("/about", "About Dr. ARK | Dr. Abdur Rehman Khan", "Dr. Abdur Rehman Khan (Dr. ARK): MBBS, PMDC 829867-03-M, NASM Certified Personal Trainer and Precision Nutrition coach in Peshawar.");
+export const metadata = pageMetadata("/about", "About Dr. ARK | Dr. Abdur Rehman Khan", "Dr. Abdur Rehman Khan (Dr. ARK): MBBS, PMDC 829867-03-M, NASM Certified Personal Trainer and Precision Nutrition Level 1. Doctor-led metabolic health and fat-loss coaching, online for South Asians in Pakistan and abroad.");
 
 export const revalidate = 3600;
 

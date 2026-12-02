@@ -2,7 +2,7 @@ import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import EducationalEnd from './EducationalEnd';
 import JsonLd from './JsonLd';
-import { medicalPageSchema } from '@/lib/schema';
+import { breadcrumbSchema, medicalPageSchema } from '@/lib/schema';
 import MarkdownPage from './MarkdownPage';
 import { getPage, getPublishedSlugs, getSettings } from '@/lib/data';
 import { isLive } from '@/lib/site';
@@ -24,6 +24,7 @@ export default async function EducationalPage({ slug, relatedKey }: { slug: stri
   return (
     <main>
       <JsonLd data={medicalPageSchema(page)} />
+      <JsonLd data={breadcrumbSchema(slug.startsWith('who-i-help/') ? [['Who I help', '/who-i-help'], [page.title, `/${slug}`]] : [[page.title, `/${slug}`]])} />
       <MarkdownPage page={page}>
         <EducationalEnd
           related={isLive(related.href, published) ? related : null}

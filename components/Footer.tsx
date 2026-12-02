@@ -8,7 +8,7 @@ export default function Footer({ published }: { published: readonly string[] }) 
         <div className="cols">
           <div>
             <p><strong>Dr. ARK Fitness</strong> by Dr. Abdur Rehman Khan (Dr. ARK)</p>
-            <p className="muted">Doctor-led metabolic health coaching for South Asians, in Pakistan and anywhere in the world. Coaching runs online from Peshawar.</p>
+            <p className="muted">Doctor-led metabolic health and fat-loss coaching. Online coaching for South Asians in Pakistan and abroad.</p>
             <p className="muted num" style={{ fontSize: 13 }}>MBBS, RMP · PMDC 829867-03-M · NASM Certified Personal Trainer · Precision Nutrition Level 1</p>
           </div>
           <ul>

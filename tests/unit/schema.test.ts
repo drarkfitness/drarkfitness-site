@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { personSchema, businessSchema, serviceSchema, faqSchema, medicalPageSchema } from '@/lib/schema';
+import { personSchema, businessSchema, serviceSchema, faqSchema, medicalPageSchema, breadcrumbSchema } from '@/lib/schema';
 import { buildLlmsTxt } from '@/lib/llms';
 import { settingsFromRows } from '@/lib/mappers';
 
@@ -73,5 +73,31 @@ describe('llms.txt', () => {
     expect(txt).toContain('https://drarkfitness.com/about)');
     expect(txt).not.toContain('https://drarkfitness.com/method');
     expect(txt).toContain('https://drarkfitness.com/results');
+  });
+});
+
+describe('search data for the identity site', () => {
+  it('describes Dr. ARK by what he helps with, with no street address', () => {
+    const p = personSchema(s) as Record<string, any>;
+    expect(p.knowsAbout).toEqual(expect.arrayContaining(['Fat loss', 'Metabolic health', 'Insulin resistance', 'PCOS', 'Fatty liver']));
+    expect(JSON.stringify(p)).not.toMatch(/Peshawar|addressLocality/);
+    expect(JSON.stringify(businessSchema(s))).not.toMatch(/Peshawar|addressLocality|offers|price/i);
+  });
+
+  it('marks condition topics as a medical condition, but not GLP-1 or fat loss', () => {
+    const page = (slug: string, title: string) => ({ slug, title, description: null, bodyMd: '', kind: 'topic' as const, reviewedBy: 'Dr. Abdur Rehman Khan', reviewedAt: '2026-12-02', nextReviewAt: '2027-12-02' });
+    expect((medicalPageSchema(page('who-i-help/pcos', 'PCOS')) as any).about).toMatchObject({ '@type': 'MedicalCondition', name: 'PCOS' });
+    expect((medicalPageSchema(page('who-i-help/glp-1', 'On GLP-1 medicines')) as any).about).toBeUndefined();
+    expect((medicalPageSchema(page('who-i-help/fat-loss', 'Fat loss')) as any).about).toBeUndefined();
+  });
+
+  it('builds breadcrumbs from home to the page', () => {
+    const b = breadcrumbSchema([['Who I help', '/who-i-help'], ['PCOS', '/who-i-help/pcos']]) as any;
+    expect(b['@type']).toBe('BreadcrumbList');
+    expect(b.itemListElement.map((i: { name: string; item: string; position: number }) => [i.position, i.name, i.item])).toEqual([
+      [1, 'Home', 'https://drarkfitness.com'],
+      [2, 'Who I help', 'https://drarkfitness.com/who-i-help'],
+      [3, 'PCOS', 'https://drarkfitness.com/who-i-help/pcos'],
+    ]);
   });
 });

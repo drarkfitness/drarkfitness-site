@@ -1,6 +1,8 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import JsonLd from '@/components/JsonLd';
 import PageHeader from '@/components/PageHeader';
+import { breadcrumbSchema } from '@/lib/schema';
 import { getPage, getPublishedSlugs } from '@/lib/data';
 import { pageMetadata } from '@/lib/seo';
 import { TOPICS } from '@/lib/topics';
@@ -16,6 +18,7 @@ export default async function WhoIHelp() {
   const [intro, ...pages] = await Promise.all([getPage('who-i-help'), ...live.map((t) => getPage(`who-i-help/${t.slug}`))]);
   return (
     <main>
+      <JsonLd data={breadcrumbSchema([['Who I help', '/who-i-help']])} />
       <PageHeader label="Who I help" title={intro?.title ?? 'Who I help'} lead={intro?.description ?? 'South Asian adults working on their weight and metabolic health, alongside their own doctor.'} />
       <div className="wrap prose">
         <ul className="topic-list">
