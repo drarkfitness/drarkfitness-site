@@ -1,4 +1,4 @@
-_Last updated: 1 December 2026_
+_Last updated: 2 December 2026_
 
 This policy explains what information Dr. ARK Fitness collects, why, what we do with it, and your choices. Dr. ARK Fitness is run by Dr. Abdur Rehman Khan (MBBS, RMP, PMDC Reg. No. 829867-03-M), based in Peshawar, Pakistan.
 
@@ -7,8 +7,7 @@ This policy explains what information Dr. ARK Fitness collects, why, what we do 
 ### When you use the website
 
 - **Page visits.** Each time a page is viewed we record the page, the time, whether you used a phone or a computer, and which page you came from or the link that brought you (for example Instagram or Google). This does not identify you by name.
-- **Country, for prices.** Our host, Vercel, tells the website which country your connection comes from so we can show the price for your region. We do not store it.
-- **Two small cookies.** One remembers whether you chose light or dark mode. One remembers where your visit started, for as long as your browser is open. A third is set only if you choose a currency yourself.
+- **Two small cookies.** One remembers whether you chose light or dark mode. One remembers where your visit started, for as long as your browser is open.
 - **The free calculators** work in your browser. The numbers you type are not sent to us or stored.
 
 ### When you message us on WhatsApp
@@ -21,7 +20,7 @@ To build a safe plan we collect more, including your medical history and conditi
 
 ## Why we collect it
 
-- To decide whether the program is right for you and to reply to you
+- To decide whether coaching is right for you and to reply to you
 - To build, review and adjust your plan if you join
 - To keep a record of your progress and the advice given to you
 - To meet professional record-keeping duties
@@ -29,7 +28,7 @@ To build a safe plan we collect more, including your medical history and conditi
 
 ## Who can see it
 
-Dr. Abdur Rehman Khan and, where needed, anyone helping to deliver your program, all of whom keep it confidential. We also use outside services:
+Dr. Abdur Rehman Khan and, where needed, anyone helping to deliver your coaching, all of whom keep it confidential. We also use outside services:
 
 - **WhatsApp (Meta)** for messages
 - **ARK OS**, our own app, for your plan, workouts and daily logs
@@ -58,7 +57,7 @@ You can ask us to tell you what we hold, correct it, delete it where we are not 
 
 ## Children
 
-Our programs are for adults. We do not knowingly collect information from anyone under 18.
+Coaching is for adults. We do not knowingly collect information from anyone under 18.
 
 ## Contact
 

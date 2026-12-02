@@ -227,8 +227,6 @@ main > .hero.has-photo:first-of-type { padding-top: 0; }
 @media (min-width: 900px) { .ticks.two { grid-template-columns: 1fr 1fr; column-gap: 40px; } }
 .steps { padding-left: 22px; display: grid; gap: 14px; }
 
-.price-line { font-size: 1.15rem; }
-.price-line .num { font-weight: 600; }
 
 .faq details { border-bottom: 1px solid var(--line); padding: 14px 0; }
 .faq summary { cursor: pointer; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
@@ -255,7 +253,6 @@ main > .page-header:first-of-type { padding-top: calc(var(--under-header) + clam
 .prose li { margin: 6px 0; }
 .prose-wide { padding-top: 40px; }
 .review-stamp { font-size: 13px; color: var(--muted); border-left: 2px solid var(--gold-line); padding-left: 12px; }
-.program-price { margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--line); }
 .about-media { display: grid; gap: 20px; margin: 24px 0; }
 .about-media img { width: 100%; max-width: 420px; border-radius: 4px; border: 1px solid var(--line); }
 .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0; }

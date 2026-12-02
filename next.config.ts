@@ -4,6 +4,15 @@ import type { NextConfig } from 'next';
 // (unstable_cache + revalidateTag), which persists across deployments.
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // The site used to keep price-region copies of each page under /sa and /intl; send any old link to the one real page.
+  async redirects() {
+    return [
+      { source: '/sa', destination: '/', permanent: true },
+      { source: '/intl', destination: '/', permanent: true },
+      { source: '/sa/:path*', destination: '/:path*', permanent: true },
+      { source: '/intl/:path*', destination: '/:path*', permanent: true },
+    ];
+  },
   // The hero photo comes from the website's Supabase storage; Next serves it resized, in AVIF or WebP.
   images: {
     formats: ['image/avif', 'image/webp'],

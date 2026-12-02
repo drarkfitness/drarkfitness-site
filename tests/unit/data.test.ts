@@ -1,17 +1,17 @@
 import { describe, it, expect } from 'vitest';
-import { settingsFromRows, resultFromRow, faqsFromRows, parsePrice } from '@/lib/mappers';
+import { settingsFromRows, resultFromRow, faqsFromRows } from '@/lib/mappers';
 import { createSupabaseSource } from '@/lib/source';
 
 const rows = (o: Record<string, string>) => Object.entries(o).map(([key, value]) => ({ key, value }));
 
 describe('settingsFromRows', () => {
   it('v2 key wins over the base key', () => {
-    const s = settingsFromRows(rows({ price_usd: 'USD 300', v2_price_usd: '499' }));
-    expect(s.priceUsd).toBe(499);
+    const s = settingsFromRows(rows({ email: 'old@example.com', v2_email: 'new@example.com' }));
+    expect(s.email).toBe('new@example.com');
   });
 
   it('falls back to the base key when no v2 key exists', () => {
-    expect(settingsFromRows(rows({ price_usd: 'USD 300' })).priceUsd).toBe(300);
+    expect(settingsFromRows(rows({ email: 'old@example.com' })).email).toBe('old@example.com');
   });
 
   it('reads the About photo, or null when none is saved', () => {
@@ -25,16 +25,6 @@ describe('settingsFromRows', () => {
 
   it('reads the saved WhatsApp number', () => {
     expect(settingsFromRows(rows({ whatsapp_number: '923001112222' })).whatsapp).toBe('923001112222');
-  });
-
-  it('places left is null when doors are closed', () => {
-    expect(settingsFromRows(rows({ doors_open: 'false', places_left: '5' })).placesLeft).toBeNull();
-  });
-
-  it('places left is a number when doors are open', () => {
-    const s = settingsFromRows(rows({ doors_open: 'true', places_left: '5' }));
-    expect(s.doorsOpen).toBe(true);
-    expect(s.placesLeft).toBe(5);
   });
 
   it('turns social handles into profile links and drops empty ones', () => {
@@ -56,15 +46,6 @@ describe('welcome video', () => {
   });
   it('prefers welcome_video_youtube when set', () => {
     expect(settingsFromRows(rows({ video_url: 'https://a', welcome_video_youtube: 'https://youtu.be/x' })).welcomeVideo).toBe('https://youtu.be/x');
-  });
-});
-
-describe('parsePrice', () => {
-  it('reads digits from display strings', () => {
-    expect(parsePrice('PKR 80,000')).toBe(80000);
-    expect(parsePrice('499')).toBe(499);
-    expect(parsePrice('')).toBeNull();
-    expect(parsePrice(undefined)).toBeNull();
   });
 });
 

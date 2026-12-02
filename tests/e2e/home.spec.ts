@@ -7,18 +7,16 @@ async function rawHtml(browser: Browser, fixture = 'default', country = 'GB') {
   return { page, ctx };
 }
 
-const ORDER = ['hero', 'results', 'why', 'who', 'how', 'include', 'guarantee', 'price', 'faq', 'tools', 'ai'];
+// Interim order after removing the old offer; the identity home page (Task 3) replaces it.
+const ORDER = ['hero', 'results', 'why', 'who', 'how', 'faq', 'tools'];
 
-test('raw HTML holds the headline, identity line, price and every home FAQ answer', async ({ browser }) => {
+test('raw HTML holds the headline, the identity line and every home FAQ answer, with no price', async ({ browser }) => {
   const { page, ctx } = await rawHtml(browser);
   const html = await page.content();
   expect(html).toContain('Bring your sugar down');
   expect(html).toContain('Doctor-led metabolic health coaching for South Asians');
-  await expect(page.locator('[data-section="price"] [data-price]')).toHaveText('USD 499');
-  for (const answer of ['Rice and roti did not make you gain weight', 'Your own doctor keeps your prescriptions', 'USD 499 for 16 weeks']) {
-    expect(html).toContain(answer);
-  }
-  expect(html).not.toContain('{price}');
+  for (const answer of ['Rice and roti did not make you gain weight', 'Your own doctor keeps your prescriptions']) expect(html).toContain(answer);
+  expect(html).not.toMatch(/\{price\}|PKR|USD/);
   await ctx.close();
 });
 
@@ -29,42 +27,19 @@ test('sections appear in the agreed order', async ({ browser }) => {
   await ctx.close();
 });
 
-test('with no results, no FAQs and doors closed: no results section, no placeholders, waiting list', async ({ browser }) => {
+test('with no results and no questions: no empty sections and no placeholders', async ({ browser }) => {
   const { page, ctx } = await rawHtml(browser, 'empty');
   await expect(page.locator('[data-section="results"]')).toHaveCount(0);
   const text = await page.locator('main').innerText();
   expect(text).not.toMatch(/\[[^\]]*\]/);
   expect(text).not.toContain('undefined');
-  const price = page.locator('[data-section="price"]');
-  await expect(price).toContainText('Join the waiting list');
-  await expect(price).not.toContainText(/places/i);
   await ctx.close();
 });
 
-test('doors open with zero places behaves like closed', async ({ browser }) => {
-  const { page, ctx } = await rawHtml(browser, 'open-zero');
-  const price = page.locator('[data-section="price"]');
-  await expect(price).toContainText('Join the waiting list');
-  await expect(price).not.toContainText(/places/i);
-  await ctx.close();
-});
-
-test('doors open shows the next cohort, start date and places currently available', async ({ browser }) => {
+test('no pressure words anywhere on the home page', async ({ browser }) => {
   const { page, ctx } = await rawHtml(browser);
-  const price = page.locator('[data-section="price"]');
-  await expect(price).toContainText('Next cohort');
-  await expect(price).toContainText('11 January 2027');
-  await expect(price).toContainText('3 places currently available');
-  await ctx.close();
-});
-
-test('no pressure words in what-you-get, guarantee and price', async ({ browser }) => {
-  const { page, ctx } = await rawHtml(browser);
-  for (const s of ['include', 'guarantee', 'price']) {
-    const t = await page.locator(`[data-section="${s}"]`).innerText();
-    expect(t).not.toMatch(/\bonly\b|bonus|100%|!/i);
-    expect(t).not.toContain('Promise');
-  }
+  const t = await page.locator('main').innerText();
+  expect(t).not.toMatch(/\bonly \d|bonus|100%|!|hurry|limited/i);
   await ctx.close();
 });
 
@@ -97,23 +72,6 @@ test('the YouTube video loads only a thumbnail until tapped', async ({ browser }
   await expect(why.locator('iframe')).toHaveCount(0);
   await why.getByRole('button', { name: /play/i }).click();
   await expect(why.locator('iframe[src*="youtube-nocookie.com/embed/dQw4w9WgXcQ"]')).toHaveCount(1);
-  await ctx.close();
-});
-
-test('ask-your-AI section: copy prompt comes first, then the three services', async ({ browser }) => {
-  const ctx = await browser.newContext({ extraHTTPHeaders: { 'x-fixture': 'default' }, permissions: ['clipboard-read', 'clipboard-write'] });
-  const page = await ctx.newPage();
-  await page.goto('/');
-  const ai = page.locator('[data-section="ai"]');
-  await expect(ai).toContainText('Want a second opinion?');
-  const controls = ai.locator('button, a');
-  await expect(controls.first()).toHaveText('Copy review prompt');
-  await expect(ai.locator('a[href^="https://chatgpt.com/?q="]')).toHaveCount(1);
-  await expect(ai.locator('a[href^="https://claude.ai/new?q="]')).toHaveCount(1);
-  await expect(ai.locator('a[href^="https://www.perplexity.ai/search?q="]')).toHaveCount(1);
-  await controls.first().click();
-  await expect(ai).toContainText('Copied');
-  expect(await page.evaluate(() => navigator.clipboard.readText())).toContain('Do not assume the website');
   await ctx.close();
 });
 
@@ -212,7 +170,7 @@ test('on phones the next result card peeks in, with no arrows or swipe text', as
 
 test('every home section after the hero starts with a small numbered label', async ({ page }) => {
   await page.goto('/');
-  for (const s of ['results', 'why', 'who', 'how', 'include']) {
+  for (const s of ['results', 'why', 'who', 'how']) {
     await expect(page.locator(`[data-section="${s}"] .section-label`)).toHaveText(/^\d{2} \/ /);
   }
 });

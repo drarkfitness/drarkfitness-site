@@ -25,18 +25,26 @@ describe('personSchema', () => {
 });
 
 describe('serviceSchema', () => {
-  it('offers the price of the region the page shows', () => {
-    expect((serviceSchema(s, 'sa') as any).offers).toMatchObject({ price: 80000, priceCurrency: 'PKR' });
-    expect((serviceSchema(s, 'intl') as any).offers).toMatchObject({ price: 499, priceCurrency: 'USD' });
+  it('describes coaching with no offer, price or currency', () => {
+    const json = JSON.stringify(serviceSchema());
+    expect(json).not.toMatch(/offers|price|currency/i);
+    expect((serviceSchema() as any)['@type']).toBe('Service');
+  });
+});
+
+describe('settings', () => {
+  it('carry nothing from the old pricing or cohorts, even when the database still has those keys', () => {
+    const keys = Object.keys(settingsFromRows([{ key: 'v2_price_pkr', value: '80000' }, { key: 'doors_open', value: 'true' }, { key: 'places_left', value: '3' }]));
+    expect(keys.filter((k) => /price|places|doors|start|split/i.test(k))).toEqual([]);
   });
 });
 
 describe('faqSchema', () => {
-  it('contains exactly the visible questions, with the price filled in', () => {
-    const f = faqSchema([{ id: '1', question: 'What does it cost?', answer: '{price} for 16 weeks.', group: 'x', showOnHome: true }], 'USD 499') as any;
+  it('contains exactly the visible questions and answers', () => {
+    const f = faqSchema([{ id: '1', question: 'Do I need a gym?', answer: 'No.', group: 'x', showOnHome: true }]) as any;
     expect(f['@type']).toBe('FAQPage');
     expect(f.mainEntity).toHaveLength(1);
-    expect(f.mainEntity[0].acceptedAnswer.text).toBe('USD 499 for 16 weeks.');
+    expect(f.mainEntity[0].acceptedAnswer.text).toBe('No.');
   });
 });
 
@@ -51,19 +59,19 @@ describe('businessSchema and medicalPageSchema', () => {
 });
 
 describe('llms.txt', () => {
-  it('lists both prices with their regions and links the main pages', () => {
-    const txt = buildLlmsTxt(s, ['program', 'method', 'about']);
-    expect(txt.startsWith('# Dr. ARK Fitness')).toBe(true);
-    expect(txt).toContain('PKR 80,000 for clients in Pakistan, India, Bangladesh, Sri Lanka and Nepal');
-    expect(txt).toContain('USD 499 for clients everywhere else');
-    for (const p of ['program', 'method', 'about', 'results', 'faq']) expect(txt).toContain(`https://drarkfitness.com/${p}`);
+  it('describes Dr. ARK and links the main published pages, with nothing from the old offer', () => {
+    const txt = buildLlmsTxt(s, ['method', 'about']);
+    expect(txt.startsWith('# Dr. ARK')).toBe(true);
+    expect(txt).toContain('Dr. Abdur Rehman Khan');
+    expect(txt).toMatch(/metabolic health/i);
+    expect(txt).not.toMatch(/PKR|USD|16-week|rebuild|guarantee|price/i);
+    for (const p of ['method', 'about', 'results', 'faq']) expect(txt).toContain(`https://drarkfitness.com/${p}`);
   });
 
   it('links only the pages that are published', () => {
-    const txt = buildLlmsTxt(s, ['program']);
-    expect(txt).toContain('https://drarkfitness.com/program)');
+    const txt = buildLlmsTxt(s, ['about']);
+    expect(txt).toContain('https://drarkfitness.com/about)');
     expect(txt).not.toContain('https://drarkfitness.com/method');
-    expect(txt).not.toContain('https://drarkfitness.com/conditions/pcos');
     expect(txt).toContain('https://drarkfitness.com/results');
   });
 });

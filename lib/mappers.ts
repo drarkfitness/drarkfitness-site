@@ -1,12 +1,6 @@
 import { DEFAULT_WHATSAPP } from './site';
 import type { Faq, Links, Marker, Page, Resource, ResourceType, Result, Row, Settings } from './types';
 
-export function parsePrice(v: string | null | undefined): number | null {
-  if (!v) return null;
-  const digits = v.replace(/[^\d.]/g, '');
-  return digits ? Number(digits) : null;
-}
-
 const str = (v: unknown): string | null => (typeof v === 'string' && v.trim() ? v.trim() : null);
 const num = (v: unknown): number | null => {
   if (v === null || v === undefined || v === '') return null;
@@ -28,19 +22,11 @@ function link(kind: keyof Links, v: string | null): string | null {
   return PROFILE[kind](v.replace(/^@/, ''));
 }
 
+// Deprecated keys (price_*, v2_price_*, doors_open, places_left, next_start_date) stay in the database but are never read.
 export function settingsFromRows(rows: { key: string; value: string | null }[]): Settings {
   const m = new Map(rows.map((r) => [r.key, r.value ?? '']));
   const pick = (k: string) => str(m.get(`v2_${k}`)) ?? str(m.get(k));
-  const doorsOpen = pick('doors_open') === 'true';
-  const places = num(pick('places_left'));
   return {
-    pricePkr: parsePrice(pick('price_pkr')) ?? 80000,
-    priceUsd: parsePrice(pick('price_usd')) ?? 499,
-    splitPkr: parsePrice(pick('price_pkr_split')) ?? 42500,
-    splitUsd: parsePrice(pick('price_usd_split')) ?? 265,
-    doorsOpen,
-    placesLeft: doorsOpen ? places : null,
-    nextStartDate: pick('next_start_date'),
     whatsapp: (pick('whatsapp_number') ?? DEFAULT_WHATSAPP).replace(/\D/g, ''),
     whatsappDisplay: pick('whatsapp_display'),
     email: pick('email'),

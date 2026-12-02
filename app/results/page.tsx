@@ -6,7 +6,7 @@ import { GOALS } from '@/lib/goals';
 import PageHeader from '@/components/PageHeader';
 import { pageMetadata } from '@/lib/seo';
 
-export const metadata = pageMetadata("/results", "Client results | Dr. ARK", "Real client results from the 16-Week Rebuild, shared with written consent: starting point, what changed and the numbers.");
+export const metadata = pageMetadata("/results", "Client results | Dr. ARK", "Real client results from coaching with Dr. ARK, shared with written consent.");
 
 
 export default async function ResultsPage({ searchParams }: { searchParams: Promise<{ goal?: string }> }) {
@@ -20,7 +20,7 @@ export default async function ResultsPage({ searchParams }: { searchParams: Prom
       <PageHeader label="Results" title="Client results" lead={<>Each result is shared with the client&apos;s written consent. Results differ from person to person.</>} />
       <div className="wrap prose-wide">
       {all.length === 0 ? (
-        <p>Client results will appear here as clients finish the program.</p>
+        <p>Client results will appear here as clients finish their coaching.</p>
       ) : (
         <>
           {present.length > 1 && (

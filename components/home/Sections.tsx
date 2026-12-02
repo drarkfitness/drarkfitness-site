@@ -3,10 +3,9 @@ import Link from 'next/link';
 import { isLive } from '@/lib/site';
 import FaqList from '@/components/FaqList';
 import ResultCard from '@/components/ResultCard';
-import WhatsAppLink from '@/components/WhatsAppLink';
 import YouTubeLite from '@/components/YouTubeLite';
-import { formatDate, youtubeId } from '@/lib/format';
-import type { Faq, Result, Settings } from '@/lib/types';
+import { youtubeId } from '@/lib/format';
+import type { Faq, Result } from '@/lib/types';
 
 function Head({ n, label, title }: { n: string; label: string; title: React.ReactNode }) {
   return (
@@ -102,75 +101,12 @@ export function HowItWorks({ published }: { published: readonly string[] }) {
   );
 }
 
-export function Includes({ published }: { published: readonly string[] }) {
-  return (
-    <section className="section" data-section="include">
-      <div className="wrap" data-reveal>
-        <Head n="05" label="The program" title="What the 16 weeks include" />
-        <ul className="ticks two">
-          <li>A full health review by a doctor: your history, medicines and reports</li>
-          <li>Your blood tests read and explained in plain words, at the start and at the end</li>
-          <li>A food plan on the food your family already cooks</li>
-          <li>A training plan of three sessions a week, at home or in a gym</li>
-          <li>Daily tracking in the ARK OS app</li>
-          <li>A weekly review and voice note from Dr. ARK</li>
-          <li>Help with habits, cravings, stress and sleep</li>
-          <li>WhatsApp six days a week, and a video call every month</li>
-        </ul>
-        <p className="muted">Practical guides are included where useful.</p>
-        {isLive('/program', published) && <p><Link href="/program" className="text-link">The full program</Link></p>}
-      </div>
-    </section>
-  );
-}
-
-export function Guarantee({ published }: { published: readonly string[] }) {
-  return (
-    <section className="section quiet" data-section="guarantee">
-      <div className="wrap" data-reveal>
-        <h2>The guarantee</h2>
-        <p>
-          Follow at least 80% of your plan for 16 weeks. If you don&apos;t reach the goal we agree on at the start, you get your full fee back.
-        </p>
-        <p className="muted">
-          No one can honestly promise your body a number, so the goal is one we set together from your own history and reports.
-          {isLive('/program', published) && <>{' '}<Link href="/program#guarantee" className="text-link">Full terms</Link></>}
-        </p>
-      </div>
-    </section>
-  );
-}
-
-export function Price({ settings, price, split }: { settings: Settings; price: string; split: string }) {
-  const date = formatDate(settings.nextStartDate);
-  const open = settings.doorsOpen && (settings.placesLeft ?? 0) > 0;
-  return (
-    <section className="section quiet" data-section="price">
-      <div className="wrap" data-reveal>
-        <h2>Price</h2>
-        <p className="price-line"><span className="num" data-price>{price}</span> for 16 weeks, or {split}.</p>
-        {open ? (
-          <>
-            <p><strong>Next cohort</strong>{date ? <>: starts {date}</> : null}. {settings.placesLeft} places currently available.</p>
-            <WhatsAppLink number={settings.whatsapp} page="price" />
-          </>
-        ) : (
-          <>
-            <p>The next cohort is not open yet.</p>
-            <WhatsAppLink number={settings.whatsapp} page="waitlist" variant="quiet">Join the waiting list on WhatsApp</WhatsAppLink>
-          </>
-        )}
-      </div>
-    </section>
-  );
-}
-
-export function Questions({ faqs, price }: { faqs: Faq[]; price: string }) {
+export function Questions({ faqs }: { faqs: Faq[] }) {
   return (
     <section className="section quiet" data-section="faq">
       <div className="wrap" data-reveal>
         <h2>Questions</h2>
-        {faqs.length > 0 && <FaqList faqs={faqs} price={price} />}
+        {faqs.length > 0 && <FaqList faqs={faqs} />}
         <p><Link href="/faq" className="text-link">See all questions</Link></p>
       </div>
     </section>

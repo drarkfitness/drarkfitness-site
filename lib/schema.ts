@@ -1,6 +1,4 @@
-import { fillPrice } from './format';
 import { SITE_NAME, SITE_URL } from './seo';
-import type { Region } from './region';
 import type { Faq, Page, Settings } from './types';
 
 const PERSON_ID = `${SITE_URL}/#dr-ark`;
@@ -50,29 +48,27 @@ export function businessSchema(s: Settings) {
   };
 }
 
-export function serviceSchema(s: Settings, region: Region) {
-  const [price, priceCurrency] = region === 'sa' ? [s.pricePkr, 'PKR'] : [s.priceUsd, 'USD'];
+export function serviceSchema() {
   return {
     ...ctx,
     '@type': 'Service',
-    name: 'The 16-Week Rebuild',
-    serviceType: 'Metabolic health coaching',
-    description: 'Sixteen weeks of doctor-led coaching: a metabolic assessment, a food plan on desi food, strength training, daily tracking in ARK OS and a weekly review.',
+    name: 'Doctor-led metabolic health and fat-loss coaching',
+    serviceType: 'Lifestyle coaching',
+    description: 'One-to-one coaching on food, activity, sleep and habits, built around each person\'s health, reports and daily life, alongside their own doctor. Online for South Asians in Pakistan and abroad.',
     provider: { '@id': ORG_ID },
-    url: `${SITE_URL}/program`,
+    url: `${SITE_URL}/work-with-dr-ark`,
     areaServed: 'Worldwide',
-    offers: { '@type': 'Offer', price, priceCurrency, availability: s.doorsOpen ? 'https://schema.org/InStock' : 'https://schema.org/PreOrder', url: `${SITE_URL}/program` },
   };
 }
 
-export function faqSchema(faqs: Faq[], price: string) {
+export function faqSchema(faqs: Faq[]) {
   return {
     ...ctx,
     '@type': 'FAQPage',
     mainEntity: faqs.map((f) => ({
       '@type': 'Question',
-      name: fillPrice(f.question, price),
-      acceptedAnswer: { '@type': 'Answer', text: fillPrice(f.answer, price) },
+      name: f.question,
+      acceptedAnswer: { '@type': 'Answer', text: f.answer },
     })),
   };
 }

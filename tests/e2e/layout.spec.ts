@@ -49,7 +49,7 @@ test('header has the WhatsApp link and the main nav', async ({ page }) => {
   await page.goto('/');
   const header = page.locator('header');
   await expect(header.locator('a[href*="wa.me"]')).toHaveCount(1);
-  for (const name of ['Program', 'Results', 'About', 'Free tools', 'Questions']) {
+  for (const name of ['Results', 'About', 'Free tools', 'Questions']) {
     await expect(header.getByRole('link', { name, exact: true }).first()).toBeAttached();
   }
 });
@@ -96,8 +96,8 @@ test('body text is 17px on phones and 18px on a MacBook', async ({ browser }) =>
 test('the menu and home page link only to published pages', async ({ page }) => {
   await page.goto('/');
   const nav = page.locator('nav.nav');
-  await expect(nav.getByRole('link', { name: 'Program' })).toBeVisible();
   await expect(nav.getByRole('link', { name: 'About' })).toBeVisible();
+  await expect(nav.getByRole('link', { name: 'Program' })).toHaveCount(0);
   await expect(nav.getByRole('link', { name: 'Method' })).toHaveCount(0);
   await expect(page.locator('a[href="/method"]')).toHaveCount(0);
 });

@@ -1,4 +1,4 @@
-export const WHATSAPP_MESSAGE = 'Hi Dr. ARK, I saw your website and wanted to ask whether the Rebuild might be suitable for me.';
+export const WHATSAPP_MESSAGE = 'Hi Dr. ARK, I saw your website and would like to ask about coaching.';
 
 export function whatsappUrl(number: string, source: string, page: string): string {
   const text = `${WHATSAPP_MESSAGE} (ref: ${source}-${page})`;

@@ -22,7 +22,7 @@ export default function Hero({ whatsapp, photo, published }: { whatsapp: string;
         )}
         <div className="wrap hero-inner">
           <div className="hero-copy">
-            <p className="section-label">Dr. ARK&apos;s 16-Week Rebuild</p>
+            <p className="section-label">Dr. Abdur Rehman Khan · Dr. ARK</p>
             <h1>Bring your sugar down. Lose the belly. Keep eating <span className="accent">roti.</span></h1>
             <p className="identity">Doctor-led metabolic health coaching for South Asians</p>
             <div className="actions">

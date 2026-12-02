@@ -1,13 +1,6 @@
 export type Links = Record<'instagram' | 'tiktok' | 'youtube' | 'facebook' | 'linkedin', string | null>;
 
 export interface Settings {
-  pricePkr: number;
-  priceUsd: number;
-  splitPkr: number;
-  splitUsd: number;
-  doorsOpen: boolean;
-  placesLeft: number | null;
-  nextStartDate: string | null;
   whatsapp: string;
   whatsappDisplay: string | null;
   email: string | null;

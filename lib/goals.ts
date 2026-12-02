@@ -9,4 +9,4 @@ export const GOALS: Record<string, string> = {
 };
 
 /** FAQ groups in the order the questions page shows them. */
-export const FAQ_GROUPS = ['The program', 'Food', 'Training', 'Medical', 'Price and payment', 'Living abroad'];
+export const FAQ_GROUPS = ['About Dr. ARK', 'Coaching', 'Food', 'Training', 'Medical', 'Living abroad'];

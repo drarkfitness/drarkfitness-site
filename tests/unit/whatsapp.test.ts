@@ -3,10 +3,9 @@ import { whatsappUrl, WHATSAPP_MESSAGE } from '@/lib/whatsapp';
 
 describe('whatsappUrl', () => {
   it('builds the exact natural message with a source and page reference', () => {
-    expect(WHATSAPP_MESSAGE).toBe('Hi Dr. ARK, I saw your website and wanted to ask whether the Rebuild might be suitable for me.');
-    expect(whatsappUrl('923329999875', 'ig', 'program')).toBe(
-      'https://wa.me/923329999875?text=' +
-        encodeURIComponent('Hi Dr. ARK, I saw your website and wanted to ask whether the Rebuild might be suitable for me. (ref: ig-program)'),
+    expect(WHATSAPP_MESSAGE).toBe('Hi Dr. ARK, I saw your website and would like to ask about coaching.');
+    expect(whatsappUrl('923329999875', 'ig', 'home')).toBe(
+      'https://wa.me/923329999875?text=' + encodeURIComponent('Hi Dr. ARK, I saw your website and would like to ask about coaching. (ref: ig-home)'),
     );
   });
 
