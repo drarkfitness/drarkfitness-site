@@ -80,3 +80,18 @@ test('the legacy guard covers the new pages through the sitemap', async ({ reque
   const xml = await (await request.get('/sitemap.xml')).text();
   for (const p of ['/who-i-help', '/who-i-help/pcos', '/work-with-dr-ark', '/contact', '/resources']) expect(xml).toContain(`https://drarkfitness.com${p}<`);
 });
+
+test('work with Dr. ARK always opens, even before its text is published (old /program links land there)', async ({ browser }) => {
+  const { page, ctx, res } = await open(browser, '/work-with-dr-ark', 'empty');
+  expect(res?.status()).toBe(200);
+  await expect(page.locator('h1')).toHaveText('Work with Dr. ARK');
+  await expect(page.locator('main a[data-variant="primary"][href*="wa.me"]')).toHaveCount(1);
+  await ctx.close();
+});
+
+test('the footer links to Work with Dr. ARK and Contact', async ({ browser }) => {
+  const { page, ctx } = await open(browser, '/', 'empty');
+  await expect(page.locator('footer a[href="/work-with-dr-ark"]')).toHaveCount(1);
+  await expect(page.locator('footer a[href="/contact"]')).toHaveCount(1);
+  await ctx.close();
+});

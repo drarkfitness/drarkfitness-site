@@ -3,7 +3,7 @@ import { getPublishedSlugs } from '@/lib/data';
 import { SITE_URL } from '@/lib/seo';
 import { isLive } from '@/lib/site';
 
-const FIXED = ['', '/results', '/faq', '/tools', '/tools/tdee', '/tools/bmr', '/tools/protein', '/tools/bmi', '/tools/waist-to-height', '/resources', '/contact', '/privacy', '/terms'];
+const FIXED = ['', '/results', '/faq', '/tools', '/tools/tdee', '/tools/bmr', '/tools/protein', '/tools/bmi', '/tools/waist-to-height', '/resources', '/work-with-dr-ark', '/contact', '/privacy', '/terms'];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const slugs = await getPublishedSlugs().catch(() => [] as string[]);

@@ -170,6 +170,38 @@ describe('the review gate', () => {
   });
 });
 
+describe('review fixes', () => {
+  it('nobody can write through the visitor view, and the admin cannot change a page kind directly', async () => {
+    for (const who of [['anon', undefined], ['authenticated', OTHER], ['authenticated', ADMIN]] as const) {
+      await as(who[0], who[1]);
+      await expect(db.query(`delete from public.content_public where slug = 'about'`)).rejects.toThrow();
+      await expect(db.query(`update public.content_public set kind = 'tool' where slug = 'about'`)).rejects.toThrow();
+      await expect(db.query(`insert into public.content_public (slug, title) values ('junk', 'Junk')`)).rejects.toThrow();
+    }
+    await as('authenticated', ADMIN);
+    await expect(db.query(`update public.content set kind = 'tool' where slug = 'about'`)).rejects.toThrow();
+    await as('postgres');
+    expect(await one(`select count(*)::int as n from public.content where slug = 'about'`)).toEqual({ n: 1 });
+  });
+
+  it('archiving removes the live copy, so a resubmitted page cannot appear without approval', async () => {
+    await as('postgres');
+    expect(await one(`select published_md from public.content where slug = 'program'`)).toEqual({ published_md: null });
+    await as('authenticated', ADMIN);
+    await db.query(`select public.content_submit('program')`);
+    await as('anon');
+    expect((await db.query(`select slug from public.content_public where slug = 'program'`)).rows).toEqual([]);
+  });
+
+  it('running the migration again after launch leaves published questions published', async () => {
+    await as('postgres');
+    await db.exec(`insert into public.faqs (question, answer, published, site_version) values ('Published after launch?', 'Yes.', true, 2)`);
+    await db.exec(IDENTITY);
+    expect(await one(`select published from public.faqs where question = 'Published after launch?'`)).toEqual({ published: true });
+    await db.exec(`delete from public.faqs where question = 'Published after launch?'`);
+  });
+});
+
 describe('the identity drafts (seed)', () => {
   it('runs after the migration, twice, adding drafts for review without touching any live copy', async () => {
     const SEED = readFileSync('supabase/seed/content_identity.sql', 'utf8');

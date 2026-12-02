@@ -31,3 +31,7 @@ If a file stops with an error, nothing from that file is saved. Copy the error m
 5. Review and publish them in the admin's Pages tab.
 
 The old admin page's Publish button stops working between steps 1 and 3; that is expected.
+
+**Two notes for the December 2026 files:**
+- Supabase's **Security Advisor** will list `content_public` as a "security definer view". That is intended: it is how visitors see only the live copy of each page and never the draft text. Visitors can only read it, never change it.
+- `seed/content_core.sql` and `seed/content_medical.sql` are **obsolete**. Do not run them again; they would bring back old pages and questions as drafts. `seed/content_identity.sql` replaces them.

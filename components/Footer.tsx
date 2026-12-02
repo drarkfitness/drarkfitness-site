@@ -17,6 +17,8 @@ export default function Footer({ published }: { published: readonly string[] }) 
             ))}
           </ul>
           <ul>
+            <li><Link href="/work-with-dr-ark">Work with Dr. ARK</Link></li>
+            <li><Link href="/contact">Contact</Link></li>
             <li><Link href="/resources">Free resources</Link></li>
             <li><Link href="/privacy">Privacy</Link></li>
             <li><Link href="/terms">Terms</Link></li>

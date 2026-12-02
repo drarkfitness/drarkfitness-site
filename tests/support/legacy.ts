@@ -11,3 +11,8 @@ export function pathsFromSitemap(xml: string): string[] {
   const paths = [...xml.matchAll(/<loc>https?:\/\/[^/<]+(\/[^<]*)?<\/loc>/g)].map((m) => m[1] || '/');
   return [...new Set([...paths, ...EXTRA])];
 }
+
+/** A sitemap that could not be read yields only EXTRA; never call such a site clean. */
+export function sitemapIsUsable(paths: string[]): boolean {
+  return paths.length >= EXTRA.length + 5;
+}

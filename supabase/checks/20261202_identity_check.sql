@@ -20,7 +20,7 @@ union all
 select 'no old condition address is left unpublished',
        case when not exists (select 1 from public.content where (slug like 'conditions/%' or slug = 'glp-1') and published_md is null) then 'ok' else 'CHECK: an old address could not move (the new one already exists)' end
 union all
-select 'no question is published yet',
+select 'no question is published yet (true only before launch)',
        case when not exists (select 1 from public.faqs where published) then 'ok' else 'FIX: an old question is still published' end
 union all
 select 'resources have a section',

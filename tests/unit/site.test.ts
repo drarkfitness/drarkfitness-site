@@ -16,7 +16,7 @@ describe('links only to pages that exist', () => {
   });
 
   it('built-in pages are always linked', () => {
-    for (const href of ['/', '/results', '/faq', '/tools', '/tools/bmi', '/resources', '/privacy', '/contact']) expect(isLive(href, [])).toBe(true);
+    for (const href of ['/', '/results', '/faq', '/tools', '/tools/bmi', '/resources', '/privacy', '/contact', '/work-with-dr-ark']) expect(isLive(href, [])).toBe(true);
   });
 
   it('the menu leaves out unpublished pages and keeps its order', () => {

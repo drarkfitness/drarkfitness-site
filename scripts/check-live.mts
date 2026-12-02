@@ -1,11 +1,15 @@
 // Scans every public address of the live site for anything from the old offer.
 // Usage: npm run check:live            (https://drarkfitness.com)
 //        npm run check:live -- <url>   (another deployment)
-import { LEGACY, pathsFromSitemap } from '../tests/support/legacy.ts';
+import { LEGACY, pathsFromSitemap, sitemapIsUsable } from '../tests/support/legacy.ts';
 
 const base = (process.argv[2] ?? 'https://drarkfitness.com').replace(/\/$/, '');
 const sitemap = await (await fetch(`${base}/sitemap.xml`)).text();
 const paths = pathsFromSitemap(sitemap);
+if (!sitemapIsUsable(paths)) {
+  console.log(`PROBLEM  could not read ${base}/sitemap.xml, so the scan cannot be trusted.`);
+  process.exit(1);
+}
 let problems = 0;
 for (const path of paths) {
   const res = await fetch(base + path, { redirect: 'follow' });

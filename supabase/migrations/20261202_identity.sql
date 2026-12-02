@@ -41,7 +41,15 @@ update public.content c set slug = 'who-i-help/glp-1', kind = 'topic'
 
 -- 3. The old offer leaves the website.
 update public.content set status = 'archived' where slug = 'program' and status <> 'archived';
-update public.faqs set published = false where published;
+-- An archived page keeps no live copy, so it can only come back through the full review.
+update public.content set published_title = null, published_description = null, published_md = null, published_at = null
+ where status = 'archived' and published_md is not null;
+-- Only on the first run (before the visitor view exists): a later run must not take down questions published since.
+do $$ begin
+  if not exists (select 1 from information_schema.views where table_schema = 'public' and table_name = 'content_public') then
+    update public.faqs set published = false where published;
+  end if;
+end $$;
 
 -- 4. What visitors may read: only live copies, never draft text.
 create or replace view public.content_public as
@@ -52,6 +60,9 @@ create or replace view public.content_public as
          reviewed_by, reviewed_at, next_review_at, published_at
     from public.content
    where published_md is not null and status <> 'archived';
+-- Supabase gives anon and authenticated every right on new objects by default; a simple view is writable,
+-- so take everything away and give back reading only.
+revoke all on public.content_public from public, anon, authenticated;
 grant select on public.content_public to anon, authenticated;
 
 -- The table itself: visitors keep seeing only rows whose draft equals the live copy (status = published),
@@ -84,7 +95,8 @@ begin
      or new.reviewed_by is distinct from old.reviewed_by
      or new.reviewed_at is distinct from old.reviewed_at
      or new.next_review_at is distinct from old.next_review_at
-     or new.slug is distinct from old.slug then
+     or new.slug is distinct from old.slug
+     or new.kind is distinct from old.kind then
     raise exception 'Use the review steps (submit, approve, publish) to change a page''s status.';
   end if;
   -- Changed text needs a fresh review: pending, approved and published drafts go back to draft.
@@ -123,7 +135,14 @@ begin
            next_review_at = (current_date + interval '1 year')::date, updated_at = now()
      where slug = p_slug;
   else
-    update public.content set status = p_to, updated_at = now() where slug = p_slug;
+    update public.content
+       set status = p_to, updated_at = now(),
+           -- Archiving removes the live copy, so the page can only return through submit, approve and publish.
+           published_title       = case when p_to = 'archived' then null else published_title end,
+           published_description = case when p_to = 'archived' then null else published_description end,
+           published_md          = case when p_to = 'archived' then null else published_md end,
+           published_at          = case when p_to = 'archived' then null else published_at end
+     where slug = p_slug;
   end if;
   return p_to;
 end $$;

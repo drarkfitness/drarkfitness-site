@@ -10,7 +10,7 @@ export const NAV = [
 ] as const;
 
 /** Pages whose text lives in the database and goes live only when Dr. ARK publishes it. */
-const CONTENT_PAGE = /^\/(about|method|work-with-dr-ark|who-i-help\/[a-z0-9-]+)$/;
+const CONTENT_PAGE = /^\/(about|method|who-i-help\/[a-z0-9-]+)$/;
 
 /** True when a link leads somewhere that exists: built-in pages always, content pages once published. */
 export function isLive(href: string, published: readonly string[]): boolean {
