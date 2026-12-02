@@ -6,7 +6,8 @@ import { medicalPageSchema } from '@/lib/schema';
 import MarkdownPage from './MarkdownPage';
 import { getPage, getPublishedSlugs, getSettings } from '@/lib/data';
 import { isLive } from '@/lib/site';
-import { RELATED } from '@/lib/medical';
+import { RELATED, topicBySlug } from '@/lib/topics';
+import { toolBySlug } from '@/lib/tool-pages';
 import { pageMetadata } from '@/lib/seo';
 
 export async function educationalMetadata(slug: string): Promise<Metadata> {
@@ -15,15 +16,21 @@ export async function educationalMetadata(slug: string): Promise<Metadata> {
   return pageMetadata(`/${slug}`, `${page.title} | Dr. ARK`, page.description ?? `${page.title}, explained in plain words by Dr. ARK.`);
 }
 
-export default async function EducationalPage({ slug, relatedKey }: { slug: string; relatedKey: string }) {
+export default async function EducationalPage({ slug, relatedKey }: { slug: string; relatedKey: keyof typeof RELATED }) {
   const [page, settings, published] = await Promise.all([getPage(slug), getSettings(), getPublishedSlugs()]);
-  const related = RELATED[relatedKey];
   if (!page) notFound();
+  const related = RELATED[relatedKey];
+  const t = slug.startsWith('who-i-help/') ? toolBySlug(topicBySlug(slug.slice('who-i-help/'.length))?.tool ?? '') : undefined;
   return (
     <main>
       <JsonLd data={medicalPageSchema(page)} />
       <MarkdownPage page={page}>
-        <EducationalEnd related={related && isLive(related.href, published) ? related : null} whatsapp={settings.whatsapp} page={slug.replace('/', '-')} />
+        <EducationalEnd
+          related={isLive(related.href, published) ? related : null}
+          tool={t ? { href: `/tools/${t.slug}`, label: t.name } : null}
+          whatsapp={settings.whatsapp}
+          page={slug.replace('/', '-')}
+        />
       </MarkdownPage>
     </main>
   );

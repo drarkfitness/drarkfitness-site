@@ -27,7 +27,7 @@ export default function Hero({ whatsapp, photo, published }: { whatsapp: string;
             <p className="identity">Doctor-led metabolic health coaching for South Asians</p>
             <div className="actions">
               <WhatsAppLink number={whatsapp} page="home" />
-              {isLive('/program', published) && <Link href="/program" className="text-link">See how the Rebuild works</Link>}
+              {isLive('/method', published) && <Link href="/method" className="text-link">How I work</Link>}
             </div>
             <p className="trust num">MBBS · PMDC 829867-03-M · NASM Certified Personal Trainer · Precision Nutrition Level 1</p>
           </div>

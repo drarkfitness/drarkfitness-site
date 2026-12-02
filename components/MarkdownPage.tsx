@@ -28,9 +28,9 @@ const A = ({ href, children }: { href?: string; children?: ReactNode }) => {
   return <a href={href} className="text-link" {...(external ? { target: '_blank', rel: 'noopener' } : {})}>{children}</a>;
 };
 
-const LABELS: Record<string, string> = { program: 'The program', about: 'About', method: 'The method', 'glp-1': 'Medicines' };
+const LABELS: Record<string, string> = { about: 'About', method: 'How I work', 'work-with-dr-ark': 'Coaching' };
 function labelFor(slug: string): string {
-  return LABELS[slug] ?? (slug.startsWith('conditions/') ? 'Conditions' : 'Dr. ARK');
+  return LABELS[slug] ?? (slug.startsWith('who-i-help/') ? 'Who I help' : 'Dr. ARK');
 }
 
 export default function MarkdownPage({ page, children, lead }: { page: Page; children?: ReactNode; lead?: ReactNode }) {

@@ -1,10 +1,11 @@
 import { getFaqs, getPage, getSettings } from '@/lib/data';
 import { buildLlmsFullTxt } from '@/lib/llms';
 import type { Page } from '@/lib/types';
+import { TOPICS } from '@/lib/topics';
 
 export const revalidate = 3600;
 
-const SLUGS = ['program', 'method', 'about', 'conditions/insulin-resistance', 'conditions/prediabetes', 'conditions/pcos', 'conditions/fatty-liver', 'glp-1'];
+const SLUGS = ['about', 'method', 'work-with-dr-ark', ...TOPICS.map((t) => `who-i-help/${t.slug}`)];
 
 export async function GET() {
   const [settings, faqs, ...pages] = await Promise.all([getSettings(), getFaqs(), ...SLUGS.map((s) => getPage(s))]);

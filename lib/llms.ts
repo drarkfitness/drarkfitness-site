@@ -1,18 +1,19 @@
 import { SITE_URL } from './seo';
 import { isLive } from './site';
+import { TOPICS } from './topics';
 import type { Faq, Page, Settings } from './types';
 
 const PAGES: [string, string, string][] = [
-  ['method', 'How I work', 'assess, plan, implement, review, adjust'],
   ['about', 'About Dr. ARK', 'credentials and story'],
+  ['method', 'How I work', 'assess, plan, implement, review, adjust'],
+  ['who-i-help', 'Who I help', 'the problems Dr. ARK helps people work on'],
+  ...TOPICS.map((t): [string, string, string] => [`who-i-help/${t.slug}`, t.title, '']),
   ['results', 'Client results', 'published with written consent'],
-  ['faq', 'Questions', 'coaching, food, training, medicines, living abroad'],
-  ['conditions/insulin-resistance', 'Insulin resistance', ''],
-  ['conditions/prediabetes', 'Prediabetes and type 2 diabetes', ''],
-  ['conditions/pcos', 'PCOS', ''],
-  ['conditions/fatty-liver', 'Fatty liver', ''],
-  ['glp-1', 'On Mounjaro or Ozempic', ''],
+  ['work-with-dr-ark', 'Work with Dr. ARK', 'how coaching works and how to start'],
+  ['resources', 'Free resources', 'tools, downloads and recommended reading'],
   ['tools', 'Free calculators', 'TDEE, BMR, protein, BMI with South Asian limits, waist-to-height'],
+  ['faq', 'Questions', 'coaching, food, training, medicines, living abroad'],
+  ['contact', 'Contact', 'WhatsApp'],
 ];
 
 export function buildLlmsTxt(s: Settings, published: readonly string[]): string {

@@ -260,6 +260,8 @@ main > .page-header:first-of-type { padding-top: calc(var(--under-header) + clam
 .filters a[aria-current='page'] { border-color: var(--gold-line); color: var(--text); }
 .faq-group h2 { margin-top: 40px; font-size: 1.3rem; }
 .page-end { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--line); }
+.page-end-title { margin-bottom: 4px; font-size: 1.1em; }
+.topic-list { list-style: none; padding: 0; display: grid; gap: 18px; }
 
 /* Tools */
 .tool form { display: grid; gap: 14px; max-width: 420px; margin: 24px 0; }

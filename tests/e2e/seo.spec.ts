@@ -27,7 +27,7 @@ test('sitemap lists published pages only, without region prefixes', async ({ req
   const xml = await (await request.get('/sitemap.xml', { headers: { 'x-fixture': 'default' } })).text();
   expect(xml).toContain('<loc>https://drarkfitness.com/about</loc>');
   expect(xml).not.toContain('/program<');
-  expect(xml).toContain('<loc>https://drarkfitness.com/conditions/pcos</loc>');
+  expect(xml).toContain('<loc>https://drarkfitness.com/who-i-help/pcos</loc>');
   expect(xml).not.toContain('/method<');
   expect(xml).not.toMatch(/\/(sa|intl)(\/|<)/);
 });
@@ -42,7 +42,7 @@ test('structured data: person and business on home, FAQ page on questions, medic
   expect(await ldTypes(page)).toEqual(expect.arrayContaining(['Person', 'ProfessionalService']));
   await page.goto('/faq');
   expect(await ldTypes(page)).toContain('FAQPage');
-  await page.goto('/conditions/pcos');
+  await page.goto('/who-i-help/pcos');
   expect(await ldTypes(page)).toContain('MedicalWebPage');
   await ctx.close();
 });

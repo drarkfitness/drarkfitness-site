@@ -269,11 +269,11 @@
       "kind": "page"
     },
     {
-      "slug": "conditions/pcos",
+      "slug": "who-i-help/pcos",
       "title": "PCOS",
       "body_md": "PCOS text.",
       "status": "published",
-      "kind": "condition",
+      "kind": "topic",
       "reviewed_by": "Dr. Abdur Rehman Khan",
       "reviewed_at": "2026-12-01",
       "next_review_at": "2027-12-01"
@@ -283,6 +283,28 @@
       "title": "The ARK Method",
       "body_md": "Draft method.",
       "status": "pending",
+      "kind": "page"
+    },
+    {
+      "slug": "who-i-help/fat-loss",
+      "title": "Fat loss",
+      "body_md": "Fat loss draft.",
+      "status": "pending",
+      "kind": "topic"
+    },
+    {
+      "slug": "work-with-dr-ark",
+      "title": "Work with Dr. ARK",
+      "description": "How coaching works and how to start.",
+      "body_md": "## Who it may suit\n\nAdults ready to change daily habits.\n\n## Who it is not for\n\nAnyone needing urgent medical care.",
+      "status": "published",
+      "kind": "page"
+    },
+    {
+      "slug": "contact",
+      "title": "Contact Dr. ARK",
+      "body_md": "The quickest way to reach Dr. ARK is WhatsApp.",
+      "status": "published",
       "kind": "page"
     }
   ]

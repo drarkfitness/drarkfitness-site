@@ -49,7 +49,7 @@ test('header has the WhatsApp link and the main nav', async ({ page }) => {
   await page.goto('/');
   const header = page.locator('header');
   await expect(header.locator('a[href*="wa.me"]')).toHaveCount(1);
-  for (const name of ['Results', 'About', 'Free tools', 'Questions']) {
+  for (const name of ['Who I help', 'Results', 'Resources', 'About', 'Questions']) {
     await expect(header.getByRole('link', { name, exact: true }).first()).toBeAttached();
   }
 });

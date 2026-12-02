@@ -11,6 +11,11 @@ const nextConfig: NextConfig = {
       { source: '/intl', destination: '/', permanent: true },
       { source: '/sa/:path*', destination: '/:path*', permanent: true },
       { source: '/intl/:path*', destination: '/:path*', permanent: true },
+      // Pages renamed when the site moved from one program to Dr. ARK's practice.
+      { source: '/program', destination: '/work-with-dr-ark', permanent: true },
+      { source: '/conditions/prediabetes', destination: '/who-i-help/prediabetes-type-2', permanent: true },
+      { source: '/conditions/:slug', destination: '/who-i-help/:slug', permanent: true },
+      { source: '/glp-1', destination: '/who-i-help/glp-1', permanent: true },
     ];
   },
   // The hero photo comes from the website's Supabase storage; Next serves it resized, in AVIF or WebP.
