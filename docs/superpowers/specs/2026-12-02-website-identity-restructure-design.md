@@ -32,7 +32,7 @@ The website is **professional identity + useful resources + trust + the way to m
 11. Contact is WhatsApp first; Instagram second. Email and city are not prominent. The location line is "Online coaching for South Asians in Pakistan and abroad".
 12. Free resources start as **one page** with three sections. The data underneath is structured so each resource can get its own page later.
 13. Old price and cohort fields stay in the database but are **deprecated**: no page, metadata, structured data, `llms.txt` or admin screen may read them.
-14. The admin gets a **simple** page text editor: edit, save draft, submit for review, approve, publish. No page builder, blocks or visual editor.
+14. The admin gets a **simple** page text editor. Each page has a **draft** (what Dr. ARK edits) and a separate **live copy** (what visitors see), so editing a live page never changes or hides it. The steps are draft → pending → approved → published, enforced **by the database**, not just the buttons: a page can only be published from `approved`, only by Dr. ARK's admin login, and editing approved text sends it back to draft. No page builder, blocks or visual editor.
 15. `llms.txt` is kept only as a short, accurate summary; effort goes into the visible pages and structured data.
 
 ## Site map
@@ -127,6 +127,14 @@ Everything that carries the old offer, and what happens to it.
 | `supabase/seed/*.sql` | Program text, price and guarantee questions, condition slugs | New seed: archive program, move slugs, new questions |
 | `CLAUDE.md` | One program, prices per region, places left, Rebuild WhatsApp message | Rewrite those sections |
 | `tests/*` | Price, region, cohort and program tests | Remove or rewrite to the new rules |
+
+## Release order
+
+Database first: the migration is backward compatible and runs before the new code deploys; Dr. ARK runs a short check file that must say `ok` on every line; then the code deploys; then the new drafts are added; then he reviews and publishes; then a scan of every public address on the live site confirms nothing from the old offer remains.
+
+## The permanent guard
+
+A test reads every address in the sitemap (plus `llms.txt`, `llms-full.txt`, `robots.txt` and the sitemap itself) and fails if any page, metadata or structured data carries the old offer: prices or currencies, 16-week, Rebuild, guarantee, cohort, places left, waiting list. The same scan can be run against the live site. A separate check on Dr. ARK's own copy rejects wording that presents him as offering teaching; recommended external resources may still name courses.
 
 ## Out of scope
 

@@ -42,24 +42,29 @@
 **Interfaces:**
 - Produces: `Settings` without any price or cohort field; `buildLlmsTxt(s, published)` with no price; `whatsappUrl(number, source, page)` with the new message; `serviceSchema(s)` without `offers`.
 
-- [ ] **Step 1: Write the failing guard test** `tests/e2e/legacy.spec.ts`:
+- [ ] **Step 1: Write the failing guard test** `tests/e2e/legacy.spec.ts`. It reads **every address in the sitemap** (so newly published pages are covered automatically), plus a short fixed list of things not in the sitemap, and scans the full HTML of each (visible text, metadata, JSON-LD):
 
 ```ts
-const PAGES = ['/', '/about', '/method', '/results', '/faq', '/tools', '/tools/bmi', '/resources', '/privacy', '/terms', '/llms.txt', '/llms-full.txt', '/sitemap.xml'];
-const LEGACY = /16[- ]week|sixteen weeks|rebuild|\bPKR\b|\bUSD\b|priceCurrency|"price"|guarantee|cohort|places (left|currently)|waiting list|doors open/i;
-for (const path of PAGES) {
-  test(`${path} carries nothing from the old offer`, async ({ request }) => {
-    const res = await request.get(path, { headers: { 'x-fixture': 'default' } });
-    expect(res.status()).toBeLessThan(400);
-    expect(await res.text()).not.toMatch(LEGACY);
-  });
+const EXTRA = ['/sitemap.xml', '/llms.txt', '/llms-full.txt', '/robots.txt'];
+const LEGACY = /16[- ]week|sixteen weeks|rebuild|\bPKR\b|\bUSD\b|priceCurrency|"price"|"offers"|guarantee|cohort|places (left|currently)|waiting list|doors open/i;
+
+async function publicPaths(request) {
+  const xml = await (await request.get('/sitemap.xml')).text();
+  const paths = [...xml.matchAll(/<loc>https?:\/\/[^/<]+(\/[^<]*)?<\/loc>/g)].map((m) => m[1] || '/');
+  expect(paths.length).toBeGreaterThan(5);
+  return [...new Set([...paths, ...EXTRA])];
 }
-test('a visitor from Pakistan and one from the UK get the same home page', async ({ request }) => {
-  const pk = await (await request.get('/', { headers: { 'x-vercel-ip-country': 'PK' } })).text();
-  const gb = await (await request.get('/', { headers: { 'x-vercel-ip-country': 'GB' } })).text();
-  expect(pk.replace(/nonce="[^"]*"/g, '')).toBe(gb.replace(/nonce="[^"]*"/g, ''));
+
+test('nothing public carries the old offer', async ({ request }) => {
+  for (const path of await publicPaths(request)) {
+    const res = await request.get(path);
+    expect(res.status(), path).toBeLessThan(400);
+    expect(await res.text(), path).not.toMatch(LEGACY);
+  }
 });
 ```
+The same paths-and-scan logic lives in `tests/support/legacy.ts` and is also run by `npm run check:live` (`scripts/check-live.mjs`) against `https://drarkfitness.com` after each release.
+Also: a visitor from Pakistan and one from the UK get the same home page (compare HTML with `x-vercel-ip-country: PK` and `GB`).
 Unit: `whatsappUrl('923329999875','ig','home')` decodes to `Hi Dr. ARK, I saw your website and would like to ask about coaching. (ref: ig-home)`; `settingsFromRows(rows({ v2_price_pkr: '80000' }))` has no key matching `/price|places|doors|start/i`; `JSON.stringify(serviceSchema(s))` contains no `offers`, `price`.
 
 - [ ] **Step 2: Run and watch them fail.** `npx playwright test tests/e2e/legacy.spec.ts --trace off && npx vitest run` → FAIL on "/" (PKR, guarantee, Rebuild) and the message test.
@@ -110,15 +115,26 @@ Unit: `whatsappUrl('923329999875','ig','home')` decodes to `Hi Dr. ARK, I saw yo
 
 ---
 
-### Task 4: Database migration and the resources page
+### Task 4: Backward-compatible migration, page versions with a database review gate, and the resources page
 
-**Files:** Create `supabase/migrations/20261202_identity.sql`, `supabase/seed/content_identity.sql`; modify `lib/types.ts` (`Resource.section: 'download' | 'recommended'`), `lib/mappers.ts`, `app/resources/page.tsx`, `components/ResourceList.tsx`, `lib/goals.ts` (FAQ groups), `supabase/README.md`, fixtures, tests
+**Files:** Create `supabase/migrations/20261202_identity.sql`, `supabase/checks/20261202_identity_check.sql`, `tests/db/identity.test.ts` (runs the migrations in an in-memory Postgres, PGlite, added as a **dev** dependency only); modify `lib/source.ts` (public reads use the live copy), `lib/types.ts` (`Resource.section: 'download' | 'recommended'`), `lib/mappers.ts`, `app/resources/page.tsx`, `components/ResourceList.tsx`, `lib/goals.ts` (FAQ groups), `supabase/README.md`, `vitest.config.ts` (include `tests/db`), fixtures, tests
 
-- [ ] **Step 1: Failing tests:** `resourcesFromRows` maps `section` (default `download`); `/resources` shows three headed sections Tools, PDFs and checklists, Recommended, with empty sections hidden; FAQ page groups follow `About Dr. ARK, Coaching, Food, Training, Medical, Living abroad`; `tests/unit/sql.test.ts`: the migration is idempotent (`if not exists`, `drop … if exists`), adds `resources.section` with a check, allows `content.kind` `topic`, renames `conditions/*` and `glp-1` slugs only where the target slug does not exist, sets `program` to `archived`, and contains no `delete`; every FAQ row ends unpublished.
-- [ ] **Step 2: Run, watch fail.**
-- [ ] **Step 3: Implement** the migration (also: add resource types `checklist`, `book`, `guideline`, `website`; unpublish **every existing FAQ**, site_version 1 and 2, because the live ones carry the price and the guarantee; comment the deprecated keys) and the page. The new FAQs arrive unpublished in Task 6's seed; until Dr. ARK publishes them, the Questions sections are hidden.
+**The content model after this task**
+- Draft fields: `title`, `description`, `body_md` (what Dr. ARK edits) and `status`, the draft's review state: `draft → pending → approved → published` (`published` means the draft equals the live copy), or `archived`.
+- Live copy: `published_title`, `published_description`, `published_md`, `published_at`. **Visitors only ever see the live copy**: a page is public when `published_md is not null and status <> 'archived'`.
+- Editing the text of a live page changes only the draft (its status becomes `draft`); the live copy and the page stay online until a new version is published.
+- `status` and the live copy change **only** through four `security definer` functions, each checking `public.is_admin()` and the current state: `content_submit(slug)` draft→pending; `content_approve(slug)` pending→approved; `content_publish(slug)` approved→published (copies the draft to the live copy, sets reviewed_by, reviewed_at, next_review_at); `content_archive(slug)` any→archived. A call from the wrong state raises an error.
+- Signed-in users may update only `title`, `description` and `body_md` (column privileges). A trigger resets `pending` or `approved` to `draft` when the draft text changes (so the approved text is exactly what gets published) and rejects any change to `status` or the live copy that does not come from one of the functions.
+
+**Backward compatible with the code that is live when it runs:** it only adds columns, functions, privileges and a trigger; rows already `published` get their live copy filled from their current text (the old code reads `status = 'published'` and `body_md`, unchanged for them); only unpublished slugs move; no `delete`.
+
+- [ ] **Step 1: Failing tests**
+  - `tests/db/identity.test.ts` (PGlite, with a stub `auth.jwt()` reading a test setting): applying `20261201_v2_website.sql` then `20261202_identity.sql` succeeds, and the new one applied twice succeeds; a published row keeps `status = 'published'` and gets `published_md = body_md`; as the admin, `content_publish` on a `draft`, `pending` or `published` row raises; `submit → approve → publish` works and copies the text; editing `body_md` of a published row leaves `published_md` unchanged and sets `status = 'draft'`; editing an `approved` row's text sets it back to `draft`; a direct `update content set status = 'published'` as the authenticated role is refused; the functions called by a signed-in non-admin raise; every FAQ ends unpublished; `resources.section` exists with its check; `program` is `archived`.
+  - `resourcesFromRows` maps `section` (default `download`); `/resources` shows Tools, PDFs and checklists, Recommended, hiding empty sections; FAQ groups follow `About Dr. ARK, Coaching, Food, Training, Medical, Living abroad`; the public source reads `published_*` and never `body_md`.
+- [ ] **Step 2: Run and watch them fail.**
+- [ ] **Step 3: Implement** the migration (also: resource types `checklist`, `book`, `guideline`, `website`; `content.kind` may be `topic`; rename `conditions/*` and `glp-1` slugs to `who-i-help/*` only where unpublished and the target does not exist; archive `program`; unpublish **every existing FAQ**, since the live ones carry the price and the guarantee; comment the deprecated keys), the check file (a few `select` queries that each return `ok` when the migration is in place), the source change and the resources page.
 - [ ] **Step 4: Run all tests** → pass.
-- [ ] **Step 5: Commit** `feat: resources sections; identity migration`
+- [ ] **Step 5: Commit** `feat: page versions with a database-enforced review gate; resources sections; identity migration`
 
 ---
 
@@ -126,7 +142,7 @@ Unit: `whatsappUrl('923329999875','ig','home')` decodes to `Hi Dr. ARK, I saw yo
 
 **Files:** `public/admin.html`, `tests/e2e/admin.spec.ts`
 
-- [ ] **Step 1: Failing tests:** no element containing "Pricing" or "cohort"; `KEYS` saved by the Website tab contain no price or cohort key; Pages tab: opening a page shows a text area with its markdown; **Save draft** writes `body_md` and leaves `status` unchanged; **Submit for review** sets `pending`; **Approve** sets `approved`; **Publish** sets `published` with the review fields and calls the revalidate endpoint with `content` and `content:<slug>`; Resources form saves `section`.
+- [ ] **Step 1: Failing tests:** no element containing "Pricing" or "cohort"; `KEYS` saved by the Website tab contain no price or cohort key; Pages tab: opening a page shows its **draft** text and, if live, the note "The live version stays unchanged until you publish"; **Save draft** sends only `title`, `description`, `body_md`; **Submit for review**, **Approve** and **Publish** call `content_submit`, `content_approve`, `content_publish` (never a direct status update); only the button for the next allowed step is shown; after Publish the revalidate endpoint is called with `content` and `content:<slug>`; a refused step shows the database's error; Resources form saves `section`.
 - [ ] **Step 2: Run, watch fail.**
 - [ ] **Step 3: Implement** with plain HTML and the existing helpers; no editor library.
 - [ ] **Step 4: Run all tests** → pass.
@@ -138,9 +154,9 @@ Unit: `whatsappUrl('923329999875','ig','home')` decodes to `Hi Dr. ARK, I saw yo
 
 **Files:** `supabase/seed/content_identity.sql` (all rows `pending`, inserted only where the slug does not exist), `content/terms.md`, `content/privacy.md`, `tests/unit/copy.test.ts`
 
-Drafts: Who I help hub intro; topic pages fat-loss and metabolic-health (new), and the five existing drafts restructured to the topic outline in the spec; Work With (incl. who it may suit, who it is not for, boundaries, "every offer explains its terms in writing before you pay"); Contact intro; About and Method (five steps); FAQs rewritten by the new groups; website terms (offer terms move to each PDF) and privacy (no country use for prices). The GLP-1 draft is marked in its first line `<!-- EXTRA MEDICAL REVIEW: prescription medicines -->`.
+Drafts are inserted as draft text with status `pending` and no live copy, so nothing appears until Dr. ARK publishes it. Drafts: Who I help hub intro; topic pages fat-loss and metabolic-health (new), and the five existing drafts restructured to the topic outline in the spec; Work With (incl. who it may suit, who it is not for, boundaries, "every offer explains its terms in writing before you pay"); Contact intro; About and Method (five steps); FAQs rewritten by the new groups; website terms (offer terms move to each PDF) and privacy (no country use for prices). The GLP-1 draft is marked in its first line `<!-- EXTRA MEDICAL REVIEW: prescription medicines -->`.
 
-- [ ] **Step 1: Failing test** `tests/unit/copy.test.ts` over the seed file and `content/*.md`: no legacy words (Task 1 pattern); no `cure|reverse|treat(s|ing)? (your|the)|guarantee`; no `course|class|academy|membership|webinar|teach`; every topic body contains a "When to see a doctor" heading; GLP-1 body contains "your own doctor".
+- [ ] **Step 1: Failing test** `tests/unit/copy.test.ts` over the seed file and `content/*.md`: no legacy words (Task 1 pattern); no `cure|reverse|treat(s|ing)? (your|the)|guarantee`; no wording that presents Dr. ARK as offering teaching (`my course`, `our course`, `join the course`, `enrol`, `classes`, `academy`, `membership`, `webinar`, `I teach`) in his own copy (seed text, `content/*.md`, component text); recommended external resources may name courses; every topic body contains a "When to see a doctor" heading; GLP-1 body contains "your own doctor".
 - [ ] **Step 2: Run, watch fail** (no seed yet).
 - [ ] **Step 3: Write the drafts** in simple English (CLAUDE.md copy rules), PubMed-checked references only where a claim needs one; humanizer pass.
 - [ ] **Step 4: Run all tests** → pass.
@@ -158,6 +174,13 @@ Drafts: Who I help hub intro; topic pages fat-loss and metabolic-health (new), a
 - [ ] **Step 4: Verify:** full suite; production build; screenshots at 390 × 844 and 1512 × 982 in both modes of `/`, `/who-i-help`, a topic, `/work-with-dr-ark`, `/contact`, `/resources`; Lighthouse mobile on `/` (LCP ≤ 2.5 s warm, JS < 150 KB); a final `grep -riE` over `app components lib content public` for the legacy pattern returns nothing outside comments marking deprecated keys.
 - [ ] **Step 5: Commit** `feat: search data and rules for the identity restructure`
 
-**Release order:** the branch is merged to `main` only after all seven tasks pass, and Dr. ARK runs the two SQL files right after the deploy (the old code ignores the new columns and slugs, so running them a few minutes early is also safe). Until then the live site stays on Look v2 as it is.
+**Release order (database first):**
+1. All seven tasks pass on the branch; nothing is merged yet.
+2. Dr. ARK runs `20261202_identity.sql` in Supabase. It is backward compatible, so the live site keeps working (only the old admin's Publish button stops working until step 4).
+3. Dr. ARK runs `supabase/checks/20261202_identity_check.sql`; every line must say `ok`.
+4. The branch is merged to `main` and Vercel deploys it.
+5. Dr. ARK runs `content_identity.sql` (the new drafts).
+6. Dr. ARK reviews and publishes pages and questions in the admin (GLP-1 last, with extra care).
+7. `npm run check:live` scans every public address on drarkfitness.com for anything from the old offer.
 
-**After the plan:** Dr. ARK runs `20261202_identity.sql` and `content_identity.sql` in Supabase, reviews and publishes the pages in the admin (GLP-1 last, with extra care), and adds 2–3 PDFs and some recommended links under Resources.
+**After the plan:** Dr. ARK adds 2–3 PDFs and some recommended links under Resources.
