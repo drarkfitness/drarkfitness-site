@@ -259,7 +259,10 @@
       "title": "About Dr. ARK",
       "body_md": "I am Dr. Abdur Rehman Khan.",
       "status": "published",
-      "kind": "page"
+      "kind": "page",
+      "published_title": "About Dr. ARK",
+      "published_description": null,
+      "published_md": "I am Dr. Abdur Rehman Khan."
     },
     {
       "slug": "who-i-help/pcos",
@@ -269,7 +272,10 @@
       "kind": "topic",
       "reviewed_by": "Dr. Abdur Rehman Khan",
       "reviewed_at": "2026-12-01",
-      "next_review_at": "2027-12-01"
+      "next_review_at": "2027-12-01",
+      "published_title": "PCOS",
+      "published_description": null,
+      "published_md": "PCOS text."
     },
     {
       "slug": "method",
@@ -291,14 +297,20 @@
       "description": "How coaching works and how to start.",
       "body_md": "## Who it may suit\n\nAdults ready to change daily habits.\n\n## Who it is not for\n\nAnyone needing urgent medical care.",
       "status": "published",
-      "kind": "page"
+      "kind": "page",
+      "published_title": "Work with Dr. ARK",
+      "published_description": "How coaching works and how to start.",
+      "published_md": "## Who it may suit\n\nAdults ready to change daily habits.\n\n## Who it is not for\n\nAnyone needing urgent medical care."
     },
     {
       "slug": "contact",
       "title": "Contact Dr. ARK",
       "body_md": "The quickest way to reach Dr. ARK is WhatsApp.",
       "status": "published",
-      "kind": "page"
+      "kind": "page",
+      "published_title": "Contact Dr. ARK",
+      "published_description": null,
+      "published_md": "The quickest way to reach Dr. ARK is WhatsApp."
     }
   ]
 }

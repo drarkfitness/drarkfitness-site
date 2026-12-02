@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { settingsFromRows, resultFromRow, faqsFromRows } from '@/lib/mappers';
+import { settingsFromRows, resultFromRow, faqsFromRows, pageFromRow, resourcesFromRows } from '@/lib/mappers';
 import { createSupabaseSource } from '@/lib/source';
 
 const rows = (o: Record<string, string>) => Object.entries(o).map(([key, value]) => ({ key, value }));
@@ -97,5 +97,38 @@ describe('supabase source', () => {
     };
     const source = createSupabaseSource(failing as never);
     await expect(source.siteContent()).rejects.toThrow('fetch failed');
+  });
+});
+
+describe('pages come only from the live copies', () => {
+  function recording() {
+    const tables: string[] = [];
+    const chain: Record<string, unknown> = {};
+    for (const m of ['select', 'eq', 'order', 'limit']) chain[m] = () => chain;
+    chain.then = (resolve: (v: unknown) => void) => resolve({ data: [{ slug: 'about' }], error: null });
+    return { tables, client: { from: (t: string) => { tables.push(t); return chain; } } };
+  }
+
+  it('reads pages and published addresses from the visitor view, never the draft table', async () => {
+    const { tables, client } = recording();
+    const source = createSupabaseSource(client as never);
+    await source.page('about');
+    await source.publishedSlugs();
+    expect(tables).toEqual(['content_public', 'content_public']);
+  });
+
+  it('maps a live row (which has no status) to a page', () => {
+    expect(pageFromRow({ slug: 'about', title: 'About Dr. ARK', body_md: 'Live.', kind: 'page' })).toMatchObject({ slug: 'about', title: 'About Dr. ARK', bodyMd: 'Live.' });
+    expect(pageFromRow({ slug: 'who-i-help/pcos', title: 'PCOS', body_md: '', kind: 'topic' })?.kind).toBe('topic');
+  });
+});
+
+describe('resources', () => {
+  it('belong to a section, downloads by default', () => {
+    const r = resourcesFromRows([
+      { id: '1', title: 'Guide', type: 'pdf', file_url: 'https://x/a.pdf', published: true, created_at: '2026-12-01' },
+      { id: '2', title: 'A book', type: 'book', link_url: 'https://x/b', section: 'recommended', published: true, created_at: '2026-12-02' },
+    ]);
+    expect(r.map((x) => [x.title, x.section, x.type])).toEqual([['A book', 'recommended', 'book'], ['Guide', 'download', 'pdf']]);
   });
 });

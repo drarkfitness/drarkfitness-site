@@ -18,3 +18,16 @@ Without this, the Resources and Pages tabs cannot save.
 Seed files in `seed/` add the new site's page text and questions. They are run the same way, after the migrations. The new questions are added **unpublished**, so the old live site does not show them. They are published at switch-over (see `docs/launch-checklist.md`).
 
 If a file stops with an error, nothing from that file is saved. Copy the error message to Claude.
+
+## December 2026: identity restructure (run in this order)
+
+1. **Before the new website is deployed,** run `migrations/20261202_identity.sql`. The live website keeps working while it runs. Afterwards:
+   - every page has a draft (what you edit) and a live copy (what visitors see);
+   - pages move draft → pending → approved → published only through the review steps in the admin;
+   - the old program page is archived and every old question is unpublished, so the Questions sections stay hidden until you publish the new ones.
+2. Run `checks/20261202_identity_check.sql`. Every line must say `ok`. If one does not, copy the result to Claude.
+3. The new website is deployed.
+4. Run `seed/content_identity.sql` to add the new page drafts.
+5. Review and publish them in the admin's Pages tab.
+
+The old admin page's Publish button stops working between steps 1 and 3; that is expected.

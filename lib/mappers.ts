@@ -96,7 +96,7 @@ export function faqsFromRows(rows: Row[]): Faq[] {
     }));
 }
 
-const TYPES: ResourceType[] = ['pdf', 'diet_chart', 'course_link', 'video', 'other'];
+const TYPES: ResourceType[] = ['pdf', 'diet_chart', 'course_link', 'video', 'checklist', 'book', 'guideline', 'website', 'other'];
 
 export function resourcesFromRows(rows: Row[]): Resource[] {
   return rows
@@ -106,6 +106,7 @@ export function resourcesFromRows(rows: Row[]): Resource[] {
       title: str(r.title) ?? '',
       description: str(r.description),
       type: (TYPES.includes(r.type as ResourceType) ? r.type : 'other') as ResourceType,
+      section: (r.section === 'recommended' ? 'recommended' : 'download') as Resource['section'],
       href: (str(r.file_url) ?? str(r.link_url)) as string,
       createdAt: String(r.created_at ?? ''),
     }))
@@ -113,8 +114,9 @@ export function resourcesFromRows(rows: Row[]): Resource[] {
 }
 
 export function pageFromRow(r: Row | null | undefined): Page | null {
-  if (!r || r.status !== 'published' || !str(r.slug)) return null;
-  const kind = r.kind === 'condition' || r.kind === 'tool' ? r.kind : 'page';
+  // Rows come from the live view only, so every row here is published.
+  if (!r || !str(r.slug)) return null;
+  const kind = r.kind === 'condition' || r.kind === 'tool' || r.kind === 'topic' ? r.kind : 'page';
   return {
     slug: String(r.slug),
     title: str(r.title) ?? '',

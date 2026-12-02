@@ -26,3 +26,17 @@ test('published resources show title, description and a download button; drafts 
   await expect(page.locator('[data-section="resources"] a[href="/resources"]')).toHaveCount(1);
   await ctx.close();
 });
+
+test('resources come in three sections: tools, PDFs and checklists, and recommended', async ({ browser }) => {
+  const { page, ctx } = await open(browser, '/resources', 'default');
+  expect(await page.locator('main h2').allTextContents()).toEqual(['Tools', 'PDFs and checklists', 'Recommended']);
+  await expect(page.locator('[data-section="recommended"]')).toContainText('Physical activity guidelines');
+  await expect(page.locator('[data-section="tools"] a[href="/tools/bmi"]')).toHaveCount(1);
+  await ctx.close();
+});
+
+test('empty sections are hidden, but the tools always show', async ({ browser }) => {
+  const { page, ctx } = await open(browser, '/resources', 'empty');
+  expect(await page.locator('main h2').allTextContents()).toEqual(['Tools']);
+  await ctx.close();
+});

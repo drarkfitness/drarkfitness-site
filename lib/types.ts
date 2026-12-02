@@ -35,15 +35,15 @@ export interface Result {
 
 export interface Faq { id: string; question: string; answer: string; group: string; showOnHome: boolean }
 
-export type ResourceType = 'pdf' | 'diet_chart' | 'course_link' | 'video' | 'other';
-export interface Resource { id: string; title: string; description: string | null; type: ResourceType; href: string; createdAt: string }
+export type ResourceType = 'pdf' | 'diet_chart' | 'course_link' | 'video' | 'checklist' | 'book' | 'guideline' | 'website' | 'other';
+export interface Resource { id: string; title: string; description: string | null; type: ResourceType; section: 'download' | 'recommended'; href: string; createdAt: string }
 
 export interface Page {
   slug: string;
   title: string;
   description: string | null;
   bodyMd: string;
-  kind: 'page' | 'condition' | 'tool';
+  kind: 'page' | 'condition' | 'topic' | 'tool';
   reviewedBy: string | null;
   reviewedAt: string | null;
   nextReviewAt: string | null;
