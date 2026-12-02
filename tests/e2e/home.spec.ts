@@ -7,8 +7,7 @@ async function rawHtml(browser: Browser, fixture = 'default', country = 'GB') {
   return { page, ctx };
 }
 
-// Interim order after removing the old offer; the identity home page (Task 3) replaces it.
-const ORDER = ['hero', 'results', 'why', 'who', 'how', 'faq', 'tools'];
+const ORDER = ['hero', 'who', 'how', 'why', 'results', 'resources', 'work', 'faq'];
 
 test('raw HTML holds the headline, the identity line and every home FAQ answer, with no price', async ({ browser }) => {
   const { page, ctx } = await rawHtml(browser);
@@ -170,7 +169,7 @@ test('on phones the next result card peeks in, with no arrows or swipe text', as
 
 test('every home section after the hero starts with a small numbered label', async ({ page }) => {
   await page.goto('/');
-  for (const s of ['results', 'why', 'who', 'how']) {
+  for (const s of ['who', 'how', 'why', 'results']) {
     await expect(page.locator(`[data-section="${s}"] .section-label`)).toHaveText(/^\d{2} \/ /);
   }
 });
@@ -180,4 +179,29 @@ test('every photo on the home page is served resized, never as the original uplo
   const imgs = page.locator('main img:not([src*="ytimg.com"])');
   expect(await imgs.count()).toBeGreaterThan(0);
   for (const img of await imgs.all()) expect(await img.getAttribute('srcset')).toContain('/_next/image');
+});
+
+test('who I help names the seven areas and links only the published topic pages', async ({ browser }) => {
+  const { page, ctx } = await rawHtml(browser);
+  const who = page.locator('[data-section="who"]');
+  for (const t of ['Fat loss', 'Metabolic health', 'Insulin resistance', 'Prediabetes and type 2 diabetes', 'PCOS', 'Fatty liver', 'On GLP-1 medicines']) await expect(who).toContainText(t);
+  await expect(who.locator('a[href="/who-i-help/pcos"]')).toHaveCount(1);
+  await expect(who.locator('a[href="/who-i-help/fat-loss"]')).toHaveCount(0);
+  await ctx.close();
+});
+
+test('how I work shows exactly the five steps', async ({ browser }) => {
+  const { page, ctx } = await rawHtml(browser);
+  const steps = await page.locator('[data-section="how"] [data-step]').allTextContents();
+  expect(steps.map((t) => t.split(/[.:]/)[0].trim())).toEqual(['Assess', 'Plan', 'Implement', 'Review', 'Adjust']);
+  await ctx.close();
+});
+
+test('free resources stay smaller than the results, and work with Dr. ARK offers WhatsApp', async ({ page }) => {
+  await page.goto('/');
+  const r = await page.locator('[data-section="resources"]').boundingBox();
+  const e = await page.locator('[data-section="results"]').boundingBox();
+  expect(r!.height).toBeLessThan(e!.height);
+  await expect(page.locator('[data-section="work"] a[data-variant="primary"][href*="wa.me"]')).toHaveCount(1);
+  await expect(page.locator('[data-section="work"] a[href="/work-with-dr-ark"]')).toHaveCount(1);
 });

@@ -1,6 +1,8 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { isLive } from '@/lib/site';
+import { TOPICS } from '@/lib/topics';
+import WhatsAppLink from '@/components/WhatsAppLink';
 import FaqList from '@/components/FaqList';
 import ResultCard from '@/components/ResultCard';
 import YouTubeLite from '@/components/YouTubeLite';
@@ -21,7 +23,7 @@ export function Results({ results }: { results: Result[] }) {
   return (
     <section className="section" data-section="results">
       <div className="wrap">
-        <Head n="01" label="Results" title={<>What changed for <span className="accent">real clients</span></>} />
+        <Head n="04" label="Results" title={<>What changed for <span className="accent">real clients</span></>} />
         <div className="results-row">{results.map((r) => <ResultCard key={r.id} result={r} />)}</div>
         <p><Link href="/results" className="text-link">See all results</Link></p>
       </div>
@@ -50,7 +52,7 @@ export function WhyDrArk({ video, photo, published }: { video: string | null; ph
       <div className={`wrap${hasMedia ? ' why-grid' : ''}`}>
         <Media video={video} photo={photo} />
         <div data-reveal>
-          <Head n="02" label="Why Dr. ARK" title={<>A doctor, a trainer and a nutrition coach in <span className="accent">one person</span></>} />
+          <Head n="03" label="Why Dr. ARK" title={<>A doctor, a trainer and a nutrition coach in <span className="accent">one person</span></>} />
           <p>
             I am Dr. Abdur Rehman Khan. In medicine I kept meeting people too late, after years of sugar creeping up in tests nobody followed.
             I trained separately as a personal trainer and a nutrition coach so I could help people long before they need medicine.
@@ -63,68 +65,87 @@ export function WhyDrArk({ video, photo, published }: { video: string | null; ph
   );
 }
 
-export function WhoFor() {
+/** The seven areas, always named so visitors see who this is for; linked only once their page is published. */
+export function WhoIHelp({ published }: { published: readonly string[] }) {
   return (
     <section className="section" data-section="who">
       <div className="wrap" data-reveal>
-        <Head n="03" label="Who it is for" title="Is this you?" />
-        <ul className="ticks">
-          <li>Your sugar or HbA1c keeps creeping up, and nobody told you how to bring it down.</li>
-          <li>You have insulin resistance or prediabetes.</li>
-          <li>You have PCOS, and losing weight feels twice as hard.</li>
-          <li>A scan showed fatty liver.</li>
-          <li>Belly fat that has not moved in years.</li>
-          <li>Diabetes runs in your family, and you want to know where you stand.</li>
+        <Head n="01" label="Who I help" title={<>South Asian adults working on their <span className="accent">health</span></>} />
+        <ul className="ticks two">
+          {TOPICS.map((t) => (
+            <li key={t.slug}>
+              {isLive(`/who-i-help/${t.slug}`, published) ? <Link href={`/who-i-help/${t.slug}`} className="text-link">{t.title}</Link> : t.title}
+            </li>
+          ))}
         </ul>
-        <p className="muted">
-          Earlier attempts often stop working because food, exercise, sleep, stress and medical factors need to be handled together, and a plan
-          that leaves one of them out is hard to keep.
-        </p>
+        <p className="muted">Alongside your own doctor, who stays in charge of your diagnosis and medicines.</p>
       </div>
     </section>
   );
 }
 
-export function HowItWorks({ published }: { published: readonly string[] }) {
+const STEPS: [string, string][] = [
+  ['Assess', 'I look at your health, reports, medicines, food, sleep and daily life.'],
+  ['Plan', 'We agree your goal, and you get a food and training plan that fits your life.'],
+  ['Implement', 'You follow it day to day, with my help when life gets in the way.'],
+  ['Review', 'I check your progress regularly, not once at the start.'],
+  ['Adjust', 'When something stalls or your life changes, I change the plan.'],
+];
+
+export function HowIWork({ published }: { published: readonly string[] }) {
   return (
     <section className="section" data-section="how">
       <div className="wrap" data-reveal>
-        <Head n="04" label="How it works" title="Three steps" />
+        <Head n="02" label="How I work" title="A plan built around you, then adjusted" />
         <ol className="steps">
-          <li><strong>We talk.</strong> A free chat on WhatsApp. I tell you honestly whether this is right for you.</li>
-          <li><strong>Your plan.</strong> I read your history, medicines and reports, we agree your goal in writing, and you get a food and training plan built around your life.</li>
-          <li><strong>I check every week.</strong> You log your day in the ARK OS app in under two minutes. I read your week, send you a voice note, and change the plan when your numbers stall.</li>
+          {STEPS.map(([name, line]) => <li key={name} data-step><strong>{name}.</strong> {line}</li>)}
         </ol>
-        {isLive('/method', published) && <p><Link href="/method" className="text-link">How the ARK Method works</Link></p>}
+        {isLive('/method', published) && <p><Link href="/method" className="text-link">More on how I work</Link></p>}
       </div>
     </section>
   );
 }
 
 export function Questions({ faqs }: { faqs: Faq[] }) {
+  if (faqs.length === 0) return null;
   return (
     <section className="section quiet" data-section="faq">
       <div className="wrap" data-reveal>
         <h2>Questions</h2>
-        {faqs.length > 0 && <FaqList faqs={faqs} />}
+        <FaqList faqs={faqs} />
         <p><Link href="/faq" className="text-link">See all questions</Link></p>
       </div>
     </section>
   );
 }
 
-export function ToolsRow({ hasResources }: { hasResources: boolean }) {
+export function WorkWith({ whatsapp, published }: { whatsapp: string; published: readonly string[] }) {
   return (
-    <section className="section quiet" data-section="tools">
+    <section className="section quiet" data-section="work">
+      <div className="wrap" data-reveal>
+        <h2>Work with Dr. ARK</h2>
+        <p>Coaching is one to one, built around your health, your goals and your life. Tell me about your situation, and I will tell you honestly whether coaching is right for you.</p>
+        <div className="actions">
+          <WhatsAppLink number={whatsapp} page="home-work" />
+          {isLive('/work-with-dr-ark', published) && <Link href="/work-with-dr-ark" className="text-link">How coaching works</Link>}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function FreeResources({ hasResources }: { hasResources: boolean }) {
+  return (
+    <section className="section quiet" data-section="resources">
       <div className="wrap">
-        <p className="label">Free tools and resources</p>
+        <p className="label">Free resources</p>
         <p className="tool-links">
           <Link href="/tools/tdee">TDEE calculator</Link>
           <Link href="/tools/bmr">BMR calculator</Link>
           <Link href="/tools/protein">Protein calculator</Link>
           <Link href="/tools/bmi">BMI, South Asian limits</Link>
           <Link href="/tools/waist-to-height">Waist-to-height ratio</Link>
-          {hasResources && <Link href="/resources">Free resources</Link>}
+          <Link href="/resources">{hasResources ? 'Downloads and more' : 'All free resources'}</Link>
         </p>
       </div>
     </section>
