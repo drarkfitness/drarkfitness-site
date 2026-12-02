@@ -169,3 +169,23 @@ describe('the review gate', () => {
     expect((await db.query(`select slug from public.content_public where slug in ('program', 'who-i-help/glp-1')`)).rows).toEqual([]);
   });
 });
+
+describe('the identity drafts (seed)', () => {
+  it('runs after the migration, twice, adding drafts for review without touching any live copy', async () => {
+    const SEED = readFileSync('supabase/seed/content_identity.sql', 'utf8');
+    await as('postgres');
+    const liveBefore = await one(`select published_md from public.content where slug = 'about'`);
+    await db.exec(SEED);
+    await db.exec(SEED);
+    expect(await one(`select published_md from public.content where slug = 'about'`)).toEqual(liveBefore);
+    const rows = (await db.query<{ slug: string; status: string }>(`select slug, status from public.content where slug in ('who-i-help', 'who-i-help/fat-loss', 'who-i-help/metabolic-health', 'who-i-help/glp-1', 'work-with-dr-ark', 'contact', 'method') order by slug`)).rows;
+    expect(rows).toHaveLength(7);
+    for (const r of rows) expect(r.status, r.slug).toBe('pending');
+    const faqs = await one(`select count(*)::int as n, count(*) filter (where published)::int as live, count(distinct question)::int as distinct_q from public.faqs where site_version = 2`);
+    expect(Number(faqs.n)).toBeGreaterThanOrEqual(15);
+    expect(faqs.live).toBe(0);
+    expect(faqs.distinct_q).toBe(faqs.n);
+    const groups = (await db.query<{ g: string }>(`select distinct group_name as g from public.faqs where site_version = 2 and question <> 'What does it cost?'`)).rows.map((r) => r.g);
+    for (const g of groups) expect(['About Dr. ARK', 'Coaching', 'Food', 'Training', 'Medical', 'Living abroad']).toContain(g);
+  });
+});

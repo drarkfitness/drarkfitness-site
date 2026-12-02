@@ -4,7 +4,7 @@ import PageHeader from './PageHeader';
 import ReviewStamp from './ReviewStamp';
 import type { Page } from '@/lib/types';
 
-/** Splits a trailing "{#id}" off a heading so content can link to it (e.g. /program#guarantee). */
+/** Splits a trailing "{#id}" off a heading so content can link to it (e.g. /about#story). */
 function withAnchor(children: ReactNode): { id?: string; children: ReactNode } {
   const parts = Children.toArray(children);
   const last = parts.at(-1);
