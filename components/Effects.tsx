@@ -8,11 +8,11 @@ export default function Effects() {
     const root = document.documentElement;
     const bar = document.querySelector<HTMLElement>('[data-progress]');
     const header = document.querySelector<HTMLElement>('.site-header');
-    const band = document.querySelector<HTMLElement>('main > .band:first-of-type');
-    header?.classList.toggle('over-band', Boolean(band));
     const onScroll = () => {
       const max = root.scrollHeight - window.innerHeight;
       if (bar) bar.style.transform = `scaleX(${max > 0 ? window.scrollY / max : 0})`;
+      // Look the band up each time: after moving to another page it is a different element.
+      const band = document.querySelector<HTMLElement>('main > .band:first-of-type');
       const edge = band ? band.offsetHeight - (header?.offsetHeight ?? 0) : window.innerHeight * 0.6;
       header?.classList.toggle('scrolled', window.scrollY > Math.max(edge, 1));
     };

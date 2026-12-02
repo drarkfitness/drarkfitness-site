@@ -68,7 +68,10 @@ h3 { font-size: 1.2rem; }
 
 /* Dark top band. It slides up under the header, which sits transparently over it until you scroll. */
 .band { background: var(--band); color: var(--band-text); }
-main > .band:first-of-type { margin-top: calc(-1 * var(--header-h)); padding-top: var(--header-h); }
+/* With JavaScript on, the top band slides up under the transparent header; without it, the header simply sits above the band. */
+:root { --under-header: 0px; }
+:root.js { --under-header: var(--header-h); }
+main > .band:first-of-type { margin-top: calc(-1 * var(--under-header)); padding-top: var(--under-header); }
 .band .section-label, .band .label { color: var(--band-gold); }
 .band .accent { color: var(--band-gold); }
 .band .muted { color: var(--band-muted); }
@@ -104,13 +107,14 @@ main > .band:first-of-type { margin-top: calc(-1 * var(--header-h)); padding-top
 @media (min-width: 960px) { .mobile-nav { display: none; } }
 
 /* Header over the dark band, until it scrolls past */
-.site-header.over-band:not(.scrolled) { color: var(--band-text); }
-.site-header.over-band:not(.scrolled) .logo span { color: var(--band-gold); }
-.site-header.over-band:not(.scrolled) .nav a,
-.site-header.over-band:not(.scrolled) .mobile-nav a { color: var(--band-muted); }
-.site-header.over-band:not(.scrolled) .nav a:hover { color: var(--band-text); }
-.site-header.over-band:not(.scrolled) .icon-btn,
-.site-header.over-band:not(.scrolled) .btn-quiet { color: var(--band-text); border-color: var(--band-line); background: transparent; }
+/* Over the dark band the header is light. Decided by CSS from the page itself (correct from the first paint and after
+   moving between pages); only when JavaScript runs, because only then does the band slide under the header. */
+.js .site-header:has(~ main > .band:first-of-type):not(.scrolled) { color: var(--band-text); }
+.js .site-header:has(~ main > .band:first-of-type):not(.scrolled) .logo span { color: var(--band-gold); }
+.js .site-header:has(~ main > .band:first-of-type):not(.scrolled) .nav a,
+.js .site-header:has(~ main > .band:first-of-type):not(.scrolled) .mobile-nav a { color: var(--band-text); }
+.js .site-header:has(~ main > .band:first-of-type):not(.scrolled) .icon-btn,
+.js .site-header:has(~ main > .band:first-of-type):not(.scrolled) .btn-quiet { color: var(--band-text); border-color: var(--band-line); background: transparent; }
 
 /* Progress line */
 .progress { position: fixed; top: 0; left: 0; height: 2px; width: 100%; background: var(--gold-line); transform-origin: 0 50%; transform: scaleX(0); z-index: 30; pointer-events: none; }
@@ -145,13 +149,13 @@ main { position: relative; z-index: 1; }
 .band .text-link { color: var(--band-text); }
 
 .hero { position: relative; overflow: hidden; padding-bottom: 56px; }
-main > .hero.band:first-of-type { padding-top: calc(var(--header-h) + 40px); }
+main > .hero.band:first-of-type { padding-top: calc(var(--under-header) + 40px); }
 main > .hero.has-photo:first-of-type { padding-top: 0; }
 .hero-media { position: relative; height: min(52svh, 460px); }
 .hero-media img { object-fit: cover; object-position: 50% 20%; }
 .hero-media { -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent); mask-image: linear-gradient(to bottom, #000 55%, transparent); }
 /* A soft shade at the top of the photo so the header and menu stay readable over it. */
-.hero-media::after { content: ''; position: absolute; inset: 0 0 auto 0; height: calc(var(--header-h) + 48px); background: linear-gradient(to bottom, rgba(7, 11, 22, 0.8), transparent); pointer-events: none; }
+.hero-media::after { content: ''; position: absolute; inset: 0 0 auto 0; height: calc(var(--header-h) + 64px); background: linear-gradient(to bottom, rgba(7, 11, 22, 0.88) 0, rgba(7, 11, 22, 0.88) var(--header-h), transparent 100%); pointer-events: none; }
 .hero-inner { position: relative; z-index: 1; }
 .hero.has-photo .hero-inner { margin-top: -56px; }
 .hero h1 { color: var(--band-text); max-width: 13em; }
@@ -162,7 +166,7 @@ main > .hero.has-photo:first-of-type { padding-top: 0; }
 
 @media (min-width: 900px) {
   .hero { display: flex; align-items: center; min-height: min(88svh, 760px); padding-bottom: 72px; }
-  main > .hero.has-photo:first-of-type { padding-top: calc(var(--header-h) + 40px); }
+  main > .hero.has-photo:first-of-type { padding-top: calc(var(--under-header) + 40px); }
   .hero-media { position: absolute; top: 0; right: 0; bottom: 0; width: 55%; height: auto;
     -webkit-mask-image: linear-gradient(to right, transparent, #000 45%), linear-gradient(to bottom, #000 70%, transparent);
     -webkit-mask-composite: source-in;
@@ -239,7 +243,7 @@ main > .hero.has-photo:first-of-type { padding-top: 0; }
 
 /* Pages */
 .page-header { padding-bottom: clamp(40px, 6vw, 72px); }
-main > .page-header:first-of-type { padding-top: calc(var(--header-h) + clamp(40px, 7vw, 96px)); }
+main > .page-header:first-of-type { padding-top: calc(var(--under-header) + clamp(40px, 7vw, 96px)); }
 .page-header h1 { color: var(--band-text); max-width: 18em; margin-bottom: 0.3em; }
 .page-header .section-label a { color: inherit; text-decoration: none; }
 .page-lead { color: var(--band-muted); font-size: 1.1em; max-width: 40em; margin: 0; }

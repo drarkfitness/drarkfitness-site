@@ -23,7 +23,7 @@ export const metadata: Metadata = {
 };
 
 // Runs before first paint: cookie wins, otherwise the device setting.
-const themeScript = `(function(){try{var m=document.cookie.match(/(?:^|; )theme=(light|dark)/);var t=m?m[1]:(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t;}catch(e){}})();`;
+const themeScript = `(function(){document.documentElement.classList.add('js');try{var m=document.cookie.match(/(?:^|; )theme=(light|dark)/);var t=m?m[1]:(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t;}catch(e){}})();`;
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const [settings, published] = await Promise.all([getSettings(), getPublishedSlugs()]);
